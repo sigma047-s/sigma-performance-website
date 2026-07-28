@@ -30,6 +30,7 @@
             overflow-x: hidden;
         }
 
+        /* ---------- MATRIX BACKGROUND (FIXED) ---------- */
         .matrix-bg {
             position: fixed;
             top: 0;
@@ -39,33 +40,42 @@
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
-            opacity: 0.10;
+            opacity: 0.22;
+            /* more visible than 0.10 */
+            will-change: transform;
         }
         .matrix-bg span {
             position: absolute;
-            color: #c9a84c;
+            top: -10vh;
+            /* start above viewport */
             font-family: 'Courier Prime', monospace;
-            font-size: 1.2rem;
+            font-weight: 700;
+            color: #d4b85a;
+            text-shadow: 0 0 12px rgba(201, 168, 76, 0.30), 0 0 40px rgba(201, 168, 76, 0.08);
             animation: matrixFall linear infinite;
-            text-shadow: 0 0 10px rgba(201, 168, 76, 0.1);
+            will-change: transform, opacity;
+            user-select: none;
+            pointer-events: none;
+            backface-visibility: hidden;
         }
         @keyframes matrixFall {
             0% {
-                transform: translateY(-10vh) rotate(0deg);
+                transform: translateY(0) rotate(0deg) scale(0.9);
                 opacity: 0;
             }
-            10% {
+            8% {
                 opacity: 1;
             }
-            90% {
+            88% {
                 opacity: 1;
             }
             100% {
-                transform: translateY(110vh) rotate(360deg);
+                transform: translateY(110vh) rotate(720deg) scale(1.1);
                 opacity: 0;
             }
         }
 
+        /* scanline overlay – keep but make more subtle */
         body::before {
             content: '';
             position: fixed;
@@ -74,10 +84,10 @@
             width: 100%;
             height: 100%;
             background: repeating-linear-gradient(0deg,
-                    rgba(0, 0, 0, 0.25) 0px,
-                    rgba(0, 0, 0, 0.25) 2px,
+                    rgba(0, 0, 0, 0.18) 0px,
+                    rgba(0, 0, 0, 0.18) 2px,
                     transparent 2px,
-                    transparent 6px);
+                    transparent 8px);
             pointer-events: none;
             z-index: 999;
         }
@@ -89,7 +99,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(ellipse at center, transparent 60%, #050607 100%);
+            background: radial-gradient(ellipse at center, transparent 55%, #050607 100%);
             pointer-events: none;
             z-index: 998;
         }
@@ -936,6 +946,9 @@
             .dream-controls {
                 justify-content: center;
             }
+            .matrix-bg {
+                opacity: 0.15;
+            }
         }
         @media (max-width: 500px) {
             .logo-text {
@@ -960,12 +973,15 @@
                 font-size: 0.5rem;
                 padding: 0.2rem 0.6rem;
             }
+            .matrix-bg {
+                opacity: 0.12;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== MATRIX BACKGROUND ===== -->
+    <!-- ===== MATRIX BACKGROUND (FIXED) ===== -->
     <div class="matrix-bg" id="matrixBg"></div>
 
     <div class="container">
@@ -1235,22 +1251,46 @@
 
     <script>
         // ================================================================
-        //  MATRIX BACKGROUND
+        //  MATRIX BACKGROUND (FIXED – more visible, smoother, performant)
         // ================================================================
         (function initMatrix() {
             const container = document.getElementById('matrixBg');
-            const chars = '01';
-            for (let i = 0; i < 30; i++) {
+            if (!container) return;
+            // Use a mix of characters for visual richness
+            const chars = ['0', '1', '●', '◆', '◈', '▣', '⎔'];
+            const count = 50; // more characters for denser feel
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < count; i++) {
                 const span = document.createElement('span');
                 span.textContent = chars[Math.floor(Math.random() * chars.length)];
-                span.style.left = Math.random() * 100 + '%';
-                span.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
-                span.style.animationDuration = (Math.random() * 10 + 8) + 's';
-                span.style.animationDelay = (Math.random() * 15) + 's';
-                span.style.opacity = Math.random() * 0.5 + 0.1;
-                container.appendChild(span);
+                // random horizontal position
+                span.style.left = (Math.random() * 100) + '%';
+                // random size between 0.8rem and 2.2rem
+                const size = 0.8 + Math.random() * 1.4;
+                span.style.fontSize = size + 'rem';
+                // random animation duration: 10–22s
+                const duration = 10 + Math.random() * 12;
+                span.style.animationDuration = duration + 's';
+                // random delay: 0–18s
+                span.style.animationDelay = (Math.random() * 18) + 's';
+                // random opacity per character
+                span.style.opacity = 0.3 + Math.random() * 0.5;
+                // slight color variation
+                const hueShift = Math.random() * 20 - 10;
+                span.style.color = `hsl(42, ${55 + Math.random() * 20}%, ${55 + Math.random() * 25}%)`;
+                // glow variation
+                const glowIntensity = 0.15 + Math.random() * 0.25;
+                span.style.textShadow =
+                    `0 0 ${8 + Math.random() * 16}px rgba(201,168,76,${glowIntensity}), 0 0 ${30 + Math.random() * 40}px rgba(201,168,76,${glowIntensity * 0.3})`;
+                // ensure smooth rendering
+                span.style.willChange = 'transform, opacity';
+                span.style.backfaceVisibility = 'hidden';
+                fragment.appendChild(span);
             }
+            container.appendChild(fragment);
         })();
+
 
         // ================================================================
         //  I18N
@@ -1496,6 +1536,7 @@
         // ================================================================
         (function() {
             const canvas = document.getElementById('dreamCanvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let W, H, dpr = 1;
             let mode = 'mandala';
@@ -1507,7 +1548,7 @@
             function resize() {
                 const rect = canvas.parentElement.getBoundingClientRect();
                 dpr = window.devicePixelRatio || 1;
-                W = rect.width;
+                W = rect.width || 800;
                 H = rect.height || Math.max(280, W * 0.4375);
                 canvas.width = W * dpr;
                 canvas.height = H * dpr;

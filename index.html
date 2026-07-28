@@ -520,13 +520,13 @@
             color: #e8e0d5;
         }
 
-        /* ---------- DREAMSCAPE – BEYOND IMAGINATION ---------- */
-        .dreamscape-section {
+        /* ---------- RELAX (replaces Dreamscape) ---------- */
+        .relax-section {
             margin: 2rem 0 1rem 0;
             border-top: 1px solid #1a1f26;
             padding-top: 2rem;
         }
-        .dreamscape-wrapper {
+        .relax-wrapper {
             position: relative;
             border: 1px solid #2a2e36;
             border-radius: 8px;
@@ -543,7 +543,7 @@
             height: 100%;
             cursor: default;
         }
-        .dreamscape-overlay {
+        .relax-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
@@ -557,7 +557,7 @@
             gap: 0.8rem;
             pointer-events: none;
         }
-        .dreamscape-overlay>* {
+        .relax-overlay>* {
             pointer-events: auto;
         }
         .dream-mode-indicator {
@@ -933,11 +933,11 @@
             .cmd-entry .cmd-name {
                 min-width: 60px;
             }
-            .dreamscape-wrapper {
+            .relax-wrapper {
                 aspect-ratio: 16 / 10;
                 min-height: 200px;
             }
-            .dreamscape-overlay {
+            .relax-overlay {
                 flex-direction: column;
                 align-items: stretch;
                 gap: 0.4rem;
@@ -997,7 +997,7 @@
                     <nav class="nav-links">
                         <a href="#services" data-i18n="nav.services">Services</a>
                         <a href="#tools" data-i18n="nav.tools">Tools &amp; Languages</a>
-                        <a href="#dreamscape" data-i18n="nav.dream">Dreamscape</a>
+                        <a href="#relax" data-i18n="nav.relax">Relax</a>
                         <a href="#terminal" data-i18n="nav.console">Console</a>
                         <a href="#contact" data-i18n="nav.contact">Contact</a>
                     </nav>
@@ -1156,15 +1156,15 @@
 
             <div class="divider-line"></div>
 
-            <!-- ===== DREAMSCAPE – BEYOND IMAGINATION ===== -->
-            <div id="dreamscape" class="dreamscape-section">
+            <!-- ===== RELAX (replaces Dreamscape) ===== -->
+            <div id="relax" class="relax-section">
                 <div class="section-head">
-                    <h2 data-i18n="dream.title">Dreamscape <span class="gold-accent">· Beyond Imagination</span></h2>
-                    <div class="sub" data-i18n="dream.sub">— unthinkable · surreal · relaxing —</div>
+                    <h2 data-i18n="relax.title"><span class="gold-accent">Relax</span></h2>
+                    <!-- subtitle removed as per request -->
                 </div>
-                <div class="dreamscape-wrapper">
+                <div class="relax-wrapper">
                     <canvas id="dreamCanvas"></canvas>
-                    <div class="dreamscape-overlay">
+                    <div class="relax-overlay">
                         <div class="dream-mode-indicator">
                             <i class="fas fa-eye" style="color:#c9a84c; margin-right:0.4rem;"></i>
                             <span data-i18n="dream.mode">Mode:</span>
@@ -1300,7 +1300,7 @@
                 'logo.sub': 'Professional PC Optimization',
                 'nav.services': 'Services',
                 'nav.tools': 'Tools & Languages',
-                'nav.dream': 'Dreamscape',
+                'nav.relax': 'Relax',
                 'nav.console': 'Console',
                 'nav.contact': 'Contact',
                 'hero.title': 'Make your PC <span class="highlight">faster</span>',
@@ -1342,8 +1342,8 @@
                 'tools.tools': 'Tools',
                 'partnership.title': 'Partnership with repair shops & PC builders:',
                 'partnership.text': 'We help repair shops & PC builders deliver professional Windows optimization using <span class="gold-accent">Answer files, Batch, PowerShell, and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.',
-                'dream.title': 'Dreamscape <span class="gold-accent">· Beyond Imagination</span>',
-                'dream.sub': '— unthinkable · surreal · relaxing —',
+                'relax.title': '<span class="gold-accent">Relax</span>',
+                // 'relax.sub' removed as per request
                 'dream.mode': 'Mode:',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurora',
@@ -1368,7 +1368,7 @@
                 'logo.sub': 'Optimisation PC professionnelle',
                 'nav.services': 'Services',
                 'nav.tools': 'Outils & langages',
-                'nav.dream': 'Dreamscape',
+                'nav.relax': 'Détente',
                 'nav.console': 'Console',
                 'nav.contact': 'Contact',
                 'hero.title': 'Rendez votre PC <span class="highlight">plus rapide</span>',
@@ -1410,8 +1410,8 @@
                 'tools.tools': 'Outils',
                 'partnership.title': 'Partenariat avec les ateliers de réparation et assembleurs PC :',
                 'partnership.text': 'Nous aidons les ateliers de réparation et les assembleurs à fournir une optimisation Windows professionnelle avec <span class="gold-accent">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec des performances logicielles stables, reproductibles et rapides.',
-                'dream.title': 'Dreamscape <span class="gold-accent">· Au-delà de l\'imagination</span>',
-                'dream.sub': '— inconcevable · surréaliste · relaxant —',
+                'relax.title': '<span class="gold-accent">Détente</span>',
+                // 'relax.sub' removed
                 'dream.mode': 'Mode :',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurore',
@@ -1436,7 +1436,7 @@
                 'logo.sub': 'Optimización profesional de PC',
                 'nav.services': 'Servicios',
                 'nav.tools': 'Herramientas & Idiomas',
-                'nav.dream': 'Dreamscape',
+                'nav.relax': 'Relájate',
                 'nav.console': 'Consola',
                 'nav.contact': 'Contacto',
                 'hero.title': 'Haz tu PC <span class="highlight">más rápida</span>',
@@ -1478,8 +1478,8 @@
                 'tools.tools': 'Herramientas',
                 'partnership.title': 'Asociación con talleres de reparación y ensambladores de PC:',
                 'partnership.text': 'Ayudamos a talleres y ensambladores a ofrecer optimización profesional de Windows con <span class="gold-accent">archivos de respuesta, Batch, PowerShell y herramientas de ajuste</span>. Extienda sus reparaciones de hardware con rendimiento de software estable, repetible y rápido.',
-                'dream.title': 'Dreamscape <span class="gold-accent">· Más allá de la imaginación</span>',
-                'dream.sub': '— inconcebible · surrealista · relajante —',
+                'relax.title': '<span class="gold-accent">Relájate</span>',
+                // 'relax.sub' removed
                 'dream.mode': 'Modo:',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurora',
@@ -1532,7 +1532,7 @@
         applyTranslations();
 
         // ================================================================
-        //  DREAMSCAPE – BEYOND IMAGINATION
+        //  DREAMSCAPE – BEYOND IMAGINATION (now Relax, but keeping canvas)
         // ================================================================
         (function() {
             const canvas = document.getElementById('dreamCanvas');
@@ -2082,7 +2082,7 @@
         })();
 
         console.log('Sigma Performances · Professional PC Optimization loaded.');
-        console.log('✨ Dreamscape: mandala, aurora, tesseract, fractal');
+        console.log('🧘 Relax section — breathe, unwind, reset.');
         console.log('🖥️  Terminal: commands: sigma perf, services, languages, tools, clear');
     </script>
 </body>

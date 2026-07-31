@@ -41,13 +41,11 @@
             pointer-events: none;
             overflow: hidden;
             opacity: 0.22;
-            /* more visible than 0.10 */
             will-change: transform;
         }
         .matrix-bg span {
             position: absolute;
             top: -10vh;
-            /* start above viewport */
             font-family: 'Courier Prime', monospace;
             font-weight: 700;
             color: #d4b85a;
@@ -75,7 +73,7 @@
             }
         }
 
-        /* scanline overlay – keep but make more subtle */
+        /* scanline overlay */
         body::before {
             content: '';
             position: fixed;
@@ -280,12 +278,7 @@
             line-height: 1.1;
             font-weight: 700;
             margin-bottom: 0.5rem;
-        }
-        .hero h1 .highlight {
-            color: #c9a84c;
-            border-bottom: 2px solid #c9a84c;
-            padding-bottom: 0.1rem;
-            text-shadow: 0 0 30px rgba(201, 168, 76, 0.15);
+            color: #e8e0d5;
         }
         .hero .tagline {
             font-size: 1.1rem;
@@ -293,6 +286,7 @@
             margin-bottom: 1.8rem;
             border-left: 3px solid #c9a84c;
             padding-left: 1.2rem;
+            line-height: 1.6;
         }
         .hero .btn-group {
             display: flex;
@@ -420,86 +414,84 @@
             text-transform: uppercase;
             margin-top: 0.2rem;
         }
+
         .services-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
         }
+
         .service-card {
             border: 1px solid #1e232b;
-            padding: 1.5rem 1.2rem;
+            padding: 1.8rem 1.5rem 1.5rem;
             background: rgba(15, 18, 23, 0.4);
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
             backdrop-filter: blur(2px);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
         }
         .service-card:hover {
             border-color: #c9a84c;
-            background: rgba(201, 168, 76, 0.02);
-            transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 168, 76, 0.02);
+            background: rgba(201, 168, 76, 0.03);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 50px rgba(201, 168, 76, 0.03);
         }
         .service-card .service-num {
             font-family: 'Courier Prime', monospace;
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             color: #c9a84c;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.15em;
             border-bottom: 1px solid #2a2e36;
             padding-bottom: 0.5rem;
             margin-bottom: 0.8rem;
             display: inline-block;
+            align-self: flex-start;
         }
         .service-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
             font-weight: 600;
+            color: #e8e0d5;
+            line-height: 1.3;
         }
-        .service-card p {
+        .service-card .service-desc {
             font-size: 0.85rem;
             color: #9aabb8;
+            line-height: 1.7;
+            margin-bottom: 0.8rem;
+            flex: 1;
+        }
+        .service-card .service-desc a {
+            color: #c9a84c;
+            text-decoration: none;
+            border-bottom: 1px dotted #c9a84c;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .service-card .service-desc a:hover {
+            color: #e8e0d5;
+            border-bottom-color: #e8e0d5;
+        }
+        .service-card .service-note {
+            font-size: 0.72rem;
+            color: #6a7a84;
             line-height: 1.6;
+            border-top: 1px solid rgba(42, 46, 54, 0.5);
+            padding-top: 0.7rem;
+            margin-top: 0.2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
         }
-        .service-card .icon {
-            float: right;
-            font-size: 1.5rem;
-            color: #2a3542;
-            transition: color 0.3s;
+        .service-card .service-note i {
+            color: #5f7b89;
+            font-size: 0.65rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
         }
-        .service-card:hover .icon {
-            color: #c9a84c;
-        }
-
-        /* ---------- SPECS ---------- */
-        .specs-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 2rem;
-            margin: 1.5rem 0;
-            border: 1px solid #1a1f26;
-            padding: 1.5rem;
-            background: rgba(0, 0, 0, 0.2);
-        }
-        .specs-grid h3 {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.8rem;
-            letter-spacing: 0.2em;
-            color: #c9a84c;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-        .specs-grid .spec-item {
-            display: inline-block;
-            background: #1a1f26;
-            padding: 0.2rem 0.8rem;
-            margin: 0.2rem 0.3rem;
-            border-radius: 2px;
-            font-size: 0.8rem;
-            color: #b9b3a8;
-            border: 1px solid #2a2e36;
-        }
-        .specs-grid .spec-item i {
-            margin-right: 0.4rem;
-            color: #c9a84c;
+        .service-card .service-note .note-text {
+            color: #7a8a94;
         }
 
         /* ---------- PARTNERSHIP ---------- */
@@ -520,7 +512,7 @@
             color: #e8e0d5;
         }
 
-        /* ---------- RELAX (replaces Dreamscape) ---------- */
+        /* ---------- RELAX ---------- */
         .relax-section {
             margin: 2rem 0 1rem 0;
             border-top: 1px solid #1a1f26;
@@ -606,210 +598,6 @@
             font-size: 0.7rem;
         }
 
-        /* ---------- TERMINAL ---------- */
-        .terminal-section {
-            margin: 2rem 0 1rem 0;
-            border-top: 1px solid #1a1f26;
-            padding-top: 2rem;
-        }
-        .terminal-window {
-            background: #0a0c0f;
-            border: 1px solid #2a2e36;
-            padding: 1.2rem 1.5rem;
-            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 0 60px rgba(201, 168, 76, 0.02);
-            position: relative;
-            border-radius: 4px;
-        }
-        .terminal-window .term-bar {
-            display: flex;
-            gap: 0.5rem;
-            border-bottom: 1px solid #1a1f26;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        .term-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #2a2e36;
-        }
-        .term-dot.red {
-            background: #5f3a3a;
-        }
-        .term-dot.yellow {
-            background: #5f4f2a;
-        }
-        .term-dot.green {
-            background: #2a4f3a;
-        }
-        .output-area {
-            max-height: 320px;
-            overflow-y: auto;
-            padding-right: 0.5rem;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.85rem;
-            line-height: 1.7;
-            color: #b9b3a8;
-            min-height: 80px;
-        }
-        .output-area::-webkit-scrollbar {
-            width: 4px;
-        }
-        .output-area::-webkit-scrollbar-track {
-            background: #0a0c0f;
-        }
-        .output-area::-webkit-scrollbar-thumb {
-            background: #c9a84c;
-            border-radius: 4px;
-        }
-        .input-line {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 0.8rem;
-            border-top: 1px solid #1a1f26;
-            padding-top: 0.8rem;
-        }
-        .input-prompt {
-            color: #c9a84c;
-            font-weight: 700;
-        }
-        #cmdInput {
-            background: transparent;
-            border: none;
-            color: #e8e0d5;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.85rem;
-            outline: none;
-            flex: 1;
-        }
-        .cursor-blink {
-            display: inline-block;
-            width: 10px;
-            height: 1.1rem;
-            background: #c9a84c;
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink {
-            0%,
-            100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0;
-            }
-        }
-        .line {
-            margin-bottom: 0.2rem;
-        }
-        .output {
-            padding-left: 1.5rem;
-            color: #9aabb8;
-        }
-        .output i {
-            width: 1.5rem;
-            margin-right: 0.2rem;
-            text-align: center;
-            color: #c9a84c;
-        }
-        .highlight {
-            color: #c9a84c;
-            text-shadow: 0 0 10px rgba(201, 168, 76, 0.1);
-        }
-        .highlight-blue {
-            color: #5f7b89;
-        }
-        .highlight-cyan {
-            color: #6fc3df;
-        }
-        .dim {
-            color: #5f7389;
-        }
-        .prompt-cmd {
-            color: #c9a84c;
-        }
-        .cmd-text {
-            color: #e8e0d5;
-        }
-        .registry-key {
-            color: #6fc3df;
-            font-size: 0.75rem;
-        }
-        .progress-container {
-            padding-left: 1.5rem;
-            margin: 0.5rem 0;
-        }
-        .progress-bar {
-            width: 100%;
-            max-width: 400px;
-            height: 14px;
-            background: #1a1f26;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #2a2e36;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #c9a84c, #5f7b89);
-            border-radius: 10px;
-            transition: width 0.35s ease;
-        }
-        .progress-label {
-            color: #5f7389;
-            font-size: 0.7rem;
-            margin-left: 0.5rem;
-        }
-
-        /* ---------- COMMAND LEGEND ---------- */
-        .command-legend {
-            margin: 1.2rem 0 0.5rem 0;
-            border: 1px solid #1a1f26;
-            background: rgba(10, 12, 15, 0.7);
-            padding: 1rem 1.5rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0.4rem 1.2rem;
-            border-radius: 4px;
-            backdrop-filter: blur(4px);
-        }
-        .command-legend .legend-title {
-            grid-column: 1 / -1;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: #5f7389;
-            border-bottom: 1px solid #1a1f26;
-            padding-bottom: 0.4rem;
-            margin-bottom: 0.4rem;
-        }
-        .cmd-entry {
-            display: flex;
-            align-items: baseline;
-            gap: 0.5rem;
-            font-size: 0.78rem;
-            color: #9aabb8;
-            padding: 0.15rem 0;
-        }
-        .cmd-entry .cmd-name {
-            font-family: 'Courier Prime', monospace;
-            color: #c9a84c;
-            font-weight: 700;
-            font-size: 0.75rem;
-            min-width: 70px;
-            letter-spacing: 0.02em;
-        }
-        .cmd-entry .cmd-desc {
-            color: #7a8a94;
-            font-size: 0.7rem;
-        }
-        .cmd-entry .cmd-desc i {
-            color: #5f7389;
-            margin-right: 0.3rem;
-            font-size: 0.6rem;
-        }
-
         /* ---------- CONTACT ---------- */
         .contact-area {
             display: flex;
@@ -889,9 +677,10 @@
                 border-bottom: 1px solid #1e232b;
                 padding-bottom: 1.5rem;
             }
-            .services-grid,
-            .contact-area,
-            .specs-grid {
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-area {
                 grid-template-columns: 1fr;
             }
             .stats-grid {
@@ -926,13 +715,6 @@
             .section-head h2 {
                 font-size: 1.8rem;
             }
-            .command-legend {
-                grid-template-columns: 1fr 1fr;
-                padding: 0.8rem 1rem;
-            }
-            .cmd-entry .cmd-name {
-                min-width: 60px;
-            }
             .relax-wrapper {
                 aspect-ratio: 16 / 10;
                 min-height: 200px;
@@ -950,15 +732,15 @@
                 opacity: 0.15;
             }
         }
-        @media (max-width: 500px) {
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
             .logo-text {
                 font-size: 1.4rem;
             }
             .hero h1 {
                 font-size: 2.2rem;
-            }
-            .command-legend {
-                grid-template-columns: 1fr;
             }
             .header-right {
                 flex-wrap: wrap;
@@ -976,12 +758,15 @@
             .matrix-bg {
                 opacity: 0.12;
             }
+            .service-card {
+                padding: 1.2rem 1rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== MATRIX BACKGROUND (FIXED) ===== -->
+    <!-- ===== MATRIX BACKGROUND ===== -->
     <div class="matrix-bg" id="matrixBg"></div>
 
     <div class="container">
@@ -996,9 +781,7 @@
                 <div class="header-right">
                     <nav class="nav-links">
                         <a href="#services" data-i18n="nav.services">Services</a>
-                        <a href="#tools" data-i18n="nav.tools">Tools &amp; Languages</a>
                         <a href="#relax" data-i18n="nav.relax">Relax</a>
-                        <a href="#terminal" data-i18n="nav.console">Console</a>
                         <a href="#contact" data-i18n="nav.contact">Contact</a>
                     </nav>
                     <div class="lang-switcher">
@@ -1014,156 +797,134 @@
             <!-- ===== HERO ===== -->
             <section class="hero">
                 <div>
-                    <h1 data-i18n="hero.title">Make your PC <span class="highlight">faster</span></h1>
-                    <div class="tagline" data-i18n="hero.tagline">We optimize Windows for gaming, work, and everyday use.</div>
+                    <h1 data-i18n="hero.title">PC Performance Optimization</h1>
+                    <div class="tagline" data-i18n="hero.tagline">Professional Windows tuning and device optimization — for gamers, creators, and professionals.</div>
                     <div class="btn-group">
-                        <a href="#contact" class="btn-primary" data-i18n="hero.btn.quote"><i class="fas fa-pen-fancy"></i> Get a free quote</a>
-                        <a href="#services" class="btn-secondary" data-i18n="hero.btn.services"><i class="fas fa-compass"></i> See services</a>
+                        <a href="#contact" class="btn-primary" data-i18n="hero.btn.quote"><i class="fas fa-pen-fancy"></i> Request a Consultation</a>
                     </div>
                 </div>
                 <div class="hero-statue">
                     <i class="fas fa-microchip"></i>
-                    <span class="statue-label" data-i18n="hero.statue">⚡ Performance</span>
+                    <span class="statue-label" data-i18n="hero.statue">Performance</span>
                 </div>
             </section>
 
-            <!-- ===== CPU PERFORMANCE CTA ===== -->
-<div style="
-    margin: 1.5rem 0 2rem 0;
-    padding: 1.8rem 2rem;
-    background: rgba(201, 168, 76, 0.04);
-    border: 1px solid #2a2e36;
-    border-left: 4px solid #c9a84c;
-    border-radius: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.2rem;
-">
-    <div>
-        <span style="font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #e8e0d5;">
-             <span class="gold-accent">Complete CPU Performance</span> Optimization
-        </span>
-        <p style="color: #9aabb8; font-size: 0.85rem; margin-top: 0.2rem;">
-            Unlock your CPU's full potential.
-        </p>
-    </div>
-    <a href="https://sigmaperformances.org" target="_blank" rel="noopener noreferrer" class="btn-primary" style="white-space: nowrap; flex-shrink: 0;">
-        <i class="fas fa-arrow-right"></i> Unlock
-    </a>
-</div>
+            <!-- ===== CPU PERFORMANCE BANNER ===== -->
+            <div style="
+                margin: 1.5rem 0 2rem 0;
+                padding: 2rem 2.5rem;
+                background: linear-gradient(135deg, rgba(201, 168, 76, 0.10) 0%, rgba(15, 18, 23, 0.95) 100%);
+                border: 1px solid rgba(201, 168, 76, 0.25);
+                border-radius: 8px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1.5rem;
+                box-shadow: 0 0 40px rgba(201, 168, 76, 0.03), inset 0 0 40px rgba(201, 168, 76, 0.02);
+            ">
+                <div>
+                    <span style="font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: #e8e0d5; line-height: 1.2;" data-i18n="cpu.banner.title">
+                        <span class="gold-accent">Complete CPU Performance</span> Optimization
+                    </span>
+                    <p style="color: #b9b3a8; font-size: 0.95rem; margin-top: 0.2rem; opacity: 0.9;" data-i18n="cpu.banner.sub">
+                        Unlock your CPU's full potential.
+                    </p>
+                </div>
+                <a href="https://sigmaperformances.org" target="_blank" rel="noopener noreferrer" class="btn-primary" style="white-space: nowrap; flex-shrink: 0; background: rgba(201, 168, 76, 0.08);" data-i18n="cpu.banner.btn">
+                    <i class="fas fa-arrow-right"></i> Optimize Now
+                </a>
+            </div>
 
             <!-- ===== SERVICES ===== -->
             <div id="services">
                 <div class="section-head">
                     <h2 data-i18n="services.title">Our <span class="gold-accent">Services</span></h2>
-                    <div class="sub" data-i18n="services.sub">— what we do —</div>
+                    <div class="sub" data-i18n="services.sub">— precision tuning for every component —</div>
                 </div>
                 <div class="services-grid">
+
+                    <!-- 1. OVERALL SYSTEM WINDOWS OPTIMIZATION -->
                     <div class="service-card">
                         <span class="service-num">[1]</span>
-                        <i class="fas fa-tachometer-alt icon"></i>
-                        <h3 data-i18n="service.1.title">Performance Scripting</h3>
-                        <p data-i18n="service.1.desc">Windows performance optimization using custom scripts.</p>
+                        <h3 data-i18n="service.1.title">Overall System Windows Optimization</h3>
+                        <p class="service-desc" data-i18n="service.1.desc">Utilization of <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">Memory's free UnattendedWinstall answer file</a> or a custom configured answer file to streamline Windows installation via a bootable USB drive.</p>
+                        <div class="service-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="note-text" data-i18n="service.1.note">This procedure is designed exclusively for Windows-based PCs and laptops.</span>
+                        </div>
                     </div>
+
+                    <!-- 2. CPU OPTIMIZATION -->
                     <div class="service-card">
                         <span class="service-num">[2]</span>
-                        <i class="fas fa-window-restore icon"></i>
-                        <h3 data-i18n="service.2.title">Clean Installation</h3>
-                        <p data-i18n="service.2.desc">Clean installation with answer files &amp; USB media.</p>
+                        <h3 data-i18n="service.2.title">CPU Optimization</h3>
+                        <p class="service-desc" data-i18n="service.2.desc">Modification of advanced CPU performance parameters within the Windows registry through the use of Windows scripting. This process is intended to increase frames per second (FPS) and reduce CPU latency.</p>
+                        <div class="service-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="note-text" data-i18n="service.2.note">This procedure is designed exclusively for Windows-based PCs and laptops.</span>
+                        </div>
                     </div>
+
+                    <!-- 3. MONITOR OPTIMIZATION -->
                     <div class="service-card">
                         <span class="service-num">[3]</span>
-                        <i class="fas fa-microchip icon"></i>
-                        <h3 data-i18n="service.3.title">Driver Management</h3>
-                        <p data-i18n="service.3.desc">Online/offline driver installation &amp; configuration.</p>
+                        <h3 data-i18n="service.3.title">Monitor Optimization</h3>
+                        <p class="service-desc" data-i18n="service.3.desc">Precision tuning of display timings and refresh rates to ensure minimal display latency.</p>
+                        <div class="service-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="note-text" data-i18n="service.3.note">This optimization is applicable to internal laptop screens and any external display connected to a PC, laptop, or gaming console.</span>
+                        </div>
                     </div>
+
+                    <!-- 4. CONTROLLER OPTIMIZATION -->
                     <div class="service-card">
                         <span class="service-num">[4]</span>
-                        <i class="fas fa-shield-alt icon"></i>
-                        <h3 data-i18n="service.4.title">Remove Bloatware</h3>
-                        <p data-i18n="service.4.desc">Safe bloatware removal &amp; system cleanup.</p>
+                        <h3 data-i18n="service.4.title">Controller Optimization</h3>
+                        <p class="service-desc" data-i18n="service.4.desc">Calibration and polling rate adjustment to achieve optimal response times during gameplay.</p>
+                        <div class="service-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="note-text" data-i18n="service.4.note">This optimization is designed for use with PCs, laptops, and gaming consoles.</span>
+                        </div>
                     </div>
+
+                    <!-- 5. FILE RECOVERY -->
                     <div class="service-card">
                         <span class="service-num">[5]</span>
-                        <i class="fas fa-cog icon"></i>
-                        <h3 data-i18n="service.5.title">Workload Tuning</h3>
-                        <p data-i18n="service.5.desc">Workload‑specific system optimization.</p>
+                        <h3 data-i18n="service.5.title">File Recovery</h3>
+                        <p class="service-desc" data-i18n="service.5.desc">Employment of advanced Windows command-line utilities to recover data from USB drives and perform a comprehensive drive cleanup prior to Windows installation. This procedure is recommended in scenarios where the system is unresponsive and standard recovery methods are unavailable.</p>
+                        <div class="service-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="note-text" data-i18n="service.5.note">This procedure is designed exclusively for Windows-based PCs and laptops.</span>
+                        </div>
                     </div>
+
+                    <!-- 6. OVERHEATING PROBLEMS -->
                     <div class="service-card">
                         <span class="service-num">[6]</span>
-                        <i class="fas fa-gamepad icon"></i>
-                        <h3 data-i18n="service.6.title">Reduce Input Lag</h3>
-                        <p data-i18n="service.6.desc">Controller latency calibration &amp; polling rate tuning.</p>
+                        <h3 data-i18n="service.6.title">Overheating Problems</h3>
+                        <p class="service-desc" data-i18n="service.6.desc">Deployment of advanced Windows scripting to reduce system power consumption while preserving performance levels.</p>
+                        <div class="service-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="note-text" data-i18n="service.6.note">This approach is intended for Windows-based PCs and laptops; however, it is not recommended for systems with severely compromised or physically damaged components.</span>
+                        </div>
                     </div>
+
+                    <!-- 7. DRIVERS INSTALLATION -->
                     <div class="service-card">
                         <span class="service-num">[7]</span>
-                        <i class="fas fa-tools icon"></i>
-                        <h3 data-i18n="service.7.title">Repair &amp; Recovery</h3>
-                        <p data-i18n="service.7.desc">Troubleshooting, repair, and recovery.</p>
+                        <h3 data-i18n="service.7.title">Drivers Installation</h3>
+                        <p class="service-desc" data-i18n="service.7.desc">Identification and installation of optimally matched device drivers for your specific hardware configuration.</p>
+                        <div class="service-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="note-text" data-i18n="service.7.note">This procedure is designed exclusively for Windows-based PCs and laptops.</span>
+                        </div>
                     </div>
-                    <div class="service-card">
-                        <span class="service-num">[8]</span>
-                        <i class="fas fa-thermometer-half icon"></i>
-                        <h3 data-i18n="service.8.title">Reduce Overheating</h3>
-                        <p data-i18n="service.8.desc">Overheating reduction via power‑plan scripts.</p>
-                    </div>
-                    <div class="service-card">
-                        <span class="service-num">[9]</span>
-                        <i class="fas fa-cloud-upload-alt icon"></i>
-                        <h3 data-i18n="service.9.title">Remote Support</h3>
-                        <p data-i18n="service.9.desc">Remote support via AnyDesk.</p>
-                    </div>
-                    <div class="service-card">
-                        <span class="service-num">[10]</span>
-                        <i class="fas fa-hdd icon"></i>
-                        <h3 data-i18n="service.10.title">Drive Cleanup</h3>
-                        <p data-i18n="service.10.desc">Drive cleanup &amp; maintenance (PowerShell/CMD).</p>
-                    </div>
-                    <div class="service-card">
-                        <span class="service-num">[11]</span>
-                        <i class="fas fa-sync-alt icon"></i>
-                        <h3 data-i18n="service.11.title">System Health</h3>
-                        <p data-i18n="service.11.desc">Windows updates &amp; system health monitoring.</p>
-                    </div>
+
                 </div>
             </div>
 
             <div class="divider-line"></div>
-
-            <!-- ===== TOOLS & LANGUAGES ===== -->
-            <div id="tools">
-                <div class="section-head">
-                    <h2 data-i18n="tools.title"><span class="gold-accent">Tools</span> &amp; Languages</h2>
-                    <div class="sub" data-i18n="tools.sub">— what we use —</div>
-                </div>
-                <div class="specs-grid">
-                    <div>
-                        <h3><i class="fas fa-code"></i> <span data-i18n="tools.languages">Languages</span></h3>
-                        <div>
-                            <span class="spec-item">Answer File</span>
-                            <span class="spec-item">Batch</span>
-                            <span class="spec-item">PowerShell</span>
-                        </div>
-                    </div>
-                    <div>
-                        <h3><i class="fas fa-wrench"></i> <span data-i18n="tools.tools">Tools</span></h3>
-                        <div>
-                            <span class="spec-item">HIDUSBF</span>
-                            <span class="spec-item">SDIO</span>
-                            <span class="spec-item">Registry Editor</span>
-                            <span class="spec-item">Notepad</span>
-                            <span class="spec-item">CPU-Z</span>
-                            <span class="spec-item">Rufus</span>
-                            <span class="spec-item">Revo</span>
-                            <span class="spec-item">BCUninstaller</span>
-                            <span class="spec-item">Process Explorer</span>
-                            <span class="spec-item">AnyDesk</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
             <!-- ===== PARTNERSHIP ===== -->
             <div class="partnership-box">
@@ -1175,11 +936,10 @@
 
             <div class="divider-line"></div>
 
-            <!-- ===== RELAX (replaces Dreamscape) ===== -->
+            <!-- ===== RELAX ===== -->
             <div id="relax" class="relax-section">
                 <div class="section-head">
                     <h2 data-i18n="relax.title"><span class="gold-accent">Relax</span></h2>
-                    <!-- subtitle removed as per request -->
                 </div>
                 <div class="relax-wrapper">
                     <canvas id="dreamCanvas"></canvas>
@@ -1196,40 +956,6 @@
                             <button class="dream-btn" data-mode="fractal" data-i18n="dream.btn.fractal"><i class="fas fa-leaf"></i> Fractal</button>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="divider-line"></div>
-
-            <!-- ===== INTERACTIVE TERMINAL ===== -->
-            <div id="terminal" class="terminal-section">
-                <div class="section-head">
-                    <h2 data-i18n="terminal.title">The <span class="gold-accent">Console</span></h2>
-                    <div class="sub" data-i18n="terminal.sub">— interactive command line —</div>
-                </div>
-                <div class="terminal-window">
-                    <div class="term-bar">
-                        <span class="term-dot red"></span>
-                        <span class="term-dot yellow"></span>
-                        <span class="term-dot green"></span>
-                        <span style="color:#5f7389; font-size:0.7rem; margin-left:0.5rem;" data-i18n="terminal.bar">Sigma Performances · Terminal v3.0</span>
-                    </div>
-                    <div class="output-area" id="outputArea"></div>
-                    <div class="input-line">
-                        <span class="input-prompt">C:\sigma&gt;</span>
-                        <input type="text" id="cmdInput" spellcheck="false" autocomplete="off" />
-                        <span class="cursor-blink"></span>
-                    </div>
-                </div>
-
-                <!-- ===== COMMAND LEGEND ===== -->
-                <div class="command-legend">
-                    <div class="legend-title" data-i18n="terminal.legend.title"><i class="fas fa-terminal" style="margin-right:0.5rem; color:#c9a84c;"></i> available commands</div>
-                    <div class="cmd-entry"><span class="cmd-name">sigma perf</span><span class="cmd-desc" data-i18n="terminal.cmd.perf"><i class="fas fa-arrow-right"></i> run optimization with progress</span></div>
-                    <div class="cmd-entry"><span class="cmd-name">services</span><span class="cmd-desc" data-i18n="terminal.cmd.services"><i class="fas fa-arrow-right"></i> top 3 recommended services</span></div>
-                    <div class="cmd-entry"><span class="cmd-name">languages</span><span class="cmd-desc" data-i18n="terminal.cmd.languages"><i class="fas fa-arrow-right"></i> scripting pipeline overview</span></div>
-                    <div class="cmd-entry"><span class="cmd-name">tools</span><span class="cmd-desc" data-i18n="terminal.cmd.tools"><i class="fas fa-arrow-right"></i> detailed tool breakdown</span></div>
-                    <div class="cmd-entry"><span class="cmd-name">clear</span><span class="cmd-desc" data-i18n="terminal.cmd.clear"><i class="fas fa-arrow-right"></i> clear console output</span></div>
                 </div>
             </div>
 
@@ -1270,46 +996,36 @@
 
     <script>
         // ================================================================
-        //  MATRIX BACKGROUND (FIXED – more visible, smoother, performant)
+        //  MATRIX BACKGROUND
         // ================================================================
         (function initMatrix() {
             const container = document.getElementById('matrixBg');
             if (!container) return;
-            // Use a mix of characters for visual richness
             const chars = ['0', '1', '●', '◆', '◈', '▣', '⎔'];
-            const count = 50; // more characters for denser feel
+            const count = 50;
             const fragment = document.createDocumentFragment();
 
             for (let i = 0; i < count; i++) {
                 const span = document.createElement('span');
                 span.textContent = chars[Math.floor(Math.random() * chars.length)];
-                // random horizontal position
                 span.style.left = (Math.random() * 100) + '%';
-                // random size between 0.8rem and 2.2rem
                 const size = 0.8 + Math.random() * 1.4;
                 span.style.fontSize = size + 'rem';
-                // random animation duration: 10–22s
                 const duration = 10 + Math.random() * 12;
                 span.style.animationDuration = duration + 's';
-                // random delay: 0–18s
                 span.style.animationDelay = (Math.random() * 18) + 's';
-                // random opacity per character
                 span.style.opacity = 0.3 + Math.random() * 0.5;
-                // slight color variation
                 const hueShift = Math.random() * 20 - 10;
                 span.style.color = `hsl(42, ${55 + Math.random() * 20}%, ${55 + Math.random() * 25}%)`;
-                // glow variation
                 const glowIntensity = 0.15 + Math.random() * 0.25;
                 span.style.textShadow =
                     `0 0 ${8 + Math.random() * 16}px rgba(201,168,76,${glowIntensity}), 0 0 ${30 + Math.random() * 40}px rgba(201,168,76,${glowIntensity * 0.3})`;
-                // ensure smooth rendering
                 span.style.willChange = 'transform, opacity';
                 span.style.backfaceVisibility = 'hidden';
                 fragment.appendChild(span);
             }
             container.appendChild(fragment);
         })();
-
 
         // ================================================================
         //  I18N
@@ -1318,206 +1034,155 @@
             en: {
                 'logo.sub': 'Professional PC Optimization',
                 'nav.services': 'Services',
-                'nav.tools': 'Tools & Languages',
                 'nav.relax': 'Relax',
-                'nav.console': 'Console',
                 'nav.contact': 'Contact',
-                'hero.title': 'Make your PC <span class="highlight">faster</span>',
-                'hero.tagline': 'We optimize Windows for gaming, work, and everyday use.',
-                'hero.btn.quote': 'Get a free quote',
-                'hero.btn.services': 'See services',
-                'hero.statue': '⚡ Performance',
-                'stats.optimized': 'PCs optimized',
-                'stats.rating': 'Average rating',
-                'stats.turnaround': 'Fast turnaround',
-                'stats.guarantee': 'Satisfaction guaranteed',
+                'hero.title': 'PC Performance Optimization',
+                'hero.tagline': 'Professional Windows tuning and device optimization — for gamers, creators, and professionals.',
+                'hero.btn.quote': 'Request a Consultation',
+                'hero.statue': 'Performance',
                 'services.title': 'Our <span class="gold-accent">Services</span>',
-                'services.sub': '— what we do —',
-                'service.1.title': 'Performance Scripting',
-                'service.1.desc': 'Windows performance optimization using custom scripts.',
-                'service.2.title': 'Clean Installation',
-                'service.2.desc': 'Clean installation with answer files & USB media.',
-                'service.3.title': 'Driver Management',
-                'service.3.desc': 'Online/offline driver installation & configuration.',
-                'service.4.title': 'Remove Bloatware',
-                'service.4.desc': 'Safe bloatware removal & system cleanup.',
-                'service.5.title': 'Workload Tuning',
-                'service.5.desc': 'Workload‑specific system optimization.',
-                'service.6.title': 'Reduce Input Lag',
-                'service.6.desc': 'Controller latency calibration & polling rate tuning.',
-                'service.7.title': 'Repair & Recovery',
-                'service.7.desc': 'Troubleshooting, repair, and recovery.',
-                'service.8.title': 'Reduce Overheating',
-                'service.8.desc': 'Overheating reduction via power‑plan scripts.',
-                'service.9.title': 'Remote Support',
-                'service.9.desc': 'Remote support via AnyDesk.',
-                'service.10.title': 'Drive Cleanup',
-                'service.10.desc': 'Drive cleanup & maintenance (PowerShell/CMD).',
-                'service.11.title': 'System Health',
-                'service.11.desc': 'Windows updates & system health monitoring.',
-                'tools.title': '<span class="gold-accent">Tools</span> & Languages',
-                'tools.sub': '— what we use —',
-                'tools.languages': 'Languages',
-                'tools.tools': 'Tools',
+                'services.sub': '— precision tuning for every component —',
                 'partnership.title': 'Partnership with repair shops & PC builders:',
                 'partnership.text': 'We help repair shops & PC builders deliver professional Windows optimization using <span class="gold-accent">Answer files, Batch, PowerShell, and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.',
                 'relax.title': '<span class="gold-accent">Relax</span>',
-                // 'relax.sub' removed as per request
                 'dream.mode': 'Mode:',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurora',
                 'dream.btn.tesseract': 'Tesseract',
                 'dream.btn.fractal': 'Fractal',
-                'terminal.title': 'The <span class="gold-accent">Console</span>',
-                'terminal.sub': '— interactive command line —',
-                'terminal.bar': 'Sigma Performances · Terminal v3.0',
-                'terminal.legend.title': 'available commands',
-                'terminal.cmd.perf': 'run optimization with progress',
-                'terminal.cmd.services': 'top 3 recommended services',
-                'terminal.cmd.languages': 'scripting pipeline overview',
-                'terminal.cmd.tools': 'detailed tool breakdown',
-                'terminal.cmd.clear': 'clear console output',
                 'contact.title': 'Contact <span class="gold-accent">Us</span>',
                 'contact.sub': '— we respond within 12 hours —',
                 'contact.location': 'Ottawa, ON · Global Reach',
                 'footer.copyright': '© 2026 Sigma Performances · Professional PC Optimization',
-                'footer.email': 'Email us'
+                'footer.email': 'Email us',
+                // CPU Banner
+                'cpu.banner.title': '<span class="gold-accent">Complete CPU Performance</span> Optimization',
+                'cpu.banner.sub': 'Unlock your CPU\'s full potential.',
+                'cpu.banner.btn': 'Optimize Now',
+                // Services
+                'service.1.title': 'Overall System Windows Optimization',
+                'service.1.desc': 'Utilization of <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">Memory\'s free UnattendedWinstall answer file</a> or a custom configured answer file to streamline Windows installation via a bootable USB drive.',
+                'service.1.note': 'This procedure is designed exclusively for Windows-based PCs and laptops.',
+                'service.2.title': 'CPU Optimization',
+                'service.2.desc': 'Modification of advanced CPU performance parameters within the Windows registry through the use of Windows scripting. This process is intended to increase frames per second (FPS) and reduce CPU latency.',
+                'service.2.note': 'This procedure is designed exclusively for Windows-based PCs and laptops.',
+                'service.3.title': 'Monitor Optimization',
+                'service.3.desc': 'Precision tuning of display timings and refresh rates to ensure minimal display latency.',
+                'service.3.note': 'This optimization is applicable to internal laptop screens and any external display connected to a PC, laptop, or gaming console.',
+                'service.4.title': 'Controller Optimization',
+                'service.4.desc': 'Calibration and polling rate adjustment to achieve optimal response times during gameplay.',
+                'service.4.note': 'This optimization is designed for use with PCs, laptops, and gaming consoles.',
+                'service.5.title': 'File Recovery',
+                'service.5.desc': 'Employment of advanced Windows command-line utilities to recover data from USB drives and perform a comprehensive drive cleanup prior to Windows installation. This procedure is recommended in scenarios where the system is unresponsive and standard recovery methods are unavailable.',
+                'service.5.note': 'This procedure is designed exclusively for Windows-based PCs and laptops.',
+                'service.6.title': 'Overheating Problems',
+                'service.6.desc': 'Deployment of advanced Windows scripting to reduce system power consumption while preserving performance levels.',
+                'service.6.note': 'This approach is intended for Windows-based PCs and laptops; however, it is not recommended for systems with severely compromised or physically damaged components.',
+                'service.7.title': 'Drivers Installation',
+                'service.7.desc': 'Identification and installation of optimally matched device drivers for your specific hardware configuration.',
+                'service.7.note': 'This procedure is designed exclusively for Windows-based PCs and laptops.'
             },
             fr: {
                 'logo.sub': 'Optimisation PC professionnelle',
                 'nav.services': 'Services',
-                'nav.tools': 'Outils & langages',
                 'nav.relax': 'Détente',
-                'nav.console': 'Console',
                 'nav.contact': 'Contact',
-                'hero.title': 'Rendez votre PC <span class="highlight">plus rapide</span>',
-                'hero.tagline': 'Nous optimisons Windows pour le gaming, le travail et le quotidien.',
-                'hero.btn.quote': 'Obtenez un devis gratuit',
-                'hero.btn.services': 'Découvrez nos services',
-                'hero.statue': '⚡ Performance',
-                'stats.optimized': 'PC optimisés',
-                'stats.rating': 'Note moyenne',
-                'stats.turnaround': 'Réponse rapide',
-                'stats.guarantee': 'Satisfaction garantie',
+                'hero.title': 'Optimisation des performances PC',
+                'hero.tagline': 'Réglage professionnel de Windows et optimisation des périphériques — pour les joueurs, les créateurs et les professionnels.',
+                'hero.btn.quote': 'Demander une consultation',
+                'hero.statue': 'Performance',
                 'services.title': 'Nos <span class="gold-accent">Services</span>',
-                'services.sub': '— ce que nous proposons —',
-                'service.1.title': 'Scripting de performance',
-                'service.1.desc': 'Optimisation des performances Windows via des scripts sur mesure.',
-                'service.2.title': 'Installation propre',
-                'service.2.desc': 'Installation nette avec fichiers de réponse et support USB.',
-                'service.3.title': 'Gestion des pilotes',
-                'service.3.desc': 'Installation et configuration des pilotes en ligne ou hors ligne.',
-                'service.4.title': 'Suppression des logiciels superflus',
-                'service.4.desc': 'Nettoyage sécurisé et suppression des bloatwares.',
-                'service.5.title': 'Ajustement des charges',
-                'service.5.desc': 'Optimisation système spécifique à vos charges de travail.',
-                'service.6.title': 'Réduction de la latence',
-                'service.6.desc': 'Calibration de la latence et réglage du polling rate.',
-                'service.7.title': 'Réparation & récupération',
-                'service.7.desc': 'Diagnostic, réparation et récupération de données.',
-                'service.8.title': 'Réduction de la surchauffe',
-                'service.8.desc': 'Réduction des températures via des scripts de gestion de l\'alimentation.',
-                'service.9.title': 'Support à distance',
-                'service.9.desc': 'Assistance à distance via AnyDesk.',
-                'service.10.title': 'Nettoyage de disque',
-                'service.10.desc': 'Nettoyage et maintenance du disque (PowerShell/CMD).',
-                'service.11.title': 'Santé du système',
-                'service.11.desc': 'Mises à jour et surveillance de la santé du système.',
-                'tools.title': '<span class="gold-accent">Outils</span> & langages',
-                'tools.sub': '— ce que nous utilisons —',
-                'tools.languages': 'Langages',
-                'tools.tools': 'Outils',
+                'services.sub': '— réglage de précision pour chaque composant —',
                 'partnership.title': 'Partenariat avec les ateliers de réparation et assembleurs PC :',
                 'partnership.text': 'Nous aidons les ateliers de réparation et les assembleurs à fournir une optimisation Windows professionnelle avec <span class="gold-accent">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec des performances logicielles stables, reproductibles et rapides.',
                 'relax.title': '<span class="gold-accent">Détente</span>',
-                // 'relax.sub' removed
                 'dream.mode': 'Mode :',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurore',
                 'dream.btn.tesseract': 'Tesseract',
                 'dream.btn.fractal': 'Fractale',
-                'terminal.title': 'La <span class="gold-accent">Console</span>',
-                'terminal.sub': '— ligne de commande interactive —',
-                'terminal.bar': 'Sigma Performances · Terminal v3.0',
-                'terminal.legend.title': 'commandes disponibles',
-                'terminal.cmd.perf': 'lancer l\'optimisation avec progression',
-                'terminal.cmd.services': 'top 3 services recommandés',
-                'terminal.cmd.languages': 'aperçu de la pipeline de scripting',
-                'terminal.cmd.tools': 'détail des outils',
-                'terminal.cmd.clear': 'effacer la console',
                 'contact.title': 'Contactez-<span class="gold-accent">nous</span>',
                 'contact.sub': '— réponse sous 12 heures —',
                 'contact.location': 'Ottawa, ON · Portée mondiale',
                 'footer.copyright': '© 2026 Sigma Performances · Optimisation PC professionnelle',
-                'footer.email': 'Nous écrire'
+                'footer.email': 'Nous écrire',
+                // CPU Banner
+                'cpu.banner.title': '<span class="gold-accent">Optimisation complète</span> des performances du CPU',
+                'cpu.banner.sub': 'Libérez tout le potentiel de votre CPU.',
+                'cpu.banner.btn': 'Optimiser maintenant',
+                // Services
+                'service.1.title': 'Optimisation globale du système Windows',
+                'service.1.desc': 'Utilisation du <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">fichier de réponse gratuit UnattendedWinstall de Memory</a> ou d\'un fichier de réponse personnalisé pour rationaliser l\'installation de Windows via une clé USB bootable.',
+                'service.1.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.',
+                'service.2.title': 'Optimisation du CPU',
+                'service.2.desc': 'Modification des paramètres avancés de performance du CPU dans le registre Windows via des scripts Windows. Ce processus vise à augmenter les images par seconde (FPS) et à réduire la latence du CPU.',
+                'service.2.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.',
+                'service.3.title': 'Optimisation du moniteur',
+                'service.3.desc': 'Réglage de précision des timings d\'affichage et des taux de rafraîchissement pour garantir une latence d\'affichage minimale.',
+                'service.3.note': 'Cette optimisation s\'applique aux écrans d\'ordinateurs portables internes et à tout écran externe connecté à un PC, un ordinateur portable ou une console de jeu.',
+                'service.4.title': 'Optimisation du contrôleur',
+                'service.4.desc': 'Calibration et ajustement du taux de sondage (polling rate) pour obtenir des temps de réponse optimaux pendant le jeu.',
+                'service.4.note': 'Cette optimisation est conçue pour les PC, les ordinateurs portables et les consoles de jeu.',
+                'service.5.title': 'Récupération de données',
+                'service.5.desc': 'Utilisation d\'utilitaires avancés en ligne de commande Windows pour récupérer des données à partir de clés USB et effectuer un nettoyage complet du disque avant l\'installation de Windows. Cette procédure est recommandée lorsque le système ne répond plus et que les méthodes de récupération standard ne sont pas disponibles.',
+                'service.5.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.',
+                'service.6.title': 'Problèmes de surchauffe',
+                'service.6.desc': 'Déploiement de scripts Windows avancés pour réduire la consommation d\'énergie du système tout en préservant les niveaux de performance.',
+                'service.6.note': 'Cette approche est destinée aux PC et ordinateurs portables Windows ; cependant, elle n\'est pas recommandée pour les systèmes dont les composants sont gravement compromis ou endommagés physiquement.',
+                'service.7.title': 'Installation des pilotes',
+                'service.7.desc': 'Identification et installation des pilotes de périphériques optimisés pour votre configuration matérielle spécifique.',
+                'service.7.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.'
             },
             es: {
                 'logo.sub': 'Optimización profesional de PC',
                 'nav.services': 'Servicios',
-                'nav.tools': 'Herramientas & Idiomas',
                 'nav.relax': 'Relájate',
-                'nav.console': 'Consola',
                 'nav.contact': 'Contacto',
-                'hero.title': 'Haz tu PC <span class="highlight">más rápida</span>',
-                'hero.tagline': 'Optimizamos Windows para juegos, trabajo y uso diario.',
-                'hero.btn.quote': 'Obtén un presupuesto gratuito',
-                'hero.btn.services': 'Ver servicios',
-                'hero.statue': '⚡ Rendimiento',
-                'stats.optimized': 'PC optimizadas',
-                'stats.rating': 'Calificación promedio',
-                'stats.turnaround': 'Respuesta rápida',
-                'stats.guarantee': 'Satisfacción garantizada',
+                'hero.title': 'Optimización de rendimiento de PC',
+                'hero.tagline': 'Ajuste profesional de Windows y optimización de dispositivos — para jugadores, creadores y profesionales.',
+                'hero.btn.quote': 'Solicitar una consulta',
+                'hero.statue': 'Rendimiento',
                 'services.title': 'Nuestros <span class="gold-accent">Servicios</span>',
-                'services.sub': '— lo que hacemos —',
-                'service.1.title': 'Scripting de rendimiento',
-                'service.1.desc': 'Optimización de rendimiento de Windows con scripts personalizados.',
-                'service.2.title': 'Instalación limpia',
-                'service.2.desc': 'Instalación limpia con archivos de respuesta y USB.',
-                'service.3.title': 'Gestión de controladores',
-                'service.3.desc': 'Instalación y configuración de controladores online/offline.',
-                'service.4.title': 'Eliminación de bloatware',
-                'service.4.desc': 'Eliminación segura de software innecesario y limpieza del sistema.',
-                'service.5.title': 'Ajuste de carga',
-                'service.5.desc': 'Optimización del sistema según la carga de trabajo.',
-                'service.6.title': 'Reducción de latencia',
-                'service.6.desc': 'Calibración de latencia y ajuste de polling rate.',
-                'service.7.title': 'Reparación & recuperación',
-                'service.7.desc': 'Solución de problemas, reparación y recuperación.',
-                'service.8.title': 'Reducción de sobrecalentamiento',
-                'service.8.desc': 'Reducción de temperatura mediante scripts de plan de energía.',
-                'service.9.title': 'Soporte remoto',
-                'service.9.desc': 'Asistencia remota a través de AnyDesk.',
-                'service.10.title': 'Limpieza de disco',
-                'service.10.desc': 'Limpieza y mantenimiento de disco (PowerShell/CMD).',
-                'service.11.title': 'Salud del sistema',
-                'service.11.desc': 'Actualizaciones y monitoreo de la salud del sistema.',
-                'tools.title': '<span class="gold-accent">Herramientas</span> & Idiomas',
-                'tools.sub': '— lo que usamos —',
-                'tools.languages': 'Idiomas',
-                'tools.tools': 'Herramientas',
+                'services.sub': '— ajuste de precisión para cada componente —',
                 'partnership.title': 'Asociación con talleres de reparación y ensambladores de PC:',
                 'partnership.text': 'Ayudamos a talleres y ensambladores a ofrecer optimización profesional de Windows con <span class="gold-accent">archivos de respuesta, Batch, PowerShell y herramientas de ajuste</span>. Extienda sus reparaciones de hardware con rendimiento de software estable, repetible y rápido.',
                 'relax.title': '<span class="gold-accent">Relájate</span>',
-                // 'relax.sub' removed
                 'dream.mode': 'Modo:',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurora',
                 'dream.btn.tesseract': 'Teseracto',
                 'dream.btn.fractal': 'Fractal',
-                'terminal.title': 'La <span class="gold-accent">Consola</span>',
-                'terminal.sub': '— línea de comandos interactiva —',
-                'terminal.bar': 'Sigma Performances · Terminal v3.0',
-                'terminal.legend.title': 'comandos disponibles',
-                'terminal.cmd.perf': 'ejecutar optimización con progreso',
-                'terminal.cmd.services': 'top 3 servicios recomendados',
-                'terminal.cmd.languages': 'resumen de la pipeline de scripting',
-                'terminal.cmd.tools': 'detalle de herramientas',
-                'terminal.cmd.clear': 'limpiar consola',
                 'contact.title': 'Contácte-<span class="gold-accent">nos</span>',
                 'contact.sub': '— respondemos en 12 horas —',
                 'contact.location': 'Ottawa, ON · Alcance global',
                 'footer.copyright': '© 2026 Sigma Performances · Optimización profesional de PC',
-                'footer.email': 'Envíanos un correo'
+                'footer.email': 'Envíanos un correo',
+                // CPU Banner
+                'cpu.banner.title': '<span class="gold-accent">Optimización completa</span> del rendimiento de la CPU',
+                'cpu.banner.sub': 'Libere todo el potencial de su CPU.',
+                'cpu.banner.btn': 'Optimizar ahora',
+                // Services
+                'service.1.title': 'Optimización global del sistema Windows',
+                'service.1.desc': 'Utilización del <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">archivo de respuesta gratuito UnattendedWinstall de Memory</a> o un archivo de respuesta configurado personalizado para agilizar la instalación de Windows a través de una unidad USB booteable.',
+                'service.1.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.',
+                'service.2.title': 'Optimización de la CPU',
+                'service.2.desc': 'Modificación de los parámetros avanzados de rendimiento de la CPU en el registro de Windows mediante scripts de Windows. Este proceso tiene como objetivo aumentar los fotogramas por segundo (FPS) y reducir la latencia de la CPU.',
+                'service.2.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.',
+                'service.3.title': 'Optimización del monitor',
+                'service.3.desc': 'Ajuste de precisión de los tiempos de visualización y las tasas de refresco para garantizar una latencia de visualización mínima.',
+                'service.3.note': 'Esta optimización es aplicable a pantallas internas de portátiles y a cualquier pantalla externa conectada a un PC, portátil o consola de juegos.',
+                'service.4.title': 'Optimización del controlador',
+                'service.4.desc': 'Calibración y ajuste de la tasa de sondeo (polling rate) para lograr tiempos de respuesta óptimos durante el juego.',
+                'service.4.note': 'Esta optimización está diseñada para PC, portátiles y consolas de juegos.',
+                'service.5.title': 'Recuperación de archivos',
+                'service.5.desc': 'Empleo de utilidades avanzadas de línea de comandos de Windows para recuperar datos de unidades USB y realizar una limpieza completa del disco antes de la instalación de Windows. Este procedimiento se recomienda en escenarios donde el sistema no responde y los métodos de recuperación estándar no están disponibles.',
+                'service.5.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.',
+                'service.6.title': 'Problemas de sobrecalentamiento',
+                'service.6.desc': 'Implementación de scripts avanzados de Windows para reducir el consumo de energía del sistema mientras se preservan los niveles de rendimiento.',
+                'service.6.note': 'Este enfoque está diseñado para PC y portátiles con Windows; sin embargo, no se recomienda para sistemas con componentes gravemente comprometidos o físicamente dañados.',
+                'service.7.title': 'Instalación de controladores',
+                'service.7.desc': 'Identificación e instalación de controladores de dispositivo óptimamente adaptados a su configuración de hardware específica.',
+                'service.7.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.'
             }
         };
 
@@ -1532,7 +1197,12 @@
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 const raw = getTranslation(key);
-                el.innerHTML = raw.includes('<') ? raw : raw;
+                // Check if the raw string contains HTML tags (like <a> or <span>)
+                if (raw && raw.includes('<')) {
+                    el.innerHTML = raw;
+                } else {
+                    el.textContent = raw;
+                }
             });
         }
 
@@ -1551,7 +1221,7 @@
         applyTranslations();
 
         // ================================================================
-        //  DREAMSCAPE – BEYOND IMAGINATION (now Relax, but keeping canvas)
+        //  DREAMSCAPE – RELAX CANVAS
         // ================================================================
         (function() {
             const canvas = document.getElementById('dreamCanvas');
@@ -1930,179 +1600,8 @@
 
         })();
 
-        // ================================================================
-        //  TERMINAL ENGINE
-        // ================================================================
-        (function() {
-            const outputArea = document.getElementById('outputArea');
-            const cmdInput = document.getElementById('cmdInput');
-
-            function appendOutput(html, className = '') {
-                const div = document.createElement('div');
-                if (className) div.className = className;
-                div.innerHTML = html;
-                outputArea.appendChild(div);
-                outputArea.scrollTop = outputArea.scrollHeight;
-            }
-
-            function appendLine(text, isCommand = false) {
-                if (isCommand) {
-                    appendOutput(`<span class="prompt-cmd">C:\\sigma&gt;</span> <span class="cmd-text">${text}</span>`, 'line');
-                } else {
-                    appendOutput(`<span class="output">${text}</span>`, 'output');
-                }
-            }
-
-            function clearInteractive() {
-                outputArea.innerHTML = '';
-            }
-
-            function runOptimization() {
-                clearInteractive();
-                const msgs = {
-                    init: 'Initializing optimization engine...',
-                    scan: 'Scanning registry for performance bottlenecks...',
-                    apply: 'Applying advanced performance tweaks...',
-                    startup: 'Optimizing startup items and background services...',
-                    clean: 'Cleaning temporary files and system cache...',
-                    calibrate: 'Calibrating power plan for maximum efficiency...',
-                    done: 'Optimization complete! <span class="highlight">32%</span> performance improvement.'
-                };
-                const steps = [
-                    { msg: msgs.init, delay: 300 },
-                    { msg: msgs.scan, delay: 400 },
-                    { msg: msgs.apply, delay: 500 },
-                    { msg: msgs.startup, delay: 400 },
-                    { msg: msgs.clean, delay: 400 },
-                    { msg: msgs.calibrate, delay: 400 },
-                    { msg: msgs.done, delay: 300 }
-                ];
-                cmdInput.disabled = true;
-                cmdInput.style.opacity = '0.5';
-                let progress = 0;
-                const progressHtml = `
-                <div class="progress-container">
-                    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
-                    <span class="progress-label" id="progressLabel">0%</span>
-                </div>
-                `;
-                const progDiv = document.createElement('div');
-                progDiv.className = 'output';
-                progDiv.innerHTML = progressHtml;
-                outputArea.appendChild(progDiv);
-                outputArea.scrollTop = outputArea.scrollHeight;
-                let stepIndex = 0;
-                const intervalId = setInterval(() => {
-                    if (stepIndex < steps.length) {
-                        const step = steps[stepIndex];
-                        const msgDiv = document.createElement('div');
-                        msgDiv.className = 'output';
-                        msgDiv.innerHTML =
-                            `<i class="fas fa-spinner fa-spin" style="color:#c9a84c;"></i> ${step.msg}`;
-                        outputArea.appendChild(msgDiv);
-                        outputArea.scrollTop = outputArea.scrollHeight;
-                        progress = Math.min(100, (stepIndex + 1) / steps.length * 100);
-                        const fill = document.getElementById('progressFill');
-                        const label = document.getElementById('progressLabel');
-                        if (fill) fill.style.width = progress + '%';
-                        if (label) label.textContent = Math.round(progress) + '%';
-                        stepIndex++;
-                    } else {
-                        clearInterval(intervalId);
-                        cmdInput.disabled = false;
-                        cmdInput.style.opacity = '1';
-                        const finalMsg = document.createElement('div');
-                        finalMsg.className = 'output';
-                        finalMsg.innerHTML =
-                            `<i class="fas fa-check-circle" style="color:#c9a84c;"></i> <span class="highlight">System ready.</span>`;
-                        outputArea.appendChild(finalMsg);
-                        outputArea.scrollTop = outputArea.scrollHeight;
-                    }
-                }, 600);
-            }
-
-            function handleServices() {
-                appendOutput(`
-                <i class="fas fa-star" style="color:#c9a84c;"></i> <span class="highlight">Top 3 Services for Gamers & Power Users:</span><br>
-                <span style="padding-left:1.5rem; display:block;">
-                    <span class="highlight-cyan">[6] Controller latency optimization – Reduces input lag using HIDUSBF and polling rate tools. Essential for competitive gaming.</span><br>
-                    <span class="highlight-cyan">[8] Overheating reduction – Custom power plan scripts that lower CPU/GPU temps without losing performance.</span><br>
-                    <span class="highlight-cyan">[1] Performance scripting – Deep registry and service tweaks that give a permanent FPS boost.</span>
-                </span>
-                `, 'output');
-            }
-
-            function handleLanguages() {
-                appendOutput(`
-                <i class="fas fa-sitemap" style="color:#c9a84c;"></i> <span class="highlight">Our Scripting Pipeline:</span><br>
-                <span style="padding-left:1.5rem; display:block; color:#b9b3a8;">
-                    <span class="highlight">Answer Files (Unattended XML) → Deploy base Windows image</span><br>
-                    &nbsp;&nbsp;&nbsp;↓<br>
-                    <span class="highlight">Batch (.bat) → Automate driver installation, registry imports, and first‑boot setup</span><br>
-                    &nbsp;&nbsp;&nbsp;↓<br>
-                    <span class="highlight">PowerShell (.ps1) → Deep system tuning, service optimization, and health checks</span>
-                </span>
-                `, 'output');
-            }
-
-            function handleTools() {
-                appendOutput(`
-                <i class="fas fa-toolbox" style="color:#c9a84c;"></i> <span class="highlight">Tool Breakdown:</span><br>
-                <span style="padding-left:1.5rem; display:block; color:#b9b3a8;">
-                    <span class="highlight-cyan">HIDUSBF – USB input lag reduction & polling rate booster</span><br>
-                    <span class="highlight-cyan">SDIO – Snappy Driver Installer Origin – offline driver management</span><br>
-                    <span class="highlight-cyan">Registry Editor – Manual and scripted system tweaks</span><br>
-                    <span class="highlight-cyan">CPU-Z – Hardware diagnostics and benchmarking</span><br>
-                    <span class="highlight-cyan">Rufus – Bootable USB creation for Windows deployment</span><br>
-                    <span class="highlight-cyan">Revo / BCUninstaller – Deep bloatware and leftover file removal</span><br>
-                    <span class="highlight-cyan">Process Explorer – Advanced task manager for debugging</span><br>
-                    <span class="highlight-cyan">AnyDesk – Remote support for quick fixes</span>
-                </span>
-                `, 'output');
-            }
-
-            function processCommand(input) {
-                const trimmed = input.trim();
-                if (!trimmed) return;
-                appendLine(trimmed, true);
-                const lower = trimmed.toLowerCase();
-
-                if (lower === 'sigma perf' || lower === 'sigma performance' || lower === 'performance') {
-                    runOptimization();
-                } else if (lower === 'services') {
-                    handleServices();
-                } else if (lower === 'languages') {
-                    handleLanguages();
-                } else if (lower === 'tools') {
-                    handleTools();
-                } else if (lower === 'clear') {
-                    clearInteractive();
-                } else {
-                    appendOutput(
-                        `<span class="dim">❌ Unknown command. See the legend below for available commands.</span>`,
-                        'output');
-                }
-                outputArea.scrollTop = outputArea.scrollHeight;
-            }
-
-            cmdInput.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') {
-                    const val = this.value;
-                    processCommand(val);
-                    this.value = '';
-                    e.preventDefault();
-                }
-            });
-
-            document.querySelector('.terminal-window').addEventListener('click', function(e) {
-                if (e.target.tagName !== 'INPUT') cmdInput.focus();
-            });
-
-        })();
-
         console.log('Sigma Performances · Professional PC Optimization loaded.');
         console.log('🧘 Relax section — breathe, unwind, reset.');
-        console.log('🖥️  Terminal: commands: sigma perf, services, languages, tools, clear');
     </script>
 </body>
 </html>

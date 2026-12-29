@@ -3,1006 +3,1471 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sigma Performances · Professional PC Optimization</title>
+    <title>Sigma Performances — Windows Performance Engineering</title>
+    <meta name="description" content="Registry-level Windows optimization. 90+ CPU parameters tested. Monitors, controllers, mice and keyboards tuned. No aim tweaks. No ping myths. Only what the machine can prove." />
+    <meta name="theme-color" content="#07090c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307090c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23c9a84c'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
-        /* ---------- RESET & BASE ---------- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* ============================================================
+           01 — DESIGN TOKENS
+           ============================================================ */
+        :root {
+            --bg: #07090c;
+            --bg-2: #0a0d11;
+            --panel: #0e1116;
+            --panel-2: #12161c;
+            --line: #1a1f26;
+            --line-2: #262c35;
+            --ink: #ece6dc;
+            --ink-2: #b9b3a8;
+            --muted: #7a8a94;
+            --dim: #46545f;
+            --gold: #c9a84c;
+            --gold-hi: #e8c97a;
+            --gold-lo: rgba(201, 168, 76, .08);
+            --cyan: #35d6ff;
+            --magenta: #c86bff;
+            --red: #ff6b6b;
+            --green: #6ee7a8;
+
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-mono: 'Courier Prime', ui-monospace, monospace;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+            --ease: cubic-bezier(.16, 1, .3, 1);
+            --maxw: 1200px;
+            --pad: clamp(1.25rem, 4vw, 2.5rem);
+            --sec: clamp(5rem, 11vw, 9rem);
         }
 
+        /* ============================================================
+           02 — RESET
+           ============================================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+            -webkit-text-size-adjust: 100%;
+        }
         body {
-            background: #0a0c0f;
-            background-image: radial-gradient(ellipse at 50% 0%, #141a22 0%, #0a0c0f 70%);
-            font-family: 'Courier Prime', 'Times New Roman', monospace;
-            color: #b9b3a8;
+            background: var(--bg);
+            background-image: radial-gradient(ellipse 90% 60% at 50% 0%, #11161d 0%, var(--bg) 62%);
+            color: var(--ink-2);
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 16px;
+            line-height: 1.7;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 1.5rem;
-            position: relative;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
+        img, svg { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button, select { font: inherit; }
+        ::selection { background: rgba(201, 168, 76, .25); color: var(--ink); }
 
-        /* ---------- MATRIX BACKGROUND (FIXED) ---------- */
+        /* ============================================================
+           03 — ATMOSPHERE
+           ============================================================ */
         .matrix-bg {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
-            opacity: 0.22;
-            will-change: transform;
+            opacity: .14;
         }
         .matrix-bg span {
             position: absolute;
             top: -10vh;
-            font-family: 'Courier Prime', monospace;
+            font-family: var(--font-mono);
             font-weight: 700;
-            color: #d4b85a;
-            text-shadow: 0 0 12px rgba(201, 168, 76, 0.30), 0 0 40px rgba(201, 168, 76, 0.08);
+            color: var(--gold);
+            text-shadow: 0 0 12px rgba(201, 168, 76, .28), 0 0 40px rgba(201, 168, 76, .08);
             animation: matrixFall linear infinite;
             will-change: transform, opacity;
             user-select: none;
-            pointer-events: none;
             backface-visibility: hidden;
         }
         @keyframes matrixFall {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.9);
-                opacity: 0;
-            }
-            8% {
-                opacity: 1;
-            }
-            88% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(110vh) rotate(720deg) scale(1.1);
-                opacity: 0;
-            }
+            0%   { transform: translateY(0) rotate(0deg) scale(.9); opacity: 0; }
+            8%   { opacity: 1; }
+            88%  { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(1.1); opacity: 0; }
         }
 
-        /* scanline overlay */
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(0deg,
-                    rgba(0, 0, 0, 0.18) 0px,
-                    rgba(0, 0, 0, 0.18) 2px,
-                    transparent 2px,
-                    transparent 8px);
+            inset: 0;
+            z-index: 900;
             pointer-events: none;
-            z-index: 999;
+            background: repeating-linear-gradient(0deg,
+                rgba(0, 0, 0, .16) 0px,
+                rgba(0, 0, 0, .16) 1px,
+                transparent 1px,
+                transparent 7px);
+            opacity: .5;
         }
-
         body::after {
             content: '';
             position: fixed;
+            inset: 0;
+            z-index: 899;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 52%, #040506 100%);
+        }
+
+        /* ============================================================
+           04 — SCROLL PROGRESS
+           ============================================================ */
+        .scroll-progress {
+            position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(ellipse at center, transparent 55%, #050607 100%);
-            pointer-events: none;
-            z-index: 998;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--cyan));
+            z-index: 1000;
+            transition: width .1s linear;
+            box-shadow: 0 0 12px rgba(201, 168, 76, .5);
         }
 
-        .container {
-            max-width: 1200px;
-            width: 100%;
-            position: relative;
-            z-index: 10;
-        }
-
-        .frame {
-            border: 2px solid #2a2e36;
-            border-radius: 12px;
-            background: #0f1217;
-            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9), 0 0 60px rgba(201, 168, 76, 0.02), 0 0 0 1px #1a1e24 inset;
-            padding: 2.5rem 2.5rem;
-            position: relative;
-            backdrop-filter: blur(2px);
-            margin-bottom: 1rem;
-            transition: box-shadow 0.3s ease;
-        }
-        .frame:hover {
-            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9), 0 0 80px rgba(201, 168, 76, 0.04), 0 0 0 1px #2a2e36 inset;
-        }
-        .frame::after {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            right: 8px;
-            bottom: 8px;
-            border: 1px solid rgba(201, 168, 76, 0.06);
-            border-radius: 6px;
-            pointer-events: none;
-        }
-
-        h1,
-        h2,
-        h3,
-        .logo-text {
-            font-family: 'Playfair Display', 'Georgia', serif;
-            font-weight: 600;
-            color: #e8e0d5;
-            letter-spacing: 0.02em;
-        }
-        .gold-accent {
-            color: #c9a84c;
-            text-shadow: 0 0 20px rgba(201, 168, 76, 0.1);
-        }
-        .muted-teal {
-            color: #5f7b89;
-        }
-        .serif-italic {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-        }
-        .mono-detail {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.85rem;
-            color: #7a8a94;
-            letter-spacing: 0.04em;
-        }
-        .divider-line {
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #3b4452, #c9a84c, #3b4452, transparent);
-            margin: 2.5rem 0;
-            opacity: 0.3;
-        }
-
-        /* ---------- HEADER ---------- */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            padding-bottom: 1.2rem;
-            border-bottom: 1px solid #1e232b;
-            margin-bottom: 2.2rem;
-            gap: 1rem;
-        }
-        .logo {
+        /* ============================================================
+           05 — BOOT OVERLAY
+           ============================================================ */
+        .boot {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: var(--bg);
             display: flex;
             flex-direction: column;
-            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            transition: opacity .6s ease, visibility .6s ease;
         }
-        .logo-text {
-            font-size: 1.8rem;
+        .boot.done { opacity: 0; visibility: hidden; }
+        .boot-logo {
+            font-family: var(--font-display);
             font-weight: 700;
-            letter-spacing: 0.1em;
+            font-size: clamp(1.6rem, 5vw, 2.6rem);
+            letter-spacing: .12em;
+            color: var(--ink);
+            text-align: center;
             line-height: 1.1;
         }
-        .logo-sub {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.55rem;
-            letter-spacing: 0.4em;
-            color: #5f7b89;
-            margin-top: -0.1rem;
+        .boot-logo span { display: block; color: var(--gold); font-size: .62em; letter-spacing: .3em; margin-top: .35em; }
+        .boot-lines {
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            letter-spacing: .08em;
+            color: var(--dim);
+            text-align: left;
+            min-width: min(340px, 80vw);
         }
-        .header-right {
+        .boot-lines div {
+            opacity: 0;
+            transform: translateY(4px);
+            transition: all .28s ease;
+        }
+        .boot-lines div.in { opacity: 1; transform: none; }
+        .boot-lines b { color: var(--green); font-weight: 400; }
+        .boot-skip {
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--dim);
+            border: 1px solid var(--line-2);
+            background: transparent;
+            padding: .35rem .9rem;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: .25s ease;
+        }
+        .boot-skip:hover { color: var(--ink); border-color: var(--gold); }
+
+        /* ============================================================
+           06 — LAYOUT
+           ============================================================ */
+        .wrap {
+            width: 100%;
+            max-width: var(--maxw);
+            margin-inline: auto;
+            padding-inline: var(--pad);
+            position: relative;
+            z-index: 2;
+        }
+        section { position: relative; z-index: 2; }
+        .sec-pad { padding-block: var(--sec); }
+        .hairline {
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, var(--line-2), var(--gold), var(--line-2), transparent);
+            opacity: .45;
+        }
+
+        /* ============================================================
+           07 — TYPOGRAPHY
+           ============================================================ */
+        h1, h2, h3, h4, .display {
+            font-family: var(--font-display);
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: .01em;
+            line-height: 1.12;
+        }
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: .66rem;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: .8rem;
+            margin-bottom: 1.4rem;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+        .grad {
+            background: linear-gradient(100deg, var(--gold-hi) 0%, var(--gold) 42%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        .gold-accent { color: var(--gold); }
+        .muted { color: var(--muted); }
+        .lead { font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--ink-2); line-height: 1.75; }
+        .mono { font-family: var(--font-mono); }
+
+        /* ============================================================
+           08 — NAV
+           ============================================================ */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 800;
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            background: rgba(7, 9, 12, .72);
+            border-bottom: 1px solid rgba(26, 31, 38, .9);
+        }
+        .nav-inner {
+            max-width: var(--maxw);
+            margin-inline: auto;
+            padding: 1rem var(--pad);
             display: flex;
             align-items: center;
-            gap: 1.8rem;
-            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .brand { display: flex; flex-direction: column; line-height: 1; flex-shrink: 0; }
+        .brand-main {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: .1em;
+            color: var(--ink);
+        }
+        .brand-main em { font-style: normal; color: var(--gold); }
+        .brand-sub {
+            font-family: var(--font-mono);
+            font-size: .5rem;
+            letter-spacing: .34em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-top: .35rem;
         }
         .nav-links {
             display: flex;
-            gap: 2.5rem;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.75rem;
+            align-items: center;
+            gap: 2rem;
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            letter-spacing: .16em;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
         }
         .nav-links a {
-            color: #8e9bab;
-            text-decoration: none;
-            transition: color 0.25s ease;
-            border-bottom: 1px solid transparent;
-            padding-bottom: 0.2rem;
-        }
-        .nav-links a:hover {
-            color: #c9a84c;
-            border-bottom-color: #c9a84c;
-        }
-        .lang-switcher {
+            color: var(--muted);
             position: relative;
-            display: inline-block;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
+            padding-bottom: .25rem;
+            transition: color .25s ease;
         }
-        .lang-switcher select {
-            background: #0f1217;
-            color: #8e9bab;
-            border: 1px solid #2a2e36;
-            border-radius: 4px;
-            padding: 0.4rem 1.8rem 0.4rem 0.8rem;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width .35s var(--ease);
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+
+        .lang { position: relative; font-family: var(--font-mono); font-size: .65rem; }
+        .lang select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--line-2);
+            border-radius: 2px;
+            padding: .38rem 1.6rem .38rem .65rem;
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .12em;
             text-transform: uppercase;
             cursor: pointer;
             outline: none;
-            appearance: none;
-            -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0l4 6 4-6z' fill='%235f7389'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0l4 6 4-6z' fill='%237a8a94'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 0.6rem center;
+            background-position: right .55rem center;
             background-size: 8px 6px;
-            transition: border-color 0.3s, color 0.3s;
-            min-width: 70px;
+            transition: .25s ease;
         }
-        .lang-switcher select:hover {
-            border-color: #c9a84c;
-            color: #e8e0d5;
-        }
-        .lang-switcher select:focus {
-            border-color: #c9a84c;
-            box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.1);
-        }
-        .lang-switcher select option {
-            background: #0f1217;
-            color: #e8e0d5;
-        }
+        .lang select:hover, .lang select:focus { border-color: var(--gold); color: var(--ink); }
+        .lang select option { background: var(--panel); color: var(--ink); }
 
-        /* ---------- HERO ---------- */
-        .hero {
+        /* ============================================================
+           09 — BUTTONS
+           ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            padding: .78rem 1.6rem;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all .35s var(--ease);
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .btn i { font-size: .72rem; transition: transform .35s var(--ease); }
+        .btn:hover i { transform: translateX(4px); }
+        .btn-primary {
+            background: var(--gold);
+            color: #0a0c0f;
+            border-color: var(--gold);
+        }
+        .btn-primary:hover {
+            background: var(--gold-hi);
+            border-color: var(--gold-hi);
+            box-shadow: 0 0 36px rgba(201, 168, 76, .22);
+            transform: translateY(-1px);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink-2);
+            border-color: var(--line-2);
+        }
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--ink);
+            background: var(--gold-lo);
+        }
+        .btn-sm { padding: .55rem 1.1rem; font-size: .62rem; }
+
+        /* ============================================================
+           10 — HERO
+           ============================================================ */
+        .hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
+        .hero-grid {
             display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 3rem;
-            margin-bottom: 1.5rem;
+            grid-template-columns: 1.15fr .85fr;
+            gap: clamp(2rem, 5vw, 4rem);
             align-items: center;
         }
         .hero h1 {
-            font-size: 3.2rem;
-            line-height: 1.1;
+            font-size: clamp(2.2rem, 5.4vw, 4rem);
             font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #e8e0d5;
+            line-height: 1.06;
+            margin-bottom: 1.6rem;
         }
-        .hero .tagline {
-            font-size: 1.1rem;
-            color: #9aabb8;
-            margin-bottom: 1.8rem;
-            border-left: 3px solid #c9a84c;
-            padding-left: 1.2rem;
-            line-height: 1.6;
+        .hero-tag {
+            font-size: clamp(.98rem, 1.5vw, 1.12rem);
+            color: var(--ink-2);
+            line-height: 1.75;
+            border-left: 2px solid var(--gold);
+            padding-left: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 46ch;
         }
-        .hero .btn-group {
-            display: flex;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
-        .btn-primary {
-            background: transparent;
-            color: #c9a84c;
-            border: 1.5px solid #c9a84c;
-            padding: 0.7rem 2.2rem;
-            border-radius: 0;
-            font-family: 'Courier Prime', monospace;
-            font-weight: 700;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            background: rgba(201, 168, 76, 0.02);
-            box-shadow: 0 0 20px rgba(201, 168, 76, 0);
-        }
-        .btn-primary:hover {
-            background: #c9a84c;
-            color: #0a0c0f;
-            box-shadow: 0 0 40px rgba(201, 168, 76, 0.15);
-            transform: scale(1.02);
-        }
-        .btn-secondary {
-            background: transparent;
-            color: #8e9bab;
-            border: 1px solid #2a2e36;
-            padding: 0.7rem 2.2rem;
-            border-radius: 0;
-            font-family: 'Courier Prime', monospace;
-            font-weight: 400;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-        .btn-secondary:hover {
-            border-color: #5f7b89;
-            color: #e8e0d5;
-            box-shadow: 0 0 30px rgba(90, 120, 150, 0.05);
-        }
-        .hero-statue {
-            text-align: right;
-            font-size: 5rem;
-            color: #2a3542;
-            line-height: 1;
-            border-right: 2px solid #1e232b;
-            padding-right: 2rem;
-        }
-        .hero-statue i {
-            display: block;
-            font-size: 5rem;
-            color: #c9a84c;
-            opacity: 0.15;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 60px rgba(201, 168, 76, 0.05);
-        }
-        .hero-statue .statue-label {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.3em;
-            color: #4a5a66;
-            text-transform: uppercase;
-        }
+        .hero-cta { display: flex; gap: .9rem; flex-wrap: wrap; }
 
-        /* ---------- STATS ---------- */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.5rem;
-            padding: 1.2rem 0;
-            border-top: 1px solid #1a1f26;
-            border-bottom: 1px solid #1a1f26;
-            margin: 1.5rem 0 2.5rem 0;
+        .console {
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--line-2);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 0 60px rgba(0, 0, 0, .4);
         }
-        .stat-item {
+        .console-bar {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .65rem .9rem;
+            border-bottom: 1px solid var(--line);
+            background: rgba(0, 0, 0, .3);
+        }
+        .console-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+        .console-dot.g { background: rgba(201, 168, 76, .7); }
+        .console-dot.c { background: rgba(53, 214, 255, .6); }
+        .console-title {
+            font-family: var(--font-mono);
+            font-size: .58rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-left: auto;
+        }
+        .console-body {
+            padding: 1.2rem 1.1rem 1.4rem;
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            line-height: 1.95;
+            color: var(--muted);
+        }
+        .console-body .row {
+            display: flex;
+            gap: .8rem;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: all .4s var(--ease);
+        }
+        .console-body .row.in { opacity: 1; transform: none; }
+        .console-body .k { color: var(--dim); min-width: 92px; }
+        .console-body .v { color: var(--ink-2); }
+        .console-body .ok { color: var(--green); }
+        .console-body .g { color: var(--gold); }
+        .console-sep { height: 1px; background: var(--line); margin: .7rem 0; }
+        .cursor {
+            display: inline-block;
+            width: 7px;
+            height: 13px;
+            background: var(--gold);
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 1.1s steps(2, start) infinite;
+        }
+        @keyframes blink { to { visibility: hidden; } }
+
+        /* ============================================================
+           11 — STATS
+           ============================================================ */
+        .stats {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(14, 17, 22, .7), rgba(14, 17, 22, 0));
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .stat {
+            padding: 2rem 1rem;
             text-align: center;
-            padding: 0.5rem;
-            border-right: 1px solid #181d24;
+            border-right: 1px solid var(--line);
         }
-        .stat-item:last-child {
-            border-right: none;
-        }
-        .stat-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+        .stat:last-child { border-right: none; }
+        .stat-num {
+            font-family: var(--font-display);
             font-weight: 700;
-            color: #c9a84c;
+            font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+            color: var(--gold);
             display: block;
-            line-height: 1.2;
-            text-shadow: 0 0 20px rgba(201, 168, 76, 0.1);
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(201, 168, 76, .18);
         }
         .stat-label {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.6rem;
+            font-family: var(--font-mono);
+            font-size: .58rem;
+            letter-spacing: .2em;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: #5f7389;
+            color: var(--muted);
+            margin-top: .7rem;
+            display: block;
         }
 
-        /* ---------- SERVICES ---------- */
-        .section-head {
-            margin-bottom: 2.5rem;
-        }
-        .section-head h2 {
-            font-size: 2.2rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-        }
-        .section-head .sub {
-            font-family: 'Courier Prime', monospace;
-            color: #5f7389;
-            font-size: 0.75rem;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            margin-top: 0.2rem;
-        }
-
-        .services-grid {
+        /* ============================================================
+           12 — STORY
+           ============================================================ */
+        .story-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
+            grid-template-columns: .95fr 1.05fr;
+            gap: clamp(2rem, 5vw, 4.5rem);
+            align-items: start;
+        }
+        .story h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 1.8rem; }
+        .story p { margin-bottom: 1.2rem; color: var(--ink-2); line-height: 1.85; }
+        .story p strong { color: var(--ink); font-weight: 500; }
+
+        .pull {
+            margin-top: 2rem;
+            padding: 1.6rem 1.8rem;
+            border-left: 2px solid var(--gold);
+            background: linear-gradient(90deg, rgba(201, 168, 76, .06), transparent);
+        }
+        .pull-q {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+            color: var(--ink);
+            line-height: 1.4;
+        }
+        .pull-by {
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-top: .9rem;
         }
 
-        .service-card {
-            border: 1px solid #1e232b;
-            padding: 1.8rem 1.5rem 1.5rem;
-            background: rgba(15, 18, 23, 0.4);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            position: relative;
-            backdrop-filter: blur(2px);
+        .pills-box {
+            border: 1px solid var(--line);
             border-radius: 6px;
+            padding: 1.8rem;
+            background: rgba(14, 17, 22, .5);
+        }
+        .pills-label {
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+        }
+        .pills-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+        .pills { display: flex; flex-wrap: wrap; gap: .55rem; }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            font-family: var(--font-mono);
+            font-size: .66rem;
+            letter-spacing: .06em;
+            color: var(--muted);
+            border: 1px solid var(--line-2);
+            border-radius: 100px;
+            padding: .38rem .85rem;
+            background: rgba(0, 0, 0, .25);
+        }
+        .pill i { color: var(--red); font-size: .55rem; }
+        .pills-note {
+            margin-top: 1.4rem;
+            font-size: .86rem;
+            color: var(--ink-2);
+            line-height: 1.7;
+        }
+        .pills-note strong { color: var(--gold); font-weight: 500; }
+
+        /* ============================================================
+           13 — SECTION HEADS
+           ============================================================ */
+        .sec-head { max-width: 720px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+        .sec-head h2 { font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 1rem; }
+        .sec-head p { color: var(--muted); max-width: 56ch; }
+
+        /* ============================================================
+           14 — METHOD
+           ============================================================ */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .method-card {
+            background: var(--bg-2);
+            padding: 2rem 1.6rem 1.8rem;
+            position: relative;
+            transition: background .4s ease;
+        }
+        .method-card:hover { background: var(--panel); }
+        .method-num {
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .2em;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 1.2rem;
+        }
+        .method-card h3 { font-size: 1.1rem; margin-bottom: .7rem; }
+        .method-card p { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+        .method-card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .5s var(--ease);
+        }
+        .method-card:hover::after { transform: scaleX(1); }
+
+        /* ============================================================
+           15 — PRICING
+           ============================================================ */
+        .price-group { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+        .price-group:first-of-type { margin-top: 0; }
+        .price-group-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .price-group-head h3 {
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+        .price-group-head::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+        .price-grid { display: grid; gap: 1rem; }
+        .price-grid.opt { grid-template-columns: repeat(2, 1fr); }
+        .price-grid.other { grid-template-columns: repeat(3, 1fr); }
+
+        .price-card {
+            position: relative;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: linear-gradient(180deg, rgba(18, 22, 28, .7), rgba(14, 17, 22, .5));
+            padding: 1.6rem 1.5rem 1.4rem;
             display: flex;
             flex-direction: column;
+            transition: border-color .4s ease, transform .4s var(--ease), box-shadow .4s ease;
+            overflow: hidden;
         }
-        .service-card:hover {
-            border-color: #c9a84c;
-            background: rgba(201, 168, 76, 0.03);
-            transform: translateY(-6px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 50px rgba(201, 168, 76, 0.03);
+        .price-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 168, 76, .07), transparent 70%);
+            opacity: 0;
+            transition: opacity .4s ease;
+            pointer-events: none;
         }
-        .service-card .service-num {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.6rem;
-            color: #c9a84c;
-            letter-spacing: 0.15em;
-            border-bottom: 1px solid #2a2e36;
-            padding-bottom: 0.5rem;
-            margin-bottom: 0.8rem;
-            display: inline-block;
-            align-self: flex-start;
+        .price-card:hover {
+            border-color: rgba(201, 168, 76, .5);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
         }
-        .service-card h3 {
-            font-size: 1.05rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: #e8e0d5;
-            line-height: 1.3;
+        .price-card:hover::before { opacity: 1; }
+
+        .price-card.featured {
+            border-color: rgba(201, 168, 76, .45);
+            background: linear-gradient(180deg, rgba(201, 168, 76, .07), rgba(14, 17, 22, .6));
+            box-shadow: 0 0 50px rgba(201, 168, 76, .06);
         }
-        .service-card .service-desc {
-            font-size: 0.85rem;
-            color: #9aabb8;
-            line-height: 1.7;
-            margin-bottom: 0.8rem;
-            flex: 1;
-        }
-        .service-card .service-desc a {
-            color: #c9a84c;
-            text-decoration: none;
-            border-bottom: 1px dotted #c9a84c;
-            transition: color 0.3s, border-color 0.3s;
-        }
-        .service-card .service-desc a:hover {
-            color: #e8e0d5;
-            border-bottom-color: #e8e0d5;
-        }
-        .service-card .service-note {
-            font-size: 0.72rem;
-            color: #6a7a84;
-            line-height: 1.6;
-            border-top: 1px solid rgba(42, 46, 54, 0.5);
-            padding-top: 0.7rem;
-            margin-top: 0.2rem;
+        .pc-top {
             display: flex;
             align-items: flex-start;
-            gap: 0.5rem;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
         }
-        .service-card .service-note i {
-            color: #5f7b89;
-            font-size: 0.65rem;
-            margin-top: 0.2rem;
-            flex-shrink: 0;
+        .pc-tag {
+            font-family: var(--font-mono);
+            font-size: .52rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(201, 168, 76, .4);
+            padding: .28rem .6rem;
+            border-radius: 2px;
+            background: rgba(201, 168, 76, .06);
+            visibility: hidden;
         }
-        .service-card .service-note .note-text {
-            color: #7a8a94;
+        .pc-tag.show { visibility: visible; }
+        .pc-price {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+            color: var(--ink);
+            line-height: 1;
+            white-space: nowrap;
         }
+        .pc-price.free { color: var(--green); }
+        .price-card.featured .pc-price { color: var(--gold); }
+        .price-card h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.08rem;
+            color: var(--ink);
+            margin-bottom: .55rem;
+        }
+        .price-card p {
+            font-size: .86rem;
+            color: var(--muted);
+            line-height: 1.72;
+            flex: 1;
+        }
+        .pc-note {
+            margin-top: 1rem;
+            padding-top: .8rem;
+            border-top: 1px solid var(--line);
+            display: flex;
+            gap: .55rem;
+            align-items: flex-start;
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .04em;
+            color: var(--dim);
+            line-height: 1.6;
+        }
+        .pc-note i { color: var(--dim); font-size: .58rem; margin-top: .15rem; }
 
-        /* ---------- PARTNERSHIP ---------- */
-        .partnership-box {
-            border-left: 4px solid #c9a84c;
-            padding: 1.5rem 2rem;
-            margin: 2rem 0;
-            background: rgba(201, 168, 76, 0.02);
-            border: 1px solid #1a1f26;
-            border-left-width: 4px;
-            box-shadow: 0 0 40px rgba(201, 168, 76, 0.02);
+        /* ============================================================
+           16 — PARTNERSHIP
+           ============================================================ */
+        .partner {
+            border: 1px solid var(--line);
+            border-left: 2px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+            padding: clamp(1.8rem, 4vw, 2.6rem);
+            background: linear-gradient(90deg, rgba(201, 168, 76, .05), rgba(14, 17, 22, .3));
         }
-        .partnership-box p {
-            color: #b9b3a8;
-            line-height: 1.8;
+        .partner h3 {
+            font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+            margin-bottom: .9rem;
+            display: flex;
+            align-items: center;
+            gap: .9rem;
         }
-        .partnership-box strong {
-            color: #e8e0d5;
-        }
+        .partner h3 i { color: var(--gold); font-size: .9em; }
+        .partner p { color: var(--ink-2); line-height: 1.85; max-width: 72ch; }
+        .partner .gold-accent { color: var(--gold); }
 
-        /* ---------- RELAX ---------- */
-        .relax-section {
-            margin: 2rem 0 1rem 0;
-            border-top: 1px solid #1a1f26;
-            padding-top: 2rem;
-        }
+        /* ============================================================
+           17 — RELAX
+           ============================================================ */
         .relax-wrapper {
             position: relative;
-            border: 1px solid #2a2e36;
+            border: 1px solid var(--line-2);
             border-radius: 8px;
             overflow: hidden;
             background: #050608;
-            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9), 0 0 60px rgba(201, 168, 76, 0.03);
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, .9), 0 0 60px rgba(201, 168, 76, .03);
             aspect-ratio: 16 / 7;
-            min-height: 280px;
+            min-height: 300px;
             width: 100%;
         }
-        #dreamCanvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-            cursor: default;
-        }
+        #dreamCanvas { display: block; width: 100%; height: 100%; }
         .relax-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 0.8rem 1.5rem;
-            background: linear-gradient(0deg, rgba(5, 6, 8, 0.88) 0%, transparent 100%);
+            padding: 1rem 1.4rem;
+            background: linear-gradient(0deg, rgba(5, 6, 8, .9), transparent);
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 0.8rem;
+            gap: .8rem;
             pointer-events: none;
         }
-        .relax-overlay>* {
-            pointer-events: auto;
-        }
+        .relax-overlay > * { pointer-events: auto; }
         .dream-mode-indicator {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.25em;
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .22em;
             text-transform: uppercase;
-            color: #8e9bab;
+            color: var(--muted);
         }
-        .dream-mode-indicator span {
-            color: #c9a84c;
-        }
-        .dream-controls {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
+        .dream-mode-indicator span { color: var(--gold); }
+        .dream-controls { display: flex; gap: .5rem; flex-wrap: wrap; }
         .dream-btn {
-            background: rgba(15, 18, 23, 0.7);
-            border: 1px solid #2a2e36;
-            color: #8e9bab;
-            padding: 0.25rem 0.9rem;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.1em;
+            background: rgba(14, 17, 22, .7);
+            border: 1px solid var(--line-2);
+            color: var(--muted);
+            padding: .32rem .9rem;
+            font-family: var(--font-mono);
+            font-size: .58rem;
+            letter-spacing: .1em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all .3s ease;
             border-radius: 3px;
             backdrop-filter: blur(4px);
             user-select: none;
         }
-        .dream-btn:hover {
-            border-color: #c9a84c;
-            color: #e8e0d5;
-            background: rgba(201, 168, 76, 0.08);
-        }
-        .dream-btn.active {
-            border-color: #c9a84c;
-            color: #c9a84c;
-            background: rgba(201, 168, 76, 0.12);
-            box-shadow: 0 0 20px rgba(201, 168, 76, 0.05);
-        }
-        .dream-btn i {
-            margin-right: 0.3rem;
-            font-size: 0.7rem;
-        }
+        .dream-btn:hover { border-color: var(--gold); color: var(--ink); background: rgba(201, 168, 76, .08); }
+        .dream-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201, 168, 76, .12); }
+        .dream-btn i { margin-right: .3rem; font-size: .66rem; }
 
-        /* ---------- CONTACT ---------- */
-        .contact-area {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem 4rem;
-            margin-top: 1.5rem;
-            padding: 1.5rem 0;
-            justify-content: center;
+        /* ============================================================
+           18 — CONTACT
+           ============================================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 5vw, 4rem);
         }
-        .contact-detail {
+        .contact-card {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 1.8rem;
+            background: rgba(14, 17, 22, .5);
             display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+        .contact-row { display: flex; align-items: flex-start; gap: 1rem; }
+        .contact-ico {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--line-2);
+            border-radius: 4px;
+            color: var(--gold);
+            font-size: .9rem;
+            background: rgba(201, 168, 76, .04);
+        }
+        .contact-k {
+            font-family: var(--font-mono);
+            font-size: .55rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--dim);
+            display: block;
+            margin-bottom: .3rem;
+        }
+        .contact-v { color: var(--ink-2); font-size: .95rem; word-break: break-word; }
+
+        .socials { display: flex; flex-wrap: wrap; gap: .6rem; }
+        .social {
+            display: inline-flex;
             align-items: center;
-            gap: 1rem;
-            font-size: 1rem;
+            gap: .5rem;
+            font-family: var(--font-mono);
+            font-size: .64rem;
+            letter-spacing: .06em;
+            color: var(--muted);
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            padding: .5rem .85rem;
+            background: rgba(0, 0, 0, .25);
+            transition: all .3s ease;
+            cursor: pointer;
         }
-        .contact-detail i {
-            width: 2rem;
-            color: #c9a84c;
-            font-size: 1.4rem;
-            text-align: center;
+        .social:hover { border-color: var(--gold); color: var(--ink); background: var(--gold-lo); }
+        .social i { font-size: .78rem; color: var(--gold); }
+        .social.copied { border-color: var(--green); color: var(--green); }
+        .social.copied i { color: var(--green); }
+
+        .contact-cta {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: clamp(1.8rem, 4vw, 2.6rem);
+            background: linear-gradient(160deg, rgba(201, 168, 76, .08), rgba(14, 17, 22, .6));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.4rem;
         }
-        .contact-detail a {
-            color: #b9b3a8;
-            text-decoration: none;
-            border-bottom: 1px dotted #2a2e36;
-            transition: 0.3s;
+        .contact-cta h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
+        .contact-cta p { color: var(--muted); font-size: .92rem; }
+        .response-tag {
+            font-family: var(--font-mono);
+            font-size: .58rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--green);
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
         }
-        .contact-detail a:hover {
-            color: #c9a84c;
-            border-bottom-color: #c9a84c;
+        .response-tag::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px rgba(110, 231, 168, .7);
+            animation: pulse 2s infinite;
         }
-        .contact-detail span {
-            color: #b9b3a8;
-        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+        /* ============================================================
+           19 — FOOTER
+           ============================================================ */
         .footer {
-            margin-top: 3rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #1a1f26;
+            border-top: 1px solid var(--line);
+            padding: 2.5rem 0 3rem;
+            margin-top: 1rem;
+        }
+        .footer-inner {
+            max-width: var(--maxw);
+            margin-inline: auto;
+            padding-inline: var(--pad);
             display: flex;
             justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.65rem;
-            color: #3d4b57;
-            letter-spacing: 0.1em;
+            gap: 1.2rem;
+        }
+        .footer-copy {
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .14em;
             text-transform: uppercase;
+            color: var(--dim);
         }
-        .footer a {
-            color: #5f7389;
-            text-decoration: none;
-            transition: 0.3s;
+        .footer-tag {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: .9rem;
+            color: var(--muted);
         }
-        .footer a:hover {
-            color: #c9a84c;
+        .footer-links { display: flex; gap: 1.4rem; align-items: center; }
+        .footer-links a {
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--dim);
+            transition: color .3s;
+        }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ============================================================
+           20 — REVEAL
+           ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .9s var(--ease), transform .9s var(--ease);
+        }
+        .reveal.in { opacity: 1; transform: none; }
+        .d1 { transition-delay: .07s; }
+        .d2 { transition-delay: .14s; }
+        .d3 { transition-delay: .21s; }
+        .d4 { transition-delay: .28s; }
+
+        /* ============================================================
+           21 — RESPONSIVE
+           ============================================================ */
+        @media (max-width: 980px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .hero-tag { max-width: none; }
+            .story-grid { grid-template-columns: 1fr; }
+            .method-grid { grid-template-columns: repeat(2, 1fr); }
+            .price-grid.opt { grid-template-columns: 1fr; }
+            .price-grid.other { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat:nth-child(2) { border-right: none; }
+            .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 640px) {
+            :root { --sec: 4.5rem; }
+            .method-grid { grid-template-columns: 1fr; }
+            .price-grid.other { grid-template-columns: 1fr; }
+            .relax-wrapper { aspect-ratio: 16 / 10; min-height: 220px; }
+            .relax-overlay { flex-direction: column; align-items: stretch; padding: .7rem .9rem; }
+            .dream-controls { justify-content: center; }
+            .brand-main { font-size: 1.05rem; }
+            .nav-right { gap: .6rem; }
+            .hero h1 { font-size: 2rem; }
+            .console-body { font-size: .64rem; }
+            .matrix-bg { opacity: .11; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
         }
 
-        /* ---------- RESPONSIVE ---------- */
-        @media (max-width: 900px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                text-align: center;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
             }
-            .hero .tagline {
-                border-left: none;
-                padding-left: 0;
-                border-top: 2px solid #c9a84c;
-                padding-top: 1rem;
-            }
-            .hero .btn-group {
-                justify-content: center;
-            }
-            .hero-statue {
-                text-align: center;
-                border-right: none;
-                padding-right: 0;
-                border-bottom: 1px solid #1e232b;
-                padding-bottom: 1.5rem;
-            }
-            .services-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .contact-area {
-                grid-template-columns: 1fr;
-            }
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 1rem;
-            }
-            .stat-item {
-                border-right: none;
-                border-bottom: 1px solid #181d24;
-                padding-bottom: 0.8rem;
-            }
-            .stat-item:nth-last-child(-n+2) {
-                border-bottom: none;
-            }
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-            .header-right {
-                width: 100%;
-                justify-content: space-between;
-            }
-            .nav-links {
-                flex-wrap: wrap;
-                gap: 1rem;
-                font-size: 0.65rem;
-            }
-            .frame {
-                padding: 1.5rem 1rem;
-            }
-            .section-head h2 {
-                font-size: 1.8rem;
-            }
-            .relax-wrapper {
-                aspect-ratio: 16 / 10;
-                min-height: 200px;
-            }
-            .relax-overlay {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0.4rem;
-                padding: 0.6rem 1rem;
-            }
-            .dream-controls {
-                justify-content: center;
-            }
-            .matrix-bg {
-                opacity: 0.15;
-            }
-        }
-        @media (max-width: 600px) {
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            .logo-text {
-                font-size: 1.4rem;
-            }
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            .header-right {
-                flex-wrap: wrap;
-                gap: 0.8rem;
-            }
-            .lang-switcher select {
-                font-size: 0.6rem;
-                padding: 0.3rem 1.6rem 0.3rem 0.6rem;
-                min-width: 60px;
-            }
-            .dream-btn {
-                font-size: 0.5rem;
-                padding: 0.2rem 0.6rem;
-            }
-            .matrix-bg {
-                opacity: 0.12;
-            }
-            .service-card {
-                padding: 1.2rem 1rem;
-            }
+            .reveal { opacity: 1; transform: none; }
+            .boot { display: none; }
         }
     </style>
 </head>
 <body>
 
+    <!-- ===== SCROLL PROGRESS ===== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- ===== MATRIX BACKGROUND ===== -->
-    <div class="matrix-bg" id="matrixBg"></div>
+    <div class="matrix-bg" id="matrixBg" aria-hidden="true"></div>
 
-    <div class="container">
-        <div class="frame">
+    <!-- ===== BOOT OVERLAY ===== -->
+    <div class="boot" id="boot">
+        <div class="boot-logo">SIGMA<span>PERFORMANCES</span></div>
+        <div class="boot-lines" id="bootLines"></div>
+        <button class="boot-skip" id="bootSkip" type="button" data-i18n="boot.skip">Skip</button>
+    </div>
 
-            <!-- ===== HEADER ===== -->
-            <header class="header">
-                <div class="logo">
-                    <span class="logo-text">Sigma <span class="gold-accent">Performances</span></span>
-                    <span class="logo-sub" data-i18n="logo.sub">Professional PC Optimization</span>
+    <!-- ===== NAV ===== -->
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#top" class="brand" aria-label="Sigma Performances — home">
+                <span class="brand-main">SIGMA <em>PERFORMANCES</em></span>
+                <span class="brand-sub" data-i18n="logo.sub">Windows Performance Engineering</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#method" data-i18n="nav.method">Method</a>
+                <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+                <a href="#relax" data-i18n="nav.relax">Relax</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+            </nav>
+            <div class="nav-right">
+                <div class="lang">
+                    <select id="langSelect" aria-label="Language switcher">
+                        <option value="en">EN</option>
+                        <option value="fr">FR</option>
+                        <option value="es">ES</option>
+                    </select>
                 </div>
-                <div class="header-right">
-                    <nav class="nav-links">
-                        <a href="#services" data-i18n="nav.services">Services</a>
-                        <a href="#relax" data-i18n="nav.relax">Relax</a>
-                        <a href="#contact" data-i18n="nav.contact">Contact</a>
-                    </nav>
-                    <div class="lang-switcher">
-                        <select id="langSelect" aria-label="Language switcher">
-                            <option value="en">EN</option>
-                            <option value="fr">FR</option>
-                            <option value="es">ES</option>
-                        </select>
-                    </div>
-                </div>
-            </header>
-
-            <!-- ===== HERO ===== -->
-            <section class="hero">
-                <div>
-                    <h1 data-i18n="hero.title">PC Performance Optimization</h1>
-                    <div class="tagline" data-i18n="hero.tagline">Professional Windows tuning and device optimization — for gamers, creators, and professionals.</div>
-                    <div class="btn-group">
-                        <a href="#contact" class="btn-primary" data-i18n="hero.btn.quote"><i class="fas fa-pen-fancy"></i> Request a Consultation</a>
-                    </div>
-                </div>
-                <div class="hero-statue">
-                    <i class="fas fa-microchip"></i>
-                    <span class="statue-label" data-i18n="hero.statue">Performance</span>
-                </div>
-            </section>
-
-            <!-- ===== CPU PERFORMANCE BANNER ===== -->
-            <div style="
-                margin: 1.5rem 0 2rem 0;
-                padding: 2rem 2.5rem;
-                background: linear-gradient(135deg, rgba(201, 168, 76, 0.10) 0%, rgba(15, 18, 23, 0.95) 100%);
-                border: 1px solid rgba(201, 168, 76, 0.25);
-                border-radius: 8px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 1.5rem;
-                box-shadow: 0 0 40px rgba(201, 168, 76, 0.03), inset 0 0 40px rgba(201, 168, 76, 0.02);
-            ">
-                <div>
-                    <span style="font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: #e8e0d5; line-height: 1.2;" data-i18n="cpu.banner.title">
-                        <span class="gold-accent">Complete CPU Performance</span> Optimization
-                    </span>
-                    <p style="color: #b9b3a8; font-size: 0.95rem; margin-top: 0.2rem; opacity: 0.9;" data-i18n="cpu.banner.sub">
-                        Unlock your CPU's full potential.
-                    </p>
-                </div>
-                <a href="https://sigmaperformances.org" target="_blank" rel="noopener noreferrer" class="btn-primary" style="white-space: nowrap; flex-shrink: 0; background: rgba(201, 168, 76, 0.08);" data-i18n="cpu.banner.btn">
-                    <i class="fas fa-arrow-right"></i> Optimize Now
+                <a href="#contact" class="btn btn-primary btn-sm">
+                    <span data-i18n="nav.cta">Book a session</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
+        </div>
+    </header>
 
-            <!-- ===== SERVICES ===== -->
-            <div id="services">
-                <div class="section-head">
-                    <h2 data-i18n="services.title">Our <span class="gold-accent">Services</span></h2>
-                    <div class="sub" data-i18n="services.sub">— precision tuning for every component —</div>
-                </div>
-                <div class="services-grid">
+    <main id="top">
 
-                    <!-- 1. OVERALL SYSTEM WINDOWS OPTIMIZATION -->
-                    <div class="service-card">
-                        <span class="service-num">[1]</span>
-                        <h3 data-i18n="service.1.title">Overall System Windows Optimization</h3>
-                        <p class="service-desc" data-i18n="service.1.desc">Utilization of <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">Memory's free UnattendedWinstall answer file</a> or a custom configured answer file to streamline Windows installation via a bootable USB drive.</p>
-                        <div class="service-note">
-                            <i class="fas fa-info-circle"></i>
-                            <span class="note-text" data-i18n="service.1.note">This procedure is designed exclusively for Windows-based PCs and laptops.</span>
+        <!-- ===== HERO ===== -->
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div class="reveal in">
+                        <span class="eyebrow" data-i18n="hero.eyebrow">Windows Performance Engineering</span>
+                        <h1 data-i18n="hero.title">We don't sell the impossible.<br><span class="grad">We sell the edge of what's actually true.</span></h1>
+                        <p class="hero-tag" data-i18n="hero.tagline">Five months of registry-level research. More than 90 CPU parameters tested one by one. No aim tweaks. No ping myths. No YouTube folklore — only what the machine can actually prove.</p>
+                        <div class="hero-cta">
+                            <a href="#contact" class="btn btn-primary">
+                                <span data-i18n="hero.btn.primary">Book a session</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="#pricing" class="btn btn-ghost">
+                                <span data-i18n="hero.btn.secondary">See pricing</span>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- 2. CPU OPTIMIZATION -->
-                    <div class="service-card">
-                        <span class="service-num">[2]</span>
-                        <h3 data-i18n="service.2.title">CPU Optimization</h3>
-                        <p class="service-desc" data-i18n="service.2.desc">Modification of advanced CPU performance parameters within the Windows registry through the use of Windows scripting. This process is intended to increase frames per second (FPS) and reduce CPU latency.</p>
-                        <div class="service-note">
-                            <i class="fas fa-info-circle"></i>
-                            <span class="note-text" data-i18n="service.2.note">This procedure is designed exclusively for Windows-based PCs and laptops.</span>
+                    <div class="reveal in d2">
+                        <div class="console" aria-label="Session log illustration">
+                            <div class="console-bar">
+                                <span class="console-dot g"></span>
+                                <span class="console-dot c"></span>
+                                <span class="console-dot"></span>
+                                <span class="console-title">session.log</span>
+                            </div>
+                            <div class="console-body" id="heroConsole">
+                                <div class="row"><span class="k">machine</span><span class="v">— baseline captured</span></div>
+                                <div class="row"><span class="k">cpu.params</span><span class="v">92 indexed</span></div>
+                                <div class="row"><span class="k">cpu.tuning</span><span class="v g">in progress…</span></div>
+                                <div class="row"><span class="k">placebo</span><span class="v">removed</span></div>
+                                <div class="row"><span class="k">promises</span><span class="v">none</span></div>
+                                <div class="console-sep"></div>
+                                <div class="row"><span class="k">status</span><span class="v ok">measuring — not guessing</span></div>
+                                <div class="row"><span class="k">&gt;</span><span class="v"><span class="cursor"></span></span></div>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- 3. MONITOR OPTIMIZATION -->
-                    <div class="service-card">
-                        <span class="service-num">[3]</span>
-                        <h3 data-i18n="service.3.title">Monitor Optimization</h3>
-                        <p class="service-desc" data-i18n="service.3.desc">Precision tuning of display timings and refresh rates to ensure minimal display latency.</p>
-                        <div class="service-note">
-                            <i class="fas fa-info-circle"></i>
-                            <span class="note-text" data-i18n="service.3.note">This optimization is applicable to internal laptop screens and any external display connected to a PC, laptop, or gaming console.</span>
-                        </div>
-                    </div>
-
-                    <!-- 4. CONTROLLER OPTIMIZATION -->
-                    <div class="service-card">
-                        <span class="service-num">[4]</span>
-                        <h3 data-i18n="service.4.title">Controller Optimization</h3>
-                        <p class="service-desc" data-i18n="service.4.desc">Calibration and polling rate adjustment to achieve optimal response times during gameplay.</p>
-                        <div class="service-note">
-                            <i class="fas fa-info-circle"></i>
-                            <span class="note-text" data-i18n="service.4.note">This optimization is designed for use with PCs, laptops, and gaming consoles.</span>
-                        </div>
-                    </div>
-
-                    <!-- 5. FILE RECOVERY (CORRECTED) -->
-                    <div class="service-card">
-                        <span class="service-num">[5]</span>
-                        <h3 data-i18n="service.5.title">File Recovery</h3>
-                        <p class="service-desc" data-i18n="service.5.desc">Employment of advanced Windows command-line utilities to recover user data from unbootable Windows systems by transferring files to a USB storage device, followed by comprehensive drive cleanup using additional command-line tools and clean Windows installation from a bootable USB drive. This procedure is recommended in scenarios where the system is unresponsive and standard recovery methods are unavailable.</p>
-                        <div class="service-note">
-                            <i class="fas fa-info-circle"></i>
-                            <span class="note-text" data-i18n="service.5.note">This procedure is designed exclusively for Windows‑based PCs and laptops.</span>
-                        </div>
-                    </div>
-
-                    <!-- 6. OVERHEATING PROBLEMS -->
-                    <div class="service-card">
-                        <span class="service-num">[6]</span>
-                        <h3 data-i18n="service.6.title">Overheating Problems</h3>
-                        <p class="service-desc" data-i18n="service.6.desc">Deployment of advanced Windows scripting to reduce system power consumption while preserving performance levels.</p>
-                        <div class="service-note">
-                            <i class="fas fa-info-circle"></i>
-                            <span class="note-text" data-i18n="service.6.note">This approach is intended for Windows-based PCs and laptops; however, it is not recommended for systems with severely compromised or physically damaged components.</span>
-                        </div>
-                    </div>
-
-                    <!-- 7. DRIVERS INSTALLATION -->
-                    <div class="service-card">
-                        <span class="service-num">[7]</span>
-                        <h3 data-i18n="service.7.title">Drivers Installation</h3>
-                        <p class="service-desc" data-i18n="service.7.desc">Identification and installation of optimally matched device drivers for your specific hardware configuration.</p>
-                        <div class="service-note">
-                            <i class="fas fa-info-circle"></i>
-                            <span class="note-text" data-i18n="service.7.note">This procedure is designed exclusively for Windows-based PCs and laptops.</span>
-                        </div>
-                    </div>
-
                 </div>
             </div>
+        </section>
 
-            <div class="divider-line"></div>
-
-            <!-- ===== PARTNERSHIP ===== -->
-            <div class="partnership-box">
-                <p><i class="fas fa-handshake" style="color:#c9a84c; margin-right: 1rem;"></i>
-                    <strong data-i18n="partnership.title">Partnership with repair shops &amp; PC builders:</strong><br />
-                    <span data-i18n="partnership.text">We help repair shops &amp; PC builders deliver professional Windows optimization using <span class="gold-accent">Answer files, Batch, PowerShell, and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.</span>
-                </p>
+        <!-- ===== STATS ===== -->
+        <section class="stats">
+            <div class="wrap">
+                <div class="stats-grid">
+                    <div class="stat reveal">
+                        <span class="stat-num" data-count="90" data-suffix="+">0</span>
+                        <span class="stat-label" data-i18n="stats.1">CPU parameters tested</span>
+                    </div>
+                    <div class="stat reveal d1">
+                        <span class="stat-num" data-count="5" data-suffix="">0</span>
+                        <span class="stat-label" data-i18n="stats.2">Months of research</span>
+                    </div>
+                    <div class="stat reveal d2">
+                        <span class="stat-num" data-count="0" data-suffix="">0</span>
+                        <span class="stat-label" data-i18n="stats.3">False promises</span>
+                    </div>
+                    <div class="stat reveal d3">
+                        <span class="stat-num" data-count="100" data-suffix="%">0</span>
+                        <span class="stat-label" data-i18n="stats.4">Measured, not guessed</span>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="divider-line"></div>
+        <!-- ===== STORY ===== -->
+        <section class="story sec-pad" id="story">
+            <div class="wrap">
+                <div class="story-grid">
+                    <div class="reveal">
+                        <span class="eyebrow" data-i18n="story.eyebrow">01 — Origin</span>
+                        <h2 data-i18n="story.title">I paid $80. Then $45. Then $15.<br><span class="muted">None of it worked.</span></h2>
+                        <div class="pull">
+                            <p class="pull-q" data-i18n="story.quote">I'm a gamer myself. I will never disappoint you.</p>
+                            <p class="pull-by" data-i18n="story.quote.by">— Founder, Sigma Performances</p>
+                        </div>
+                    </div>
 
-            <!-- ===== RELAX ===== -->
-            <div id="relax" class="relax-section">
-                <div class="section-head">
+                    <div class="reveal d1">
+                        <p data-i18n="story.p1">So I stopped buying optimization and started learning the machine. I went into the Windows registry and found something most "optimizers" never mention: the CPU alone exposes more than 90 tunable parameters in Windows. I tested every one of them.</p>
+                        <p data-i18n="story.p2">I analyzed what actually consumes an insane amount of resources. I learned to combine tools to tune gaming monitors, controllers, mice and keyboards — each path, each setting, each result measured.</p>
+                        <p data-i18n="story.p3">I learned to use answer files, to rebuild a system entirely, to activate Windows for free, to set up Office for free. I learned to optimize the correct, logical way — not the way you find on YouTube, online, or anywhere else.</p>
+
+                        <div class="pills-box" style="margin-top:2rem;">
+                            <div class="pills-label" data-i18n="pills.label">What we don't sell</div>
+                            <div class="pills">
+                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.1">Aim tweaks</span></span>
+                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.2">Ping tweaks</span></span>
+                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.3">Placebo registry "optimizers"</span></span>
+                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.4">Copy-pasted YouTube "fixes"</span></span>
+                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.5">Fake FPS claims</span></span>
+                            </div>
+                            <p class="pills-note" data-i18n="pills.note"><strong>We sell the edge of what is actually true</strong> — not the impossible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap"><div class="hairline"></div></div>
+
+        <!-- ===== METHOD ===== -->
+        <section class="sec-pad" id="method">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="eyebrow" data-i18n="method.eyebrow">02 — Method</span>
+                    <h2 data-i18n="method.title">A process, not a promise.</h2>
+                    <p data-i18n="method.sub">Every session follows the same four phases. Nothing is guessed; everything is measured.</p>
+                </div>
+
+                <div class="method-grid reveal d1">
+                    <article class="method-card">
+                        <span class="method-num">01</span>
+                        <h3 data-i18n="method.1.title">Diagnose</h3>
+                        <p data-i18n="method.1.desc">Baseline the machine. Identify what is genuinely consuming CPU, memory and input latency — not what a listicle says should.</p>
+                    </article>
+                    <article class="method-card">
+                        <span class="method-num">02</span>
+                        <h3 data-i18n="method.2.title">Rebuild</h3>
+                        <p data-i18n="method.2.desc">When it matters, a clean Windows install from an answer file — debloated at the source, not patched after the fact.</p>
+                    </article>
+                    <article class="method-card">
+                        <span class="method-num">03</span>
+                        <h3 data-i18n="method.3.title">Tune</h3>
+                        <p data-i18n="method.3.desc">Registry-level CPU parameters, display timings, controller polling, input path. Applied deliberately, one variable at a time.</p>
+                    </article>
+                    <article class="method-card">
+                        <span class="method-num">04</span>
+                        <h3 data-i18n="method.4.title">Verify</h3>
+                        <p data-i18n="method.4.desc">Re-measure. If a change does nothing measurable, it does not stay. That is the whole point.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PRICING ===== -->
+        <section class="sec-pad" id="pricing">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="eyebrow" data-i18n="pricing.eyebrow">03 — Services &amp; Pricing</span>
+                    <h2 data-i18n="pricing.title">Transparent pricing.<br><span class="muted">No bundles, no upsells.</span></h2>
+                </div>
+
+                <!-- Optimisation -->
+                <div class="price-group">
+                    <div class="price-group-head reveal">
+                        <h3 data-i18n="pricing.group.opt">Optimization</h3>
+                    </div>
+                    <div class="price-grid opt">
+
+                        <article class="price-card featured reveal">
+                            <div class="pc-top">
+                                <span class="pc-tag show" data-i18n="s.cpu.tag">Flagship</span>
+                                <span class="pc-price" data-i18n="s.cpu.price">$75</span>
+                            </div>
+                            <h4 data-i18n="s.cpu.title">CPU Optimization</h4>
+                            <p data-i18n="s.cpu.desc">Registry-level tuning of 90+ CPU parameters. Higher FPS, lower latency, cooler sustained clocks.</p>
+                            <div class="pc-note">
+                                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                <span data-i18n="s.cpu.note">Windows-based PCs and laptops.</span>
+                            </div>
+                        </article>
+
+                        <article class="price-card reveal d1">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price" data-i18n="s.monitor.price">$5</span>
+                            </div>
+                            <h4 data-i18n="s.monitor.title">Gaming Monitors</h4>
+                            <p data-i18n="s.monitor.desc">Display timings and refresh-rate tuning for minimum display latency.</p>
+                            <div class="pc-note">
+                                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                <span data-i18n="s.monitor.note">Internal laptop screens and external displays on PC, laptop or console.</span>
+                            </div>
+                        </article>
+
+                        <article class="price-card reveal">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price" data-i18n="s.controller.price">$20</span>
+                            </div>
+                            <h4 data-i18n="s.controller.title">Controllers</h4>
+                            <p data-i18n="s.controller.desc">Calibration and polling-rate adjustment for optimal in-game response.</p>
+                            <div class="pc-note">
+                                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                <span data-i18n="s.controller.note">PC, laptop and gaming consoles.</span>
+                            </div>
+                        </article>
+
+                        <article class="price-card reveal d1">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price" data-i18n="s.keyboard.price">$10</span>
+                            </div>
+                            <h4 data-i18n="s.keyboard.title">Keyboards &amp; Mice</h4>
+                            <p data-i18n="s.keyboard.desc">Input-path tuning on supported keyboards and mice — polling, debounce and driver behavior.</p>
+                            <div class="pc-note">
+                                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                <span data-i18n="s.keyboard.note">Selected models only — compatibility confirmed before booking.</span>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Additional -->
+                <div class="price-group">
+                    <div class="price-group-head reveal">
+                        <h3 data-i18n="pricing.group.other">Additional Services</h3>
+                    </div>
+                    <div class="price-grid other">
+
+                        <article class="price-card reveal">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price free" data-i18n="s.winact.price">Free</span>
+                            </div>
+                            <h4 data-i18n="s.winact.title">Windows Activation</h4>
+                            <p data-i18n="s.winact.desc">Clean, legitimate Windows activation — handled for you at no charge.</p>
+                        </article>
+
+                        <article class="price-card reveal d1">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price" data-i18n="s.answerfile.price">$25</span>
+                            </div>
+                            <h4 data-i18n="s.answerfile.title">Windows Installation with Answer File</h4>
+                            <p data-i18n="s.answerfile.desc">Full rebuild from a bootable USB using a configured answer file — debloated at the source.</p>
+                        </article>
+
+                        <article class="price-card reveal d2">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price free" data-i18n="s.office.price">Free</span>
+                            </div>
+                            <h4 data-i18n="s.office.title">Windows Office Setup</h4>
+                            <p data-i18n="s.office.desc">Complete Office installation and configuration — included at no charge.</p>
+                        </article>
+
+                        <article class="price-card reveal">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price free" data-i18n="s.drivers.price">Free</span>
+                            </div>
+                            <h4 data-i18n="s.drivers.title">Drivers Installation</h4>
+                            <p data-i18n="s.drivers.desc">Identification and installation of optimally matched drivers for your hardware configuration.</p>
+                        </article>
+
+                        <article class="price-card reveal d1">
+                            <div class="pc-top">
+                                <span class="pc-tag"></span>
+                                <span class="pc-price" data-i18n="s.fortnite.price">$10 – $25</span>
+                            </div>
+                            <h4 data-i18n="s.fortnite.title">Fortnite Montages</h4>
+                            <p data-i18n="s.fortnite.desc">Edited gameplay montages — scope and length determine the final price.</p>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PARTNERSHIP ===== -->
+        <section class="sec-pad" style="padding-top:0;">
+            <div class="wrap">
+                <div class="partner reveal">
+                    <h3><i class="fas fa-handshake" aria-hidden="true"></i><span data-i18n="partner.title">Partnership with repair shops &amp; PC builders</span></h3>
+                    <p data-i18n="partner.text">We help repair shops and PC builders deliver professional Windows optimization using <span class="gold-accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap"><div class="hairline"></div></div>
+
+        <!-- ===== RELAX ===== -->
+        <section class="sec-pad" id="relax">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="eyebrow" data-i18n="relax.eyebrow">04 — Reset</span>
                     <h2 data-i18n="relax.title"><span class="gold-accent">Relax</span></h2>
+                    <p data-i18n="relax.sub">A quiet canvas for when the tuning is done. Four generative modes — no purpose, no metrics.</p>
                 </div>
-                <div class="relax-wrapper">
+
+                <div class="relax-wrapper reveal d1">
                     <canvas id="dreamCanvas"></canvas>
                     <div class="relax-overlay">
                         <div class="dream-mode-indicator">
-                            <i class="fas fa-eye" style="color:#c9a84c; margin-right:0.4rem;"></i>
+                            <i class="fas fa-eye" style="color:#c9a84c; margin-right:0.4rem;" aria-hidden="true"></i>
                             <span data-i18n="dream.mode">Mode:</span>
                             <span id="dreamModeLabel">Mandala</span>
                         </div>
                         <div class="dream-controls">
-                            <button class="dream-btn active" data-mode="mandala" data-i18n="dream.btn.mandala"><i class="fas fa-circle"></i> Mandala</button>
-                            <button class="dream-btn" data-mode="aurora" data-i18n="dream.btn.aurora"><i class="fas fa-water"></i> Aurora</button>
-                            <button class="dream-btn" data-mode="tesseract" data-i18n="dream.btn.tesseract"><i class="fas fa-cube"></i> Tesseract</button>
-                            <button class="dream-btn" data-mode="fractal" data-i18n="dream.btn.fractal"><i class="fas fa-leaf"></i> Fractal</button>
+                            <button class="dream-btn active" data-mode="mandala" type="button"><i class="fas fa-circle" aria-hidden="true"></i><span data-i18n="dream.btn.mandala">Mandala</span></button>
+                            <button class="dream-btn" data-mode="aurora" type="button"><i class="fas fa-water" aria-hidden="true"></i><span data-i18n="dream.btn.aurora">Aurora</span></button>
+                            <button class="dream-btn" data-mode="tesseract" type="button"><i class="fas fa-cube" aria-hidden="true"></i><span data-i18n="dream.btn.tesseract">Tesseract</span></button>
+                            <button class="dream-btn" data-mode="fractal" type="button"><i class="fas fa-leaf" aria-hidden="true"></i><span data-i18n="dream.btn.fractal">Fractal</span></button>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="divider-line"></div>
+        <div class="wrap"><div class="hairline"></div></div>
 
-            <!-- ===== CONTACT ===== -->
-            <div id="contact">
-                <div class="section-head">
-                    <h2 data-i18n="contact.title">Contact <span class="gold-accent">Us</span></h2>
-                    <div class="sub" data-i18n="contact.sub">— we respond within 12 hours —</div>
+        <!-- ===== CONTACT ===== -->
+        <section class="sec-pad" id="contact">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="eyebrow" data-i18n="contact.eyebrow">05 — Contact</span>
+                    <h2 data-i18n="contact.title">Let's measure your machine.</h2>
+                    <p data-i18n="contact.sub">One conversation. No pressure, no packages, no script.</p>
                 </div>
-                <div class="contact-area">
-                    <div class="contact-detail">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry">sigmaperformances.tech@gmail.com</a>
+
+                <div class="contact-grid">
+                    <div class="contact-card reveal">
+                        <div class="contact-row">
+                            <div class="contact-ico"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                            <div>
+                                <span class="contact-k" data-i18n="contact.k.email">Email</span>
+                                <span class="contact-v">
+                                    <a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry">sigmaperformances.tech@gmail.com</a>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-ico"><i class="fas fa-globe" aria-hidden="true"></i></div>
+                            <div>
+                                <span class="contact-k" data-i18n="contact.k.web">Website</span>
+                                <span class="contact-v">sigmaperformances.com</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-ico"><i class="fas fa-map-pin" aria-hidden="true"></i></div>
+                            <div>
+                                <span class="contact-k" data-i18n="contact.k.location">Location</span>
+                                <span class="contact-v" data-i18n="contact.location">Ottawa, ON · Global reach</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="contact-k" data-i18n="contact.k.socials">Socials — tap to copy</span>
+                            <div class="socials">
+                                <button class="social" type="button" data-copy="marc_sigma">
+                                    <i class="fab fa-discord" aria-hidden="true"></i>
+                                    <span>marc_sigma</span>
+                                </button>
+                                <button class="social" type="button" data-copy="sigma performances">
+                                    <i class="fab fa-tiktok" aria-hidden="true"></i>
+                                    <span>sigma performances</span>
+                                </button>
+                                <button class="social" type="button" data-copy="sigma.performances">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    <span>sigma.performances</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="contact-detail">
-                        <i class="fas fa-phone-alt"></i>
-                        <a href="tel:+18197128461">+1 (819) 712-8461</a>
-                    </div>
-                    <div class="contact-detail">
-                        <i class="fas fa-map-pin"></i>
-                        <span data-i18n="contact.location">Ottawa, ON · Global Reach</span>
+
+                    <div class="contact-cta reveal d1">
+                        <span class="response-tag" data-i18n="contact.response">We respond within 12 hours</span>
+                        <h3 data-i18n="contact.cta.title">Tell us what your machine is doing — and what it should be doing.</h3>
+                        <p data-i18n="contact.cta.sub">Send your hardware, your symptoms, and what you've already tried. You'll get a straight answer — even if the answer is "this won't help you."</p>
+                        <div>
+                            <a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry" class="btn btn-primary">
+                                <span data-i18n="contact.cta.btn">Start the conversation</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- ===== FOOTER ===== -->
-            <div class="footer">
-                <span data-i18n="footer.copyright">&copy; 2026 Sigma Performances · Professional PC Optimization</span>
-                <span><a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry" data-i18n="footer.email">Email us</a></span>
-            </div>
+    </main>
 
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-copy" data-i18n="footer.copy">© 2026 Sigma Performances · Windows Performance Engineering</span>
+            <span class="footer-tag" data-i18n="footer.tag">Measured, not guessed.</span>
+            <span class="footer-links">
+                <a href="#method" data-i18n="footer.method">Method</a>
+                <a href="#pricing" data-i18n="footer.pricing">Pricing</a>
+                <a href="#contact" data-i18n="footer.contact">Contact</a>
+            </span>
         </div>
-        <!-- end frame -->
-    </div>
-    <!-- end container -->
+    </footer>
 
     <script>
-        // ================================================================
-        //  MATRIX BACKGROUND
-        // ================================================================
+        // ============================================================
+        // 01 — MATRIX BACKGROUND
+        // ============================================================
         (function initMatrix() {
             const container = document.getElementById('matrixBg');
             if (!container) return;
             const chars = ['0', '1', '●', '◆', '◈', '▣', '⎔'];
-            const count = 50;
+            const count = 44;
             const fragment = document.createDocumentFragment();
 
             for (let i = 0; i < count; i++) {
@@ -1015,11 +1480,10 @@
                 span.style.animationDuration = duration + 's';
                 span.style.animationDelay = (Math.random() * 18) + 's';
                 span.style.opacity = 0.3 + Math.random() * 0.5;
-                const hueShift = Math.random() * 20 - 10;
                 span.style.color = `hsl(42, ${55 + Math.random() * 20}%, ${55 + Math.random() * 25}%)`;
-                const glowIntensity = 0.15 + Math.random() * 0.25;
+                const glow = 0.15 + Math.random() * 0.25;
                 span.style.textShadow =
-                    `0 0 ${8 + Math.random() * 16}px rgba(201,168,76,${glowIntensity}), 0 0 ${30 + Math.random() * 40}px rgba(201,168,76,${glowIntensity * 0.3})`;
+                    `0 0 ${8 + Math.random() * 16}px rgba(201,168,76,${glow}), 0 0 ${30 + Math.random() * 40}px rgba(201,168,76,${glow * 0.3})`;
                 span.style.willChange = 'transform, opacity';
                 span.style.backfaceVisibility = 'hidden';
                 fragment.appendChild(span);
@@ -1027,168 +1491,571 @@
             container.appendChild(fragment);
         })();
 
-        // ================================================================
-        //  I18N
-        // ================================================================
+        // ============================================================
+        // 02 — SCROLL PROGRESS
+        // ============================================================
+        (function initScrollProgress() {
+            const bar = document.getElementById('scrollProgress');
+            if (!bar) return;
+            let ticking = false;
+            function update() {
+                const h = document.documentElement;
+                const max = h.scrollHeight - h.clientHeight;
+                const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+                bar.style.width = pct + '%';
+                ticking = false;
+            }
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    requestAnimationFrame(update);
+                    ticking = true;
+                }
+            }, { passive: true });
+            update();
+        })();
+
+        // ============================================================
+        // 03 — BOOT OVERLAY
+        // ============================================================
+        (function initBoot() {
+            const boot = document.getElementById('boot');
+            const lines = document.getElementById('bootLines');
+            const skip = document.getElementById('bootSkip');
+            if (!boot || !lines) return;
+
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) { boot.classList.add('done'); return; }
+
+            const items = [
+                'initializing visual engine',
+                'indexing registry parameters',
+                'loading tuning profiles',
+                'verifying environment',
+                'ready'
+            ];
+
+            let i = 0;
+            let finished = false;
+
+            function next() {
+                if (finished) return;
+                if (i >= items.length) { finish(); return; }
+                const div = document.createElement('div');
+                div.innerHTML = '▸ ' + items[i] + ' <b>✓</b>';
+                lines.appendChild(div);
+                requestAnimationFrame(function() { div.classList.add('in'); });
+                i++;
+                setTimeout(next, 220);
+            }
+
+            function finish() {
+                if (finished) return;
+                finished = true;
+                setTimeout(function() { boot.classList.add('done'); }, 280);
+            }
+
+            if (skip) skip.addEventListener('click', finish);
+            setTimeout(next, 120);
+            setTimeout(finish, 2600);
+        })();
+
+        // ============================================================
+        // 04 — HERO CONSOLE REVEAL
+        // ============================================================
+        (function initHeroConsole() {
+            const rows = document.querySelectorAll('#heroConsole .row');
+            if (!rows.length) return;
+            rows.forEach(function(row, idx) {
+                setTimeout(function() { row.classList.add('in'); }, 180 + idx * 130);
+            });
+        })();
+
+        // ============================================================
+        // 05 — REVEAL ON SCROLL
+        // ============================================================
+        (function initReveal() {
+            const els = document.querySelectorAll('.reveal');
+            if (!els.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                els.forEach(function(el) { el.classList.add('in'); });
+                return;
+            }
+
+            const io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+            els.forEach(function(el) {
+                if (!el.classList.contains('in')) io.observe(el);
+            });
+        })();
+
+        // ============================================================
+        // 06 — STAT COUNTERS
+        // ============================================================
+        (function initCounters() {
+            const nums = document.querySelectorAll('[data-count]');
+            if (!nums.length) return;
+
+            function animate(el) {
+                const target = parseInt(el.getAttribute('data-count'), 10) || 0;
+                const suffix = el.getAttribute('data-suffix') || '';
+                const dur = 1400;
+                const start = performance.now();
+
+                function tick(now) {
+                    const p = Math.min(1, (now - start) / dur);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    const val = Math.round(target * eased);
+                    el.textContent = val + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                    else el.textContent = target + suffix;
+                }
+                requestAnimationFrame(tick);
+            }
+
+            if (!('IntersectionObserver' in window)) {
+                nums.forEach(animate);
+                return;
+            }
+
+            const io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        animate(entry.target);
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            nums.forEach(function(el) { io.observe(el); });
+        })();
+
+        // ============================================================
+        // 07 — COPY-TO-CLIPBOARD SOCIALS
+        // ============================================================
+        (function initCopy() {
+            document.querySelectorAll('[data-copy]').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const text = btn.getAttribute('data-copy');
+                    if (!text) return;
+
+                    function done() {
+                        const original = btn.querySelector('span').textContent;
+                        btn.classList.add('copied');
+                        btn.querySelector('span').textContent = 'Copied';
+                        setTimeout(function() {
+                            btn.classList.remove('copied');
+                            btn.querySelector('span').textContent = original;
+                        }, 1400);
+                    }
+
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(done).catch(function() { fallback(); });
+                    } else {
+                        fallback();
+                    }
+
+                    function fallback() {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); done(); } catch (e) {}
+                        document.body.removeChild(ta);
+                    }
+                });
+            });
+        })();
+
+        // ============================================================
+        // 08 — I18N
+        // ============================================================
         const TRANSLATIONS = {
             en: {
-                'logo.sub': 'Professional PC Optimization',
-                'nav.services': 'Services',
+                'logo.sub': 'Windows Performance Engineering',
+                'nav.method': 'Method',
+                'nav.pricing': 'Pricing',
                 'nav.relax': 'Relax',
                 'nav.contact': 'Contact',
-                'hero.title': 'PC Performance Optimization',
-                'hero.tagline': 'Professional Windows tuning and device optimization — for gamers, creators, and professionals.',
-                'hero.btn.quote': 'Request a Consultation',
-                'hero.statue': 'Performance',
-                'services.title': 'Our <span class="gold-accent">Services</span>',
-                'services.sub': '— precision tuning for every component —',
-                'partnership.title': 'Partnership with repair shops & PC builders:',
-                'partnership.text': 'We help repair shops & PC builders deliver professional Windows optimization using <span class="gold-accent">Answer files, Batch, PowerShell, and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.',
+                'nav.cta': 'Book a session',
+                'boot.skip': 'Skip',
+
+                'hero.eyebrow': 'Windows Performance Engineering',
+                'hero.title': "We don't sell the impossible.<br><span class=\"grad\">We sell the edge of what's actually true.</span>",
+                'hero.tagline': 'Five months of registry-level research. More than 90 CPU parameters tested one by one. No aim tweaks. No ping myths. No YouTube folklore — only what the machine can actually prove.',
+                'hero.btn.primary': 'Book a session',
+                'hero.btn.secondary': 'See pricing',
+
+                'stats.1': 'CPU parameters tested',
+                'stats.2': 'Months of research',
+                'stats.3': 'False promises',
+                'stats.4': 'Measured, not guessed',
+
+                'story.eyebrow': '01 — Origin',
+                'story.title': 'I paid $80. Then $45. Then $15.<br><span class="muted">None of it worked.</span>',
+                'story.quote': "I'm a gamer myself. I will never disappoint you.",
+                'story.quote.by': '— Founder, Sigma Performances',
+                'story.p1': 'So I stopped buying optimization and started learning the machine. I went into the Windows registry and found something most "optimizers" never mention: the CPU alone exposes more than 90 tunable parameters in Windows. I tested every one of them.',
+                'story.p2': 'I analyzed what actually consumes an insane amount of resources. I learned to combine tools to tune gaming monitors, controllers, mice and keyboards — each path, each setting, each result measured.',
+                'story.p3': 'I learned to use answer files, to rebuild a system entirely, to activate Windows for free, to set up Office for free. I learned to optimize the correct, logical way — not the way you find on YouTube, online, or anywhere else.',
+
+                'pills.label': "What we don't sell",
+                'pill.1': 'Aim tweaks',
+                'pill.2': 'Ping tweaks',
+                'pill.3': 'Placebo registry "optimizers"',
+                'pill.4': 'Copy-pasted YouTube "fixes"',
+                'pill.5': 'Fake FPS claims',
+                'pills.note': '<strong>We sell the edge of what is actually true</strong> — not the impossible.',
+
+                'method.eyebrow': '02 — Method',
+                'method.title': 'A process, not a promise.',
+                'method.sub': 'Every session follows the same four phases. Nothing is guessed; everything is measured.',
+                'method.1.title': 'Diagnose',
+                'method.1.desc': 'Baseline the machine. Identify what is genuinely consuming CPU, memory and input latency — not what a listicle says should.',
+                'method.2.title': 'Rebuild',
+                'method.2.desc': 'When it matters, a clean Windows install from an answer file — debloated at the source, not patched after the fact.',
+                'method.3.title': 'Tune',
+                'method.3.desc': 'Registry-level CPU parameters, display timings, controller polling, input path. Applied deliberately, one variable at a time.',
+                'method.4.title': 'Verify',
+                'method.4.desc': 'Re-measure. If a change does nothing measurable, it does not stay. That is the whole point.',
+
+                'pricing.eyebrow': '03 — Services & Pricing',
+                'pricing.title': 'Transparent pricing.<br><span class="muted">No bundles, no upsells.</span>',
+                'pricing.group.opt': 'Optimization',
+                'pricing.group.other': 'Additional Services',
+
+                's.cpu.tag': 'Flagship',
+                's.cpu.price': '$75',
+                's.cpu.title': 'CPU Optimization',
+                's.cpu.desc': 'Registry-level tuning of 90+ CPU parameters. Higher FPS, lower latency, cooler sustained clocks.',
+                's.cpu.note': 'Windows-based PCs and laptops.',
+
+                's.monitor.price': '$5',
+                's.monitor.title': 'Gaming Monitors',
+                's.monitor.desc': 'Display timings and refresh-rate tuning for minimum display latency.',
+                's.monitor.note': 'Internal laptop screens and external displays on PC, laptop or console.',
+
+                's.controller.price': '$20',
+                's.controller.title': 'Controllers',
+                's.controller.desc': 'Calibration and polling-rate adjustment for optimal in-game response.',
+                's.controller.note': 'PC, laptop and gaming consoles.',
+
+                's.keyboard.price': '$10',
+                's.keyboard.title': 'Keyboards & Mice',
+                's.keyboard.desc': 'Input-path tuning on supported keyboards and mice — polling, debounce and driver behavior.',
+                's.keyboard.note': 'Selected models only — compatibility confirmed before booking.',
+
+                's.winact.price': 'Free',
+                's.winact.title': 'Windows Activation',
+                's.winact.desc': 'Clean, legitimate Windows activation — handled for you at no charge.',
+
+                's.answerfile.price': '$25',
+                's.answerfile.title': 'Windows Installation with Answer File',
+                's.answerfile.desc': 'Full rebuild from a bootable USB using a configured answer file — debloated at the source.',
+
+                's.office.price': 'Free',
+                's.office.title': 'Windows Office Setup',
+                's.office.desc': 'Complete Office installation and configuration — included at no charge.',
+
+                's.drivers.price': 'Free',
+                's.drivers.title': 'Drivers Installation',
+                's.drivers.desc': 'Identification and installation of optimally matched drivers for your hardware configuration.',
+
+                's.fortnite.price': '$10 – $25',
+                's.fortnite.title': 'Fortnite Montages',
+                's.fortnite.desc': 'Edited gameplay montages — scope and length determine the final price.',
+
+                'partner.title': 'Partnership with repair shops & PC builders',
+                'partner.text': 'We help repair shops and PC builders deliver professional Windows optimization using <span class="gold-accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.',
+
+                'relax.eyebrow': '04 — Reset',
                 'relax.title': '<span class="gold-accent">Relax</span>',
+                'relax.sub': 'A quiet canvas for when the tuning is done. Four generative modes — no purpose, no metrics.',
                 'dream.mode': 'Mode:',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurora',
                 'dream.btn.tesseract': 'Tesseract',
                 'dream.btn.fractal': 'Fractal',
-                'contact.title': 'Contact <span class="gold-accent">Us</span>',
-                'contact.sub': '— we respond within 12 hours —',
-                'contact.location': 'Ottawa, ON · Global Reach',
-                'footer.copyright': '© 2026 Sigma Performances · Professional PC Optimization',
-                'footer.email': 'Email us',
-                // CPU Banner
-                'cpu.banner.title': '<span class="gold-accent">Complete CPU Performance</span> Optimization',
-                'cpu.banner.sub': 'Unlock your CPU\'s full potential.',
-                'cpu.banner.btn': 'Optimize Now',
-                // Services
-                'service.1.title': 'Overall System Windows Optimization',
-                'service.1.desc': 'Utilization of <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">Memory\'s free UnattendedWinstall answer file</a> or a custom configured answer file to streamline Windows installation via a bootable USB drive.',
-                'service.1.note': 'This procedure is designed exclusively for Windows-based PCs and laptops.',
-                'service.2.title': 'CPU Optimization',
-                'service.2.desc': 'Modification of advanced CPU performance parameters within the Windows registry through the use of Windows scripting. This process is intended to increase frames per second (FPS) and reduce CPU latency.',
-                'service.2.note': 'This procedure is designed exclusively for Windows-based PCs and laptops.',
-                'service.3.title': 'Monitor Optimization',
-                'service.3.desc': 'Precision tuning of display timings and refresh rates to ensure minimal display latency.',
-                'service.3.note': 'This optimization is applicable to internal laptop screens and any external display connected to a PC, laptop, or gaming console.',
-                'service.4.title': 'Controller Optimization',
-                'service.4.desc': 'Calibration and polling rate adjustment to achieve optimal response times during gameplay.',
-                'service.4.note': 'This optimization is designed for use with PCs, laptops, and gaming consoles.',
-                // ---------- CORRECTED FILE RECOVERY (EN) ----------
-                'service.5.title': 'File Recovery',
-                'service.5.desc': 'Employment of advanced Windows command-line utilities to recover user data from unbootable Windows systems by transferring files to a USB storage device, followed by comprehensive drive cleanup using additional command-line tools and clean Windows installation from a bootable USB drive. This procedure is recommended in scenarios where the system is unresponsive and standard recovery methods are unavailable.',
-                'service.5.note': 'This procedure is designed exclusively for Windows‑based PCs and laptops.',
-                // --------------------------------------------------------
-                'service.6.title': 'Overheating Problems',
-                'service.6.desc': 'Deployment of advanced Windows scripting to reduce system power consumption while preserving performance levels.',
-                'service.6.note': 'This approach is intended for Windows-based PCs and laptops; however, it is not recommended for systems with severely compromised or physically damaged components.',
-                'service.7.title': 'Drivers Installation',
-                'service.7.desc': 'Identification and installation of optimally matched device drivers for your specific hardware configuration.',
-                'service.7.note': 'This procedure is designed exclusively for Windows-based PCs and laptops.'
+
+                'contact.eyebrow': '05 — Contact',
+                'contact.title': "Let's measure your machine.",
+                'contact.sub': 'One conversation. No pressure, no packages, no script.',
+                'contact.k.email': 'Email',
+                'contact.k.web': 'Website',
+                'contact.k.location': 'Location',
+                'contact.k.socials': 'Socials — tap to copy',
+                'contact.location': 'Ottawa, ON · Global reach',
+                'contact.response': 'We respond within 12 hours',
+                'contact.cta.title': "Tell us what your machine is doing — and what it should be doing.",
+                'contact.cta.sub': 'Send your hardware, your symptoms, and what you\'ve already tried. You\'ll get a straight answer — even if the answer is "this won\'t help you."',
+                'contact.cta.btn': 'Start the conversation',
+
+                'footer.copy': '© 2026 Sigma Performances · Windows Performance Engineering',
+                'footer.tag': 'Measured, not guessed.',
+                'footer.method': 'Method',
+                'footer.pricing': 'Pricing',
+                'footer.contact': 'Contact'
             },
+
             fr: {
-                'logo.sub': 'Optimisation PC professionnelle',
-                'nav.services': 'Services',
+                'logo.sub': 'Ingénierie de performance Windows',
+                'nav.method': 'Méthode',
+                'nav.pricing': 'Tarifs',
                 'nav.relax': 'Détente',
                 'nav.contact': 'Contact',
-                'hero.title': 'Optimisation des performances PC',
-                'hero.tagline': 'Réglage professionnel de Windows et optimisation des périphériques — pour les joueurs, les créateurs et les professionnels.',
-                'hero.btn.quote': 'Demander une consultation',
-                'hero.statue': 'Performance',
-                'services.title': 'Nos <span class="gold-accent">Services</span>',
-                'services.sub': '— réglage de précision pour chaque composant —',
-                'partnership.title': 'Partenariat avec les ateliers de réparation et assembleurs PC :',
-                'partnership.text': 'Nous aidons les ateliers de réparation et les assembleurs à fournir une optimisation Windows professionnelle avec <span class="gold-accent">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec des performances logicielles stables, reproductibles et rapides.',
+                'nav.cta': 'Réserver une session',
+                'boot.skip': 'Passer',
+
+                'hero.eyebrow': 'Ingénierie de performance Windows',
+                'hero.title': "Nous ne vendons pas l'impossible.<br><span class=\"grad\">Nous vendons la limite de ce qui est réellement vrai.</span>",
+                'hero.tagline': 'Cinq mois de recherche au niveau du registre. Plus de 90 paramètres CPU testés un par un. Aucun aim tweak. Aucun mythe de ping. Aucun folklore YouTube — uniquement ce que la machine peut réellement prouver.',
+                'hero.btn.primary': 'Réserver une session',
+                'hero.btn.secondary': 'Voir les tarifs',
+
+                'stats.1': 'Paramètres CPU testés',
+                'stats.2': 'Mois de recherche',
+                'stats.3': 'Fausses promesses',
+                'stats.4': 'Mesuré, pas deviné',
+
+                'story.eyebrow': '01 — Origine',
+                'story.title': "J'ai payé 80 $. Puis 45 $. Puis 15 $.<br><span class=\"muted\">Rien de tout cela n'a fonctionné.</span>",
+                'story.quote': "Je suis moi-même joueur. Je ne vous décevrai jamais.",
+                'story.quote.by': '— Fondateur, Sigma Performances',
+                'story.p1': "Alors j'ai arrêté d'acheter de l'optimisation et j'ai commencé à apprendre la machine. Je suis entré dans le registre Windows et j'ai découvert ce que la plupart des « optimiseurs » ne mentionnent jamais : le CPU seul expose plus de 90 paramètres réglables dans Windows. Je les ai tous testés.",
+                'story.p2': "J'ai analysé ce qui consomme réellement une quantité folle de ressources. J'ai appris à combiner des outils pour régler écrans gaming, manettes, souris et claviers — chaque chemin, chaque réglage, chaque résultat mesuré.",
+                'story.p3': "J'ai appris à utiliser les fichiers de réponse, à reconstruire entièrement un système, à activer Windows gratuitement, à installer Office gratuitement. J'ai appris à optimiser de la manière correcte et logique — pas celle que l'on trouve sur YouTube, en ligne, ou ailleurs.",
+
+                'pills.label': 'Ce que nous ne vendons pas',
+                'pill.1': 'Aim tweaks',
+                'pill.2': 'Ping tweaks',
+                'pill.3': '« Optimiseurs » placebo du registre',
+                'pill.4': '« Fixes » YouTube copiés-collés',
+                'pill.5': 'Fausses promesses de FPS',
+                'pills.note': '<strong>Nous vendons la limite de ce qui est réellement vrai</strong> — pas l\'impossible.',
+
+                'method.eyebrow': '02 — Méthode',
+                'method.title': 'Un processus, pas une promesse.',
+                'method.sub': 'Chaque session suit les mêmes quatre phases. Rien n\'est deviné ; tout est mesuré.',
+                'method.1.title': 'Diagnostiquer',
+                'method.1.desc': 'Établir une base de référence. Identifier ce qui consomme réellement CPU, mémoire et latence d\'entrée — pas ce qu\'une liste dit.',
+                'method.2.title': 'Reconstruire',
+                'method.2.desc': 'Quand cela compte, une installation Windows propre depuis un fichier de réponse — débloatée à la source, pas patchée après coup.',
+                'method.3.title': 'Régler',
+                'method.3.desc': 'Paramètres CPU au niveau du registre, timings d\'affichage, polling des manettes, chemin d\'entrée. Appliqués délibérément, une variable à la fois.',
+                'method.4.title': 'Vérifier',
+                'method.4.desc': 'Re-mesurer. Si un changement ne produit rien de mesurable, il ne reste pas. C\'est tout l\'intérêt.',
+
+                'pricing.eyebrow': '03 — Services et tarifs',
+                'pricing.title': 'Tarification transparente.<br><span class="muted">Aucun pack, aucune vente additionnelle.</span>',
+                'pricing.group.opt': 'Optimisation',
+                'pricing.group.other': 'Services additionnels',
+
+                's.cpu.tag': 'Phare',
+                's.cpu.price': '75 $',
+                's.cpu.title': 'Optimisation CPU',
+                's.cpu.desc': 'Réglage au niveau du registre de plus de 90 paramètres CPU. Plus de FPS, moins de latence, des fréquences soutenues plus fraîches.',
+                's.cpu.note': 'PC et ordinateurs portables Windows.',
+
+                's.monitor.price': '5 $',
+                's.monitor.title': 'Écrans gaming',
+                's.monitor.desc': 'Timings d\'affichage et taux de rafraîchissement réglés pour une latence d\'affichage minimale.',
+                's.monitor.note': 'Écrans internes de portables et écrans externes sur PC, portable ou console.',
+
+                's.controller.price': '20 $',
+                's.controller.title': 'Manettes',
+                's.controller.desc': 'Calibration et ajustement du taux de polling pour une réponse optimale en jeu.',
+                's.controller.note': 'PC, ordinateurs portables et consoles de jeu.',
+
+                's.keyboard.price': '10 $',
+                's.keyboard.title': 'Claviers et souris',
+                's.keyboard.desc': 'Réglage du chemin d\'entrée sur claviers et souris compatibles — polling, debounce et comportement des pilotes.',
+                's.keyboard.note': 'Modèles sélectionnés uniquement — compatibilité confirmée avant réservation.',
+
+                's.winact.price': 'Gratuit',
+                's.winact.title': 'Activation de Windows',
+                's.winact.desc': 'Activation Windows propre et légitime — prise en charge sans frais.',
+
+                's.answerfile.price': '25 $',
+                's.answerfile.title': 'Installation de Windows avec fichier de réponse',
+                's.answerfile.desc': 'Reconstruction complète depuis une clé USB bootable avec fichier de réponse configuré — débloatée à la source.',
+
+                's.office.price': 'Gratuit',
+                's.office.title': 'Installation de Windows Office',
+                's.office.desc': 'Installation et configuration complètes d\'Office — inclus sans frais.',
+
+                's.drivers.price': 'Gratuit',
+                's.drivers.title': 'Installation des pilotes',
+                's.drivers.desc': 'Identification et installation des pilotes optimisés pour votre configuration matérielle.',
+
+                's.fortnite.price': '10 $ – 25 $',
+                's.fortnite.title': 'Montages Fortnite',
+                's.fortnite.desc': 'Montages de gameplay édités — la portée et la durée déterminent le prix final.',
+
+                'partner.title': 'Partenariat avec ateliers de réparation et assembleurs PC',
+                'partner.text': 'Nous aidons les ateliers de réparation et les assembleurs à livrer une optimisation Windows professionnelle avec <span class="gold-accent">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec de la performance logicielle — stable, reproductible et rapide.',
+
+                'relax.eyebrow': '04 — Reset',
                 'relax.title': '<span class="gold-accent">Détente</span>',
+                'relax.sub': 'Une toile silencieuse pour quand le réglage est terminé. Quatre modes génératifs — sans but, sans métriques.',
                 'dream.mode': 'Mode :',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurore',
                 'dream.btn.tesseract': 'Tesseract',
                 'dream.btn.fractal': 'Fractale',
-                'contact.title': 'Contactez-<span class="gold-accent">nous</span>',
-                'contact.sub': '— réponse sous 12 heures —',
+
+                'contact.eyebrow': '05 — Contact',
+                'contact.title': 'Mesurons votre machine.',
+                'contact.sub': 'Une conversation. Sans pression, sans forfaits, sans script.',
+                'contact.k.email': 'Courriel',
+                'contact.k.web': 'Site web',
+                'contact.k.location': 'Localisation',
+                'contact.k.socials': 'Réseaux — appuyez pour copier',
                 'contact.location': 'Ottawa, ON · Portée mondiale',
-                'footer.copyright': '© 2026 Sigma Performances · Optimisation PC professionnelle',
-                'footer.email': 'Nous écrire',
-                // CPU Banner
-                'cpu.banner.title': '<span class="gold-accent">Optimisation complète</span> des performances du CPU',
-                'cpu.banner.sub': 'Libérez tout le potentiel de votre CPU.',
-                'cpu.banner.btn': 'Optimiser maintenant',
-                // Services
-                'service.1.title': 'Optimisation globale du système Windows',
-                'service.1.desc': 'Utilisation du <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">fichier de réponse gratuit UnattendedWinstall de Memory</a> ou d\'un fichier de réponse personnalisé pour rationaliser l\'installation de Windows via une clé USB bootable.',
-                'service.1.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.',
-                'service.2.title': 'Optimisation du CPU',
-                'service.2.desc': 'Modification des paramètres avancés de performance du CPU dans le registre Windows via des scripts Windows. Ce processus vise à augmenter les images par seconde (FPS) et à réduire la latence du CPU.',
-                'service.2.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.',
-                'service.3.title': 'Optimisation du moniteur',
-                'service.3.desc': 'Réglage de précision des timings d\'affichage et des taux de rafraîchissement pour garantir une latence d\'affichage minimale.',
-                'service.3.note': 'Cette optimisation s\'applique aux écrans d\'ordinateurs portables internes et à tout écran externe connecté à un PC, un ordinateur portable ou une console de jeu.',
-                'service.4.title': 'Optimisation du contrôleur',
-                'service.4.desc': 'Calibration et ajustement du taux de sondage (polling rate) pour obtenir des temps de réponse optimaux pendant le jeu.',
-                'service.4.note': 'Cette optimisation est conçue pour les PC, les ordinateurs portables et les consoles de jeu.',
-                // ---------- CORRECTED FILE RECOVERY (FR) ----------
-                'service.5.title': 'Récupération de données',
-                'service.5.desc': 'Utilisation d\'utilitaires avancés en ligne de commande Windows pour récupérer les données utilisateur à partir de systèmes Windows non démarrables en transférant les fichiers vers un périphérique de stockage USB, suivie d\'un nettoyage complet du disque à l\'aide d\'outils en ligne de commande supplémentaires et d\'une installation propre de Windows à partir d\'une clé USB bootable. Cette procédure est recommandée lorsque le système ne répond pas et que les méthodes de récupération standard ne sont pas disponibles.',
-                'service.5.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.',
-                // --------------------------------------------------------
-                'service.6.title': 'Problèmes de surchauffe',
-                'service.6.desc': 'Déploiement de scripts Windows avancés pour réduire la consommation d\'énergie du système tout en préservant les niveaux de performance.',
-                'service.6.note': 'Cette approche est destinée aux PC et ordinateurs portables Windows ; cependant, elle n\'est pas recommandée pour les systèmes dont les composants sont gravement compromis ou endommagés physiquement.',
-                'service.7.title': 'Installation des pilotes',
-                'service.7.desc': 'Identification et installation des pilotes de périphériques optimisés pour votre configuration matérielle spécifique.',
-                'service.7.note': 'Cette procédure est conçue exclusivement pour les PC et ordinateurs portables Windows.'
+                'contact.response': 'Nous répondons sous 12 heures',
+                'contact.cta.title': 'Dites-nous ce que fait votre machine — et ce qu\'elle devrait faire.',
+                'contact.cta.sub': 'Envoyez votre matériel, vos symptômes et ce que vous avez déjà essayé. Vous obtiendrez une réponse directe — même si la réponse est « cela ne vous aidera pas ».',
+                'contact.cta.btn': 'Démarrer la conversation',
+
+                'footer.copy': '© 2026 Sigma Performances · Ingénierie de performance Windows',
+                'footer.tag': 'Mesuré, pas deviné.',
+                'footer.method': 'Méthode',
+                'footer.pricing': 'Tarifs',
+                'footer.contact': 'Contact'
             },
+
             es: {
-                'logo.sub': 'Optimización profesional de PC',
-                'nav.services': 'Servicios',
+                'logo.sub': 'Ingeniería de rendimiento Windows',
+                'nav.method': 'Método',
+                'nav.pricing': 'Precios',
                 'nav.relax': 'Relájate',
                 'nav.contact': 'Contacto',
-                'hero.title': 'Optimización de rendimiento de PC',
-                'hero.tagline': 'Ajuste profesional de Windows y optimización de dispositivos — para jugadores, creadores y profesionales.',
-                'hero.btn.quote': 'Solicitar una consulta',
-                'hero.statue': 'Rendimiento',
-                'services.title': 'Nuestros <span class="gold-accent">Servicios</span>',
-                'services.sub': '— ajuste de precisión para cada componente —',
-                'partnership.title': 'Asociación con talleres de reparación y ensambladores de PC:',
-                'partnership.text': 'Ayudamos a talleres y ensambladores a ofrecer optimización profesional de Windows con <span class="gold-accent">archivos de respuesta, Batch, PowerShell y herramientas de ajuste</span>. Extienda sus reparaciones de hardware con rendimiento de software estable, repetible y rápido.',
+                'nav.cta': 'Reservar una sesión',
+                'boot.skip': 'Saltar',
+
+                'hero.eyebrow': 'Ingeniería de rendimiento Windows',
+                'hero.title': "No vendemos lo imposible.<br><span class=\"grad\">Vendemos el límite de lo que es realmente cierto.</span>",
+                'hero.tagline': 'Cinco meses de investigación a nivel de registro. Más de 90 parámetros de CPU probados uno por uno. Sin aim tweaks. Sin mitos de ping. Sin folclore de YouTube — solo lo que la máquina puede demostrar.',
+                'hero.btn.primary': 'Reservar una sesión',
+                'hero.btn.secondary': 'Ver precios',
+
+                'stats.1': 'Parámetros de CPU probados',
+                'stats.2': 'Meses de investigación',
+                'stats.3': 'Falsas promesas',
+                'stats.4': 'Medido, no adivinado',
+
+                'story.eyebrow': '01 — Origen',
+                'story.title': "Pagué 80 $. Luego 45 $. Luego 15 $.<br><span class=\"muted\">Nada de eso funcionó.</span>",
+                'story.quote': 'Soy jugador. Nunca te decepcionaré.',
+                'story.quote.by': '— Fundador, Sigma Performances',
+                'story.p1': 'Así que dejé de comprar optimización y empecé a aprender la máquina. Entré en el registro de Windows y encontré algo que la mayoría de los "optimizadores" nunca menciona: la CPU sola expone más de 90 parámetros ajustables en Windows. Los probé todos.',
+                'story.p2': 'Analicé qué consume realmente una cantidad enorme de recursos. Aprendí a combinar herramientas para ajustar monitores gaming, mandos, ratones y teclados — cada ruta, cada ajuste, cada resultado medido.',
+                'story.p3': 'Aprendí a usar archivos de respuesta, a reconstruir un sistema por completo, a activar Windows gratis, a configurar Office gratis. Aprendí a optimizar de la forma correcta y lógica — no la que encuentras en YouTube, en línea o en cualquier otro lugar.',
+
+                'pills.label': 'Lo que no vendemos',
+                'pill.1': 'Aim tweaks',
+                'pill.2': 'Ping tweaks',
+                'pill.3': '"Optimizadores" placebo del registro',
+                'pill.4': '"Fixes" de YouTube copiados',
+                'pill.5': 'Falsas promesas de FPS',
+                'pills.note': '<strong>Vendemos el límite de lo que es realmente cierto</strong> — no lo imposible.',
+
+                'method.eyebrow': '02 — Método',
+                'method.title': 'Un proceso, no una promesa.',
+                'method.sub': 'Cada sesión sigue las mismas cuatro fases. Nada se adivina; todo se mide.',
+                'method.1.title': 'Diagnosticar',
+                'method.1.desc': 'Establecer una línea base. Identificar qué consume realmente CPU, memoria y latencia de entrada — no lo que dice una lista.',
+                'method.2.title': 'Reconstruir',
+                'method.2.desc': 'Cuando importa, una instalación limpia de Windows desde un archivo de respuesta — sin bloatware en el origen, no parcheada después.',
+                'method.3.title': 'Ajustar',
+                'method.3.desc': 'Parámetros de CPU a nivel de registro, timings de pantalla, polling de mandos, ruta de entrada. Aplicados deliberadamente, una variable a la vez.',
+                'method.4.title': 'Verificar',
+                'method.4.desc': 'Volver a medir. Si un cambio no produce nada medible, no se queda. Ese es el punto.',
+
+                'pricing.eyebrow': '03 — Servicios y precios',
+                'pricing.title': 'Precios transparentes.<br><span class="muted">Sin paquetes, sin ventas adicionales.</span>',
+                'pricing.group.opt': 'Optimización',
+                'pricing.group.other': 'Servicios adicionales',
+
+                's.cpu.tag': 'Estrella',
+                's.cpu.price': '75 $',
+                's.cpu.title': 'Optimización de CPU',
+                's.cpu.desc': 'Ajuste a nivel de registro de más de 90 parámetros de CPU. Más FPS, menos latencia, frecuencias sostenidas más frías.',
+                's.cpu.note': 'PC y portátiles con Windows.',
+
+                's.monitor.price': '5 $',
+                's.monitor.title': 'Monitores gaming',
+                's.monitor.desc': 'Timings de pantalla y tasa de refresco ajustados para una latencia mínima.',
+                's.monitor.note': 'Pantallas internas de portátiles y pantallas externas en PC, portátil o consola.',
+
+                's.controller.price': '20 $',
+                's.controller.title': 'Mandos',
+                's.controller.desc': 'Calibración y ajuste del polling rate para una respuesta óptima en juego.',
+                's.controller.note': 'PC, portátiles y consolas de juegos.',
+
+                's.keyboard.price': '10 $',
+                's.keyboard.title': 'Teclados y ratones',
+                's.keyboard.desc': 'Ajuste de la ruta de entrada en teclados y ratones compatibles — polling, debounce y comportamiento del driver.',
+                's.keyboard.note': 'Solo modelos seleccionados — compatibilidad confirmada antes de reservar.',
+
+                's.winact.price': 'Gratis',
+                's.winact.title': 'Activación de Windows',
+                's.winact.desc': 'Activación limpia y legítima de Windows — gestionada sin coste.',
+
+                's.answerfile.price': '25 $',
+                's.answerfile.title': 'Instalación de Windows con archivo de respuesta',
+                's.answerfile.desc': 'Reconstrucción completa desde un USB booteable con archivo de respuesta configurado — sin bloatware en el origen.',
+
+                's.office.price': 'Gratis',
+                's.office.title': 'Instalación de Windows Office',
+                's.office.desc': 'Instalación y configuración completas de Office — incluidas sin coste.',
+
+                's.drivers.price': 'Gratis',
+                's.drivers.title': 'Instalación de drivers',
+                's.drivers.desc': 'Identificación e instalación de drivers óptimamente adaptados a tu configuración de hardware.',
+
+                's.fortnite.price': '10 $ – 25 $',
+                's.fortnite.title': 'Montajes de Fortnite',
+                's.fortnite.desc': 'Montajes de gameplay editados — el alcance y la duración determinan el precio final.',
+
+                'partner.title': 'Asociación con talleres de reparación y ensambladores de PC',
+                'partner.text': 'Ayudamos a talleres y ensambladores a ofrecer optimización profesional de Windows con <span class="gold-accent">archivos de respuesta, Batch, PowerShell y herramientas de ajuste</span>. Extiende tus reparaciones de hardware con rendimiento de software — estable, repetible y rápido.',
+
+                'relax.eyebrow': '04 — Reset',
                 'relax.title': '<span class="gold-accent">Relájate</span>',
+                'relax.sub': 'Un lienzo silencioso para cuando el ajuste ha terminado. Cuatro modos generativos — sin propósito, sin métricas.',
                 'dream.mode': 'Modo:',
                 'dream.btn.mandala': 'Mandala',
                 'dream.btn.aurora': 'Aurora',
                 'dream.btn.tesseract': 'Teseracto',
                 'dream.btn.fractal': 'Fractal',
-                'contact.title': 'Contácte-<span class="gold-accent">nos</span>',
-                'contact.sub': '— respondemos en 12 horas —',
+
+                'contact.eyebrow': '05 — Contacto',
+                'contact.title': 'Midamos tu máquina.',
+                'contact.sub': 'Una conversación. Sin presión, sin paquetes, sin guion.',
+                'contact.k.email': 'Correo',
+                'contact.k.web': 'Sitio web',
+                'contact.k.location': 'Ubicación',
+                'contact.k.socials': 'Redes — toca para copiar',
                 'contact.location': 'Ottawa, ON · Alcance global',
-                'footer.copyright': '© 2026 Sigma Performances · Optimización profesional de PC',
-                'footer.email': 'Envíanos un correo',
-                // CPU Banner
-                'cpu.banner.title': '<span class="gold-accent">Optimización completa</span> del rendimiento de la CPU',
-                'cpu.banner.sub': 'Libere todo el potencial de su CPU.',
-                'cpu.banner.btn': 'Optimizar ahora',
-                // Services
-                'service.1.title': 'Optimización global del sistema Windows',
-                'service.1.desc': 'Utilización del <a href="https://github.com/memstechtips/UnattendedWinstall" target="_blank" rel="noopener noreferrer">archivo de respuesta gratuito UnattendedWinstall de Memory</a> o un archivo de respuesta configurado personalizado para agilizar la instalación de Windows a través de una unidad USB booteable.',
-                'service.1.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.',
-                'service.2.title': 'Optimización de la CPU',
-                'service.2.desc': 'Modificación de los parámetros avanzados de rendimiento de la CPU en el registro de Windows mediante scripts de Windows. Este proceso tiene como objetivo aumentar los fotogramas por segundo (FPS) y reducir la latencia de la CPU.',
-                'service.2.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.',
-                'service.3.title': 'Optimización del monitor',
-                'service.3.desc': 'Ajuste de precisión de los tiempos de visualización y las tasas de refresco para garantizar una latencia de visualización mínima.',
-                'service.3.note': 'Esta optimización es aplicable a pantallas internas de portátiles y a cualquier pantalla externa conectada a un PC, portátil o consola de juegos.',
-                'service.4.title': 'Optimización del controlador',
-                'service.4.desc': 'Calibración y ajuste de la tasa de sondeo (polling rate) para lograr tiempos de respuesta óptimos durante el juego.',
-                'service.4.note': 'Esta optimización está diseñada para PC, portátiles y consolas de juegos.',
-                // ---------- CORRECTED FILE RECOVERY (ES) ----------
-                'service.5.title': 'Recuperación de archivos',
-                'service.5.desc': 'Empleo de utilidades avanzadas de línea de comandos de Windows para recuperar datos de usuario de sistemas Windows que no arrancan, transfiriendo los archivos a un dispositivo de almacenamiento USB, seguido de una limpieza completa del disco utilizando herramientas de línea de comandos adicionales y una instalación limpia de Windows desde una unidad USB booteable. Este procedimiento se recomienda cuando el sistema no responde y los métodos de recuperación estándar no están disponibles.',
-                'service.5.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.',
-                // --------------------------------------------------------
-                'service.6.title': 'Problemas de sobrecalentamiento',
-                'service.6.desc': 'Implementación de scripts avanzados de Windows para reducir el consumo de energía del sistema mientras se preservan los niveles de rendimiento.',
-                'service.6.note': 'Este enfoque está diseñado para PC y portátiles con Windows; sin embargo, no se recomienda para sistemas con componentes gravemente comprometidos o físicamente dañados.',
-                'service.7.title': 'Instalación de controladores',
-                'service.7.desc': 'Identificación e instalación de controladores de dispositivo óptimamente adaptados a su configuración de hardware específica.',
-                'service.7.note': 'Este procedimiento está diseñado exclusivamente para PC y portátiles con Windows.'
+                'contact.response': 'Respondemos en 12 horas',
+                'contact.cta.title': 'Cuéntanos qué hace tu máquina — y qué debería hacer.',
+                'contact.cta.sub': 'Envía tu hardware, tus síntomas y lo que ya has probado. Recibirás una respuesta directa — incluso si la respuesta es "esto no te ayudará".',
+                'contact.cta.btn': 'Iniciar la conversación',
+
+                'footer.copy': '© 2026 Sigma Performances · Ingeniería de rendimiento Windows',
+                'footer.tag': 'Medido, no adivinado.',
+                'footer.method': 'Método',
+                'footer.pricing': 'Precios',
+                'footer.contact': 'Contacto'
             }
         };
 
@@ -1200,11 +2067,10 @@
         }
 
         function applyTranslations() {
-            document.querySelectorAll('[data-i18n]').forEach(el => {
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
                 const key = el.getAttribute('data-i18n');
                 const raw = getTranslation(key);
-                // Check if the raw string contains HTML tags (like <a> or <span>)
-                if (raw && raw.includes('<')) {
+                if (raw && raw.indexOf('<') !== -1) {
                     el.innerHTML = raw;
                 } else {
                     el.textContent = raw;
@@ -1217,19 +2083,22 @@
             if (TRANSLATIONS[lang]) {
                 currentLang = lang;
                 applyTranslations();
-                document.getElementById('langSelect').value = lang;
+                const sel = document.getElementById('langSelect');
+                if (sel) sel.value = lang;
             }
         }
 
-        document.getElementById('langSelect').addEventListener('change', function() {
-            setLanguage(this.value);
-        });
-        applyTranslations();
+        (function initLang() {
+            const sel = document.getElementById('langSelect');
+            if (!sel) return;
+            sel.addEventListener('change', function() { setLanguage(this.value); });
+            applyTranslations();
+        })();
 
-        // ================================================================
-        //  DREAMSCAPE – RELAX CANVAS
-        // ================================================================
-        (function() {
+        // ============================================================
+        // 09 — DREAMSCAPE CANVAS
+        // ============================================================
+        (function initDreamscape() {
             const canvas = document.getElementById('dreamCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
@@ -1238,7 +2107,6 @@
             let time = 0;
             let animId = null;
             let stars = [];
-            let frameCount = 0;
 
             function resize() {
                 const rect = canvas.parentElement.getBoundingClientRect();
@@ -1256,7 +2124,7 @@
 
             function initStars() {
                 stars = [];
-                for (let i = 0; i < 180; i++) {
+                for (let i = 0; i < 160; i++) {
                     stars.push({
                         x: Math.random() * W,
                         y: Math.random() * H,
@@ -1268,49 +2136,40 @@
             }
 
             const palettes = {
-                mandala: { bg: [5, 6, 8], colors: [
-                        [201, 168, 76],
-                        [95, 123, 137],
-                        [111, 195, 223],
-                        [180, 140, 100],
-                        [140, 100, 180]
-                    ] },
-                aurora: { bg: [2, 5, 12], colors: [
-                        [80, 200, 255],
-                        [100, 255, 200],
-                        [200, 100, 255],
-                        [255, 200, 100],
-                        [50, 255, 150]
-                    ] },
-                tesseract: { bg: [2, 2, 6], colors: [
-                        [201, 168, 76],
-                        [70, 180, 255],
-                        [255, 100, 150],
-                        [100, 255, 220],
-                        [180, 120, 255]
-                    ] },
-                fractal: { bg: [4, 6, 10], colors: [
-                        [60, 200, 180],
-                        [200, 160, 60],
-                        [160, 100, 200],
-                        [60, 180, 220],
-                        [220, 140, 80]
-                    ] }
+                mandala: {
+                    bg: [5, 6, 8],
+                    colors: [[201,168,76],[95,123,137],[111,195,223],[180,140,100],[140,100,180]]
+                },
+                aurora: {
+                    bg: [2, 5, 12],
+                    colors: [[80,200,255],[100,255,200],[200,100,255],[255,200,100],[50,255,150]]
+                },
+                tesseract: {
+                    bg: [2, 2, 6],
+                    colors: [[201,168,76],[70,180,255],[255,100,150],[100,255,220],[180,120,255]]
+                },
+                fractal: {
+                    bg: [4, 6, 10],
+                    colors: [[60,200,180],[200,160,60],[160,100,200],[60,180,220],[220,140,80]]
+                }
             };
 
             function getPalette() { return palettes[mode] || palettes.mandala; }
 
             function lerpColor(c1, c2, t) {
-                return [c1[0] + (c2[0] - c1[0]) * t, c1[1] + (c2[1] - c1[1]) * t, c1[2] + (c2[2] - c1[2]) * t];
+                return [
+                    c1[0] + (c2[0] - c1[0]) * t,
+                    c1[1] + (c2[1] - c1[1]) * t,
+                    c1[2] + (c2[2] - c1[2]) * t
+                ];
             }
 
             function renderMandala(t) {
                 const pal = getPalette();
-                const cx = W / 2,
-                    cy = H / 2;
+                const cx = W / 2, cy = H / 2;
                 const baseR = Math.min(W, H) * 0.32;
-                const layers = 8,
-                    rotations = 6;
+                const layers = 8, rotations = 6;
+
                 for (let l = 0; l < layers; l++) {
                     const r = baseR * (0.3 + 0.7 * (l / layers));
                     const phase = t * 0.15 + l * 0.4;
@@ -1319,7 +2178,9 @@
                     const c = pal.colors[idx];
                     const nxt = pal.colors[(idx + 1) % pal.colors.length];
                     const mix = (Math.sin(t * 0.1 + l) * 0.5 + 0.5);
-                    const [cr, cg, cb] = lerpColor(c, nxt, mix);
+                    const col = lerpColor(c, nxt, mix);
+                    const cr = col[0] | 0, cg = col[1] | 0, cb = col[2] | 0;
+
                     ctx.beginPath();
                     const pts = 60;
                     for (let i = 0; i <= pts; i++) {
@@ -1328,21 +2189,23 @@
                         const rr = r * (0.6 + 0.4 * petal);
                         const x = cx + rr * Math.cos(a + t * 0.05);
                         const y = cy + rr * Math.sin(a + t * 0.05);
-                        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
                     }
                     ctx.closePath();
-                    ctx.fillStyle = `rgba(${cr|0},${cg|0},${cb|0},${alpha * 0.6})`;
+                    ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (alpha * 0.6) + ')';
                     ctx.fill();
-                    ctx.strokeStyle = `rgba(${cr|0},${cg|0},${cb|0},${alpha * 0.3})`;
+                    ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (alpha * 0.3) + ')';
                     ctx.lineWidth = 0.8;
                     ctx.stroke();
                 }
+
                 const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseR * 0.5);
                 const gc = pal.colors[Math.floor(t * 0.03) % pal.colors.length];
-                grad.addColorStop(0, `rgba(${gc[0]},${gc[1]},${gc[2]},0.15)`);
-                grad.addColorStop(1, `rgba(${gc[0]},${gc[1]},${gc[2]},0)`);
+                grad.addColorStop(0, 'rgba(' + gc[0] + ',' + gc[1] + ',' + gc[2] + ',0.15)');
+                grad.addColorStop(1, 'rgba(' + gc[0] + ',' + gc[1] + ',' + gc[2] + ',0)');
                 ctx.fillStyle = grad;
                 ctx.fillRect(cx - baseR * 0.5, cy - baseR * 0.5, baseR, baseR);
+
                 for (let i = 0; i < 30; i++) {
                     const a = i * 1.2 + t * 0.3;
                     const r2 = baseR * (0.2 + 0.6 * (0.5 + 0.5 * Math.sin(i + t * 0.1)));
@@ -1351,15 +2214,15 @@
                     const ci = pal.colors[i % pal.colors.length];
                     ctx.beginPath();
                     ctx.arc(x, y, 1.5 + Math.sin(t * 0.5 + i) * 0.8, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${ci[0]},${ci[1]},${ci[2]},0.4)`;
+                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.4)';
                     ctx.fill();
                 }
             }
 
             function renderAurora(t) {
                 const pal = getPalette();
-                const w = W,
-                    h = H;
+                const w = W, h = H;
+
                 for (let wv = 0; wv < 5; wv++) {
                     const phase = wv * 0.8 + t * 0.06;
                     const amp = 0.2 + 0.3 * (1 - wv / 5);
@@ -1367,114 +2230,98 @@
                     const yBase = h * (0.2 + 0.6 * (wv / 5));
                     const alpha = 0.08 + 0.12 * (1 - wv / 5);
                     const ci = pal.colors[wv % pal.colors.length];
+
                     ctx.beginPath();
                     for (let x = 0; x <= w; x += 2) {
-                        const y = yBase + Math.sin(x * freq + phase) * amp * h * 0.25 +
-                            Math.sin(x * freq * 0.5 + t * 0.04 + wv) * amp * h * 0.15;
-                        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                        const y = yBase
+                            + Math.sin(x * freq + phase) * amp * h * 0.25
+                            + Math.sin(x * freq * 0.5 + t * 0.04 + wv) * amp * h * 0.15;
+                        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
                     }
                     ctx.lineTo(w, h);
                     ctx.lineTo(0, h);
                     ctx.closePath();
+
                     const grad = ctx.createLinearGradient(0, yBase - h * 0.3, 0, yBase + h * 0.3);
-                    grad.addColorStop(0, `rgba(${ci[0]},${ci[1]},${ci[2]},${alpha * 0.3})`);
-                    grad.addColorStop(0.5, `rgba(${ci[0]},${ci[1]},${ci[2]},${alpha * 0.7})`);
-                    grad.addColorStop(1, `rgba(${ci[0]},${ci[1]},${ci[2]},${alpha * 0.1})`);
+                    grad.addColorStop(0, 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.3) + ')');
+                    grad.addColorStop(0.5, 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.7) + ')');
+                    grad.addColorStop(1, 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.1) + ')');
                     ctx.fillStyle = grad;
                     ctx.fill();
                 }
+
                 for (let i = 0; i < 50; i++) {
                     const x = (i * 37 + t * 10) % w;
                     const y = (i * 73 + t * 6 + Math.sin(i + t * 0.1) * 40) % h;
                     const ci = pal.colors[i % pal.colors.length];
                     ctx.beginPath();
                     ctx.arc(x, y, 0.5 + Math.sin(t * 0.5 + i) * 0.5 + 0.3, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${ci[0]},${ci[1]},${ci[2]},${0.3 + 0.3 * Math.sin(t * 0.7 + i)})`;
+                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (0.3 + 0.3 * Math.sin(t * 0.7 + i)) + ')';
                     ctx.fill();
                 }
             }
 
+            function rot3(v, rx, ry, rz) {
+                let x = v[0], y = v[1], z = v[2];
+                let cos = Math.cos(rx), sin = Math.sin(rx);
+                let ny = y * cos - z * sin, nz = y * sin + z * cos;
+                y = ny; z = nz;
+                cos = Math.cos(ry); sin = Math.sin(ry);
+                let nx = x * cos + z * sin;
+                nz = -x * sin + z * cos;
+                x = nx; z = nz;
+                cos = Math.cos(rz); sin = Math.sin(rz);
+                nx = x * cos - y * sin;
+                ny = x * sin + y * cos;
+                x = nx; y = ny;
+                return [x, y, z];
+            }
+
             function renderTesseract(t) {
                 const pal = getPalette();
-                const cx = W / 2,
-                    cy = H / 2;
+                const cx = W / 2, cy = H / 2;
                 const size = Math.min(W, H) * 0.2;
-                const rotX = t * 0.08,
-                    rotY = t * 0.05,
-                    rotZ = t * 0.03;
+                const rotX = t * 0.08, rotY = t * 0.05, rotZ = t * 0.03;
+
                 const verts = [
-                    [-1, -1, -1],
-                    [1, -1, -1],
-                    [1, 1, -1],
-                    [-1, 1, -1],
-                    [-1, -1, 1],
-                    [1, -1, 1],
-                    [1, 1, 1],
-                    [-1, 1, 1]
+                    [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+                    [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
                 ];
                 const edges = [
-                    [0, 1],
-                    [1, 2],
-                    [2, 3],
-                    [3, 0],
-                    [4, 5],
-                    [5, 6],
-                    [6, 7],
-                    [7, 4],
-                    [0, 4],
-                    [1, 5],
-                    [2, 6],
-                    [3, 7]
+                    [0,1],[1,2],[2,3],[3,0],
+                    [4,5],[5,6],[6,7],[7,4],
+                    [0,4],[1,5],[2,6],[3,7]
                 ];
 
-                function rot3(v, rx, ry, rz) {
-                    let [x, y, z] = v;
-                    let cos = Math.cos(rx),
-                        sin = Math.sin(rx);
-                    let ny = y * cos - z * sin,
-                        nz = y * sin + z * cos;
-                    y = ny;
-                    z = nz;
-                    cos = Math.cos(ry);
-                    sin = Math.sin(ry);
-                    let nx = x * cos + z * sin;
-                    nz = -x * sin + z * cos;
-                    x = nx;
-                    z = nz;
-                    cos = Math.cos(rz);
-                    sin = Math.sin(rz);
-                    nx = x * cos - y * sin;
-                    ny = x * sin + y * cos;
-                    x = nx;
-                    y = ny;
-                    return [x, y, z];
-                }
-                const proj = verts.map(v => {
-                    const [x, y, z] = rot3(v, rotX, rotY, rotZ);
-                    const s = 1 + z * 0.15;
-                    return { x: cx + x * size * s, y: cy + y * size * s, z, s };
+                const proj = verts.map(function(v) {
+                    const r = rot3(v, rotX, rotY, rotZ);
+                    const s = 1 + r[2] * 0.15;
+                    return { x: cx + r[0] * size * s, y: cy + r[1] * size * s, z: r[2], s: s };
                 });
-                edges.forEach(([i, j]) => {
-                    const p1 = proj[i],
-                        p2 = proj[j];
+
+                edges.forEach(function(e) {
+                    const i = e[0], j = e[1];
+                    const p1 = proj[i], p2 = proj[j];
                     const alpha = 0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.1 + i + j));
                     const ci = pal.colors[(i + j + Math.floor(t * 0.02)) % pal.colors.length];
+
                     ctx.beginPath();
                     ctx.moveTo(p1.x, p1.y);
                     ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = `rgba(${ci[0]},${ci[1]},${ci[2]},${alpha * 0.8})`;
+                    ctx.strokeStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.8) + ')';
                     ctx.lineWidth = 1.2 + 0.6 * Math.sin(t * 0.2 + i + j);
-                    ctx.shadowColor = `rgba(${ci[0]},${ci[1]},${ci[2]},0.3)`;
+                    ctx.shadowColor = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.3)';
                     ctx.shadowBlur = 15;
                     ctx.stroke();
                 });
                 ctx.shadowBlur = 0;
-                proj.forEach((p, idx) => {
+
+                proj.forEach(function(p, idx) {
                     const ci = pal.colors[idx % pal.colors.length];
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, 2 + 1.5 * Math.sin(t * 0.1 + idx), 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${ci[0]},${ci[1]},${ci[2]},0.8)`;
-                    ctx.shadowColor = `rgba(${ci[0]},${ci[1]},${ci[2]},0.5)`;
+                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.8)';
+                    ctx.shadowColor = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.5)';
                     ctx.shadowBlur = 20;
                     ctx.fill();
                 });
@@ -1483,8 +2330,7 @@
 
             function renderFractal(t) {
                 const pal = getPalette();
-                const cx = W / 2,
-                    cy = H / 2;
+                const cx = W / 2, cy = H / 2;
                 const depth = 7;
                 const len = Math.min(W, H) * 0.35;
 
@@ -1494,22 +2340,26 @@
                     const ey = y + length * Math.sin(angle);
                     const alpha = 0.3 + 0.7 * (1 - d / depth);
                     const ci = pal.colors[(d + Math.floor(t * 0.02)) % pal.colors.length];
+
                     ctx.beginPath();
                     ctx.moveTo(x, y);
                     ctx.lineTo(ex, ey);
-                    ctx.strokeStyle = `rgba(${ci[0]},${ci[1]},${ci[2]},${alpha * 0.8})`;
+                    ctx.strokeStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.8) + ')';
                     ctx.lineWidth = Math.max(0.5, (depth - d) * 0.8);
-                    ctx.shadowColor = `rgba(${ci[0]},${ci[1]},${ci[2]},0.1)`;
+                    ctx.shadowColor = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.1)';
                     ctx.shadowBlur = 8;
                     ctx.stroke();
                     ctx.shadowBlur = 0;
+
                     const ba = 0.4 + 0.15 * Math.sin(t * 0.1 + d);
                     const lf = 0.7 + 0.05 * Math.sin(t * 0.08 + d * 0.5);
                     drawBranch(ex, ey, angle - ba, length * lf, d + 1);
                     drawBranch(ex, ey, angle + ba, length * lf, d + 1);
                 }
+
                 const baseAngle = Math.PI / 2 + 0.1 * Math.sin(t * 0.04);
                 drawBranch(cx, cy, baseAngle, len, 0);
+
                 for (let i = 0; i < 40; i++) {
                     const a = i * 1.7 + t * 0.05;
                     const r = (0.2 + 0.3 * (0.5 + 0.5 * Math.sin(i + t * 0.1))) * len;
@@ -1518,7 +2368,7 @@
                     const ci = pal.colors[i % pal.colors.length];
                     ctx.beginPath();
                     ctx.arc(x, y, 0.8 + 0.6 * Math.sin(t * 0.3 + i), 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${ci[0]},${ci[1]},${ci[2]},0.3)`;
+                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.3)';
                     ctx.fill();
                 }
             }
@@ -1528,41 +2378,31 @@
                 ctx.scale(dpr, dpr);
 
                 const pal = getPalette();
-                const [br, bg, bb] = pal.bg;
+                const br = pal.bg[0], bg = pal.bg[1], bb = pal.bg[2];
 
                 const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
-                bgGrad.addColorStop(0, `rgb(${br+8},${bg+8},${bb+12})`);
-                bgGrad.addColorStop(1, `rgb(${br},${bg},${bb})`);
+                bgGrad.addColorStop(0, 'rgb(' + (br + 8) + ',' + (bg + 8) + ',' + (bb + 12) + ')');
+                bgGrad.addColorStop(1, 'rgb(' + br + ',' + bg + ',' + bb + ')');
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, W, H);
 
-                stars.forEach(s => {
+                stars.forEach(function(s) {
                     const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed * 30 + s.x);
                     ctx.beginPath();
                     ctx.arc(s.x, s.y, s.r * (0.6 + 0.4 * twinkle), 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(200,210,230,${s.a * twinkle})`;
+                    ctx.fillStyle = 'rgba(200,210,230,' + (s.a * twinkle) + ')';
                     ctx.fill();
                 });
 
                 switch (mode) {
-                    case 'mandala':
-                        renderMandala(time);
-                        break;
-                    case 'aurora':
-                        renderAurora(time);
-                        break;
-                    case 'tesseract':
-                        renderTesseract(time);
-                        break;
-                    case 'fractal':
-                        renderFractal(time);
-                        break;
-                    default:
-                        renderMandala(time);
+                    case 'mandala': renderMandala(time); break;
+                    case 'aurora': renderAurora(time); break;
+                    case 'tesseract': renderTesseract(time); break;
+                    case 'fractal': renderFractal(time); break;
+                    default: renderMandala(time);
                 }
 
                 time += 0.016;
-                frameCount++;
                 animId = requestAnimationFrame(render);
             }
 
@@ -1570,8 +2410,7 @@
                 if (newMode === mode) return;
                 mode = newMode;
                 time = 0;
-                frameCount = 0;
-                document.querySelectorAll('.dream-btn').forEach(b => {
+                document.querySelectorAll('.dream-btn').forEach(function(b) {
                     b.classList.toggle('active', b.dataset.mode === mode);
                 });
                 const label = document.getElementById('dreamModeLabel');
@@ -1587,7 +2426,7 @@
             function initDreamscape() {
                 resize();
                 window.addEventListener('resize', resize);
-                document.querySelectorAll('.dream-btn').forEach(btn => {
+                document.querySelectorAll('.dream-btn').forEach(function(btn) {
                     btn.addEventListener('click', function(e) {
                         e.preventDefault();
                         setDreamMode(this.dataset.mode);
@@ -1603,11 +2442,13 @@
             } else {
                 window.addEventListener('load', initDreamscape);
             }
-
         })();
 
-        console.log('Sigma Performances · Professional PC Optimization loaded.');
-        console.log('🧘 Relax section — breathe, unwind, reset.');
+        // ============================================================
+        // 10 — CONSOLE LOG
+        // ============================================================
+        console.log('%cSIGMA PERFORMANCES', 'color:#c9a84c;font-weight:700;letter-spacing:.2em;');
+        console.log('%cWindows Performance Engineering — measured, not guessed.', 'color:#7a8a94;');
     </script>
 </body>
 </html>

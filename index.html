@@ -76,60 +76,6 @@
 
 
         /* ============================================================
-           03 — ATMOSPHERE
-           ============================================================ */
-        .matrix-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-            opacity: .14;
-        }
-        .matrix-bg span {
-            position: absolute;
-            top: -10vh;
-            font-family: var(--font-mono);
-            font-weight: 700;
-            color: var(--gold);
-            text-shadow: 0 0 12px rgba(201, 168, 76, .28), 0 0 40px rgba(201, 168, 76, .08);
-            animation: matrixFall linear infinite;
-            will-change: transform, opacity;
-            user-select: none;
-            backface-visibility: hidden;
-        }
-        @keyframes matrixFall {
-            0%   { transform: translateY(0) rotate(0deg) scale(.9); opacity: 0; }
-            8%   { opacity: 1; }
-            88%  { opacity: 1; }
-            100% { transform: translateY(110vh) rotate(720deg) scale(1.1); opacity: 0; }
-        }
-
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 900;
-            pointer-events: none;
-            background: repeating-linear-gradient(0deg,
-                rgba(0, 0, 0, .16) 0px,
-                rgba(0, 0, 0, .16) 1px,
-                transparent 1px,
-                transparent 7px);
-            opacity: .5;
-        }
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 899;
-            pointer-events: none;
-            background: radial-gradient(ellipse at center, transparent 52%, #040506 100%);
-        }
-
-
-        /* ============================================================
            04 — SCROLL PROGRESS
            ============================================================ */
         .scroll-progress {
@@ -143,63 +89,6 @@
             transition: width .1s linear;
             box-shadow: 0 0 12px rgba(201, 168, 76, .5);
         }
-
-
-        /* ============================================================
-           05 — BOOT OVERLAY
-           ============================================================ */
-        .boot {
-            position: fixed;
-            inset: 0;
-            z-index: 2000;
-            background: var(--bg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-            transition: opacity .6s ease, visibility .6s ease;
-        }
-        .boot.done { opacity: 0; visibility: hidden; }
-        .boot-logo {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: clamp(1.6rem, 5vw, 2.6rem);
-            letter-spacing: .12em;
-            color: var(--ink);
-            text-align: center;
-            line-height: 1.1;
-        }
-        .boot-logo span { display: block; color: var(--gold); font-size: .62em; letter-spacing: .3em; margin-top: .35em; }
-        .boot-lines {
-            font-family: var(--font-mono);
-            font-size: .72rem;
-            letter-spacing: .08em;
-            color: var(--dim);
-            text-align: left;
-            min-width: min(340px, 80vw);
-        }
-        .boot-lines div {
-            opacity: 0;
-            transform: translateY(4px);
-            transition: all .28s ease;
-        }
-        .boot-lines div.in { opacity: 1; transform: none; }
-        .boot-lines b { color: var(--green); font-weight: 400; }
-        .boot-skip {
-            font-family: var(--font-mono);
-            font-size: .6rem;
-            letter-spacing: .25em;
-            text-transform: uppercase;
-            color: var(--dim);
-            border: 1px solid var(--line-2);
-            background: transparent;
-            padding: .35rem .9rem;
-            cursor: pointer;
-            border-radius: 2px;
-            transition: .25s ease;
-        }
-        .boot-skip:hover { color: var(--ink); border-color: var(--gold); }
 
 
         /* ============================================================
@@ -424,67 +313,60 @@
             border-left: 2px solid var(--gold);
             padding-left: 1.25rem;
             margin-bottom: 2rem;
-            max-width: 46ch;
+            max-width: 52ch;
         }
         .hero-cta { display: flex; gap: .9rem; flex-wrap: wrap; }
 
 
-        .console {
+        .guarantee {
             background: linear-gradient(180deg, var(--panel-2), var(--panel));
             border: 1px solid var(--line-2);
             border-radius: 6px;
-            overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 0 60px rgba(0, 0, 0, .4);
+            padding: 1.6rem 1.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .45), inset 0 0 60px rgba(0, 0, 0, .35);
         }
-        .console-bar {
+        .guarantee-head {
             display: flex;
             align-items: center;
-            gap: .5rem;
-            padding: .65rem .9rem;
-            border-bottom: 1px solid var(--line);
-            background: rgba(0, 0, 0, .3);
-        }
-        .console-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
-        .console-dot.g { background: rgba(201, 168, 76, .7); }
-        .console-dot.c { background: rgba(53, 214, 255, .6); }
-        .console-title {
+            gap: .6rem;
             font-family: var(--font-mono);
-            font-size: .58rem;
-            letter-spacing: .2em;
+            font-size: .62rem;
+            letter-spacing: .22em;
             text-transform: uppercase;
-            color: var(--dim);
-            margin-left: auto;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
         }
-        .console-body {
-            padding: 1.2rem 1.1rem 1.4rem;
-            font-family: var(--font-mono);
-            font-size: .72rem;
-            line-height: 1.95;
-            color: var(--muted);
-        }
-        .console-body .row {
+        .guarantee-head i { font-size: .8rem; }
+        .guarantee-list {
+            list-style: none;
             display: flex;
+            flex-direction: column;
             gap: .8rem;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: all .4s var(--ease);
+            margin-bottom: 1.2rem;
         }
-        .console-body .row.in { opacity: 1; transform: none; }
-        .console-body .k { color: var(--dim); min-width: 92px; }
-        .console-body .v { color: var(--ink-2); }
-        .console-body .ok { color: var(--green); }
-        .console-body .g { color: var(--gold); }
-        .console-sep { height: 1px; background: var(--line); margin: .7rem 0; }
-        .cursor {
-            display: inline-block;
-            width: 7px;
-            height: 13px;
-            background: var(--gold);
-            vertical-align: middle;
-            margin-left: 2px;
-            animation: blink 1.1s steps(2, start) infinite;
+        .guarantee-list li {
+            display: flex;
+            gap: .7rem;
+            align-items: flex-start;
+            font-size: .88rem;
+            color: var(--ink-2);
+            line-height: 1.6;
         }
-        @keyframes blink { to { visibility: hidden; } }
+        .guarantee-list i {
+            color: var(--green);
+            font-size: .72rem;
+            margin-top: .28rem;
+        }
+        .guarantee-note {
+            border-top: 1px solid var(--line);
+            padding-top: 1rem;
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .04em;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .guarantee-note strong { color: var(--gold); font-weight: 500; }
 
 
         /* ============================================================
@@ -773,6 +655,20 @@
         .pc-note i { color: var(--dim); font-size: .58rem; margin-top: .15rem; }
 
 
+        .pricing-note {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: .6rem;
+            align-items: flex-start;
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .04em;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .pricing-note i { color: var(--gold); font-size: .66rem; margin-top: .2rem; }
+
+
         /* ============================================================
            16 — PARTNERSHIP
            ============================================================ */
@@ -793,65 +689,6 @@
         .partner h3 i { color: var(--gold); font-size: .9em; }
         .partner p { color: var(--ink-2); line-height: 1.85; max-width: 72ch; }
         .partner .gold-accent { color: var(--gold); }
-
-
-        /* ============================================================
-           17 — RELAX
-           ============================================================ */
-        .relax-wrapper {
-            position: relative;
-            border: 1px solid var(--line-2);
-            border-radius: 8px;
-            overflow: hidden;
-            background: #050608;
-            box-shadow: inset 0 0 80px rgba(0, 0, 0, .9), 0 0 60px rgba(201, 168, 76, .03);
-            aspect-ratio: 16 / 7;
-            min-height: 300px;
-            width: 100%;
-        }
-        #dreamCanvas { display: block; width: 100%; height: 100%; }
-        .relax-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 1rem 1.4rem;
-            background: linear-gradient(0deg, rgba(5, 6, 8, .9), transparent);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: .8rem;
-            pointer-events: none;
-        }
-        .relax-overlay > * { pointer-events: auto; }
-        .dream-mode-indicator {
-            font-family: var(--font-mono);
-            font-size: .6rem;
-            letter-spacing: .22em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-        .dream-mode-indicator span { color: var(--gold); }
-        .dream-controls { display: flex; gap: .5rem; flex-wrap: wrap; }
-        .dream-btn {
-            background: rgba(14, 17, 22, .7);
-            border: 1px solid var(--line-2);
-            color: var(--muted);
-            padding: .32rem .9rem;
-            font-family: var(--font-mono);
-            font-size: .58rem;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all .3s ease;
-            border-radius: 3px;
-            backdrop-filter: blur(4px);
-            user-select: none;
-        }
-        .dream-btn:hover { border-color: var(--gold); color: var(--ink); background: rgba(201, 168, 76, .08); }
-        .dream-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201, 168, 76, .12); }
-        .dream-btn i { margin-right: .3rem; font-size: .66rem; }
 
 
         /* ============================================================
@@ -1030,14 +867,9 @@
             :root { --sec: 4.5rem; }
             .method-grid { grid-template-columns: 1fr; }
             .price-grid.other { grid-template-columns: 1fr; }
-            .relax-wrapper { aspect-ratio: 16 / 10; min-height: 220px; }
-            .relax-overlay { flex-direction: column; align-items: stretch; padding: .7rem .9rem; }
-            .dream-controls { justify-content: center; }
             .brand-main { font-size: 1.05rem; }
             .nav-right { gap: .6rem; }
             .hero h1 { font-size: 2rem; }
-            .console-body { font-size: .64rem; }
-            .matrix-bg { opacity: .11; }
             .footer-inner { flex-direction: column; align-items: flex-start; }
         }
 
@@ -1050,7 +882,6 @@
                 scroll-behavior: auto !important;
             }
             .reveal { opacity: 1; transform: none; }
-            .boot { display: none; }
         }
     </style>
 </head>
@@ -1059,18 +890,6 @@
 
     <!-- ===== SCROLL PROGRESS ===== -->
     <div class="scroll-progress" id="scrollProgress"></div>
-
-
-    <!-- ===== MATRIX BACKGROUND ===== -->
-    <div class="matrix-bg" id="matrixBg" aria-hidden="true"></div>
-
-
-    <!-- ===== BOOT OVERLAY ===== -->
-    <div class="boot" id="boot">
-        <div class="boot-logo">SIGMA<span>PERFORMANCES</span></div>
-        <div class="boot-lines" id="bootLines"></div>
-        <button class="boot-skip" id="bootSkip" type="button" data-i18n="boot.skip">Skip</button>
-    </div>
 
 
     <!-- ===== NAV ===== -->
@@ -1083,7 +902,6 @@
             <nav class="nav-links" aria-label="Primary">
                 <a href="#method" data-i18n="nav.method">Method</a>
                 <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-                <a href="#relax" data-i18n="nav.relax">Relax</a>
                 <a href="#contact" data-i18n="nav.contact">Contact</a>
             </nav>
             <div class="nav-right">
@@ -1113,7 +931,7 @@
                     <div class="reveal in">
                         <span class="eyebrow" data-i18n="hero.eyebrow">Windows Performance Engineering</span>
                         <h1 data-i18n="hero.title">We don't sell the impossible.<br><span class="grad">We sell the edge of what's actually true.</span></h1>
-                        <p class="hero-tag" data-i18n="hero.tagline">Five months of registry-level research. More than 90 CPU parameters tested one by one. No aim tweaks. No ping myths. No YouTube folklore — only what the machine can actually prove.</p>
+                        <p class="hero-tag" data-i18n="hero.tagline">Five months of registry-level research. More than 90 CPU parameters tested one by one. No aim tweaks. No ping myths. No unverified advice — only what the machine can actually prove. FPS gains depend on your PC; the lowest achievable delay is guaranteed.</p>
                         <div class="hero-cta">
                             <a href="#contact" class="btn btn-primary">
                                 <span data-i18n="hero.btn.primary">Book a session</span>
@@ -1127,23 +945,26 @@
 
 
                     <div class="reveal in d2">
-                        <div class="console" aria-label="Session log illustration">
-                            <div class="console-bar">
-                                <span class="console-dot g"></span>
-                                <span class="console-dot c"></span>
-                                <span class="console-dot"></span>
-                                <span class="console-title">session.log</span>
+                        <div class="guarantee" aria-label="What we guarantee">
+                            <div class="guarantee-head">
+                                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                                <span data-i18n="hero.panel.title">What we guarantee</span>
                             </div>
-                            <div class="console-body" id="heroConsole">
-                                <div class="row"><span class="k">machine</span><span class="v">— baseline captured</span></div>
-                                <div class="row"><span class="k">cpu.params</span><span class="v">92 indexed</span></div>
-                                <div class="row"><span class="k">cpu.tuning</span><span class="v g">in progress…</span></div>
-                                <div class="row"><span class="k">placebo</span><span class="v">removed</span></div>
-                                <div class="row"><span class="k">promises</span><span class="v">none</span></div>
-                                <div class="console-sep"></div>
-                                <div class="row"><span class="k">status</span><span class="v ok">measuring — not guessing</span></div>
-                                <div class="row"><span class="k">&gt;</span><span class="v"><span class="cursor"></span></span></div>
-                            </div>
+                            <ul class="guarantee-list">
+                                <li>
+                                    <i class="fas fa-check" aria-hidden="true"></i>
+                                    <span data-i18n="hero.panel.1">The lowest achievable input and display latency</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check" aria-hidden="true"></i>
+                                    <span data-i18n="hero.panel.2">FPS gains depend on your PC — measured, never promised</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check" aria-hidden="true"></i>
+                                    <span data-i18n="hero.panel.3">Every change verified; anything unmeasurable is removed</span>
+                                </li>
+                            </ul>
+                            <p class="guarantee-note" data-i18n="hero.panel.note"><strong>FPS gains vary with hardware.</strong> The lowest achievable delay is guaranteed.</p>
                         </div>
                     </div>
                 </div>
@@ -1165,7 +986,7 @@
                     </div>
                     <div class="stat reveal d2">
                         <span class="stat-num" data-count="0" data-suffix="">0</span>
-                        <span class="stat-label" data-i18n="stats.3">False promises</span>
+                        <span class="stat-label" data-i18n="stats.3">Fake FPS claims</span>
                     </div>
                     <div class="stat reveal d3">
                         <span class="stat-num" data-count="100" data-suffix="%">0</span>
@@ -1184,7 +1005,7 @@
                         <span class="eyebrow" data-i18n="story.eyebrow">01 — Origin</span>
                         <h2 data-i18n="story.title">I paid $80. Then $45. Then $15.<br><span class="muted">None of it worked.</span></h2>
                         <div class="pull">
-                            <p class="pull-q" data-i18n="story.quote">I'm a gamer myself. I will never disappoint you.</p>
+                            <p class="pull-q" data-i18n="story.quote">I'm a gamer myself. I built this on measurements, not promises.</p>
                             <p class="pull-by" data-i18n="story.quote.by">— Founder, Sigma Performances</p>
                         </div>
                     </div>
@@ -1193,7 +1014,7 @@
                     <div class="reveal d1">
                         <p data-i18n="story.p1">So I stopped buying optimization and started learning the machine. I went into the Windows registry and found something most "optimizers" never mention: the CPU alone exposes more than 90 tunable parameters in Windows. I tested every one of them.</p>
                         <p data-i18n="story.p2">I analyzed what actually consumes an insane amount of resources. I learned to combine tools to tune gaming monitors, controllers, mice and keyboards — each path, each setting, each result measured.</p>
-                        <p data-i18n="story.p3">I learned to use answer files, to rebuild a system entirely, to activate Windows for free, to set up Office for free. I learned to optimize the correct, logical way — not the way you find on YouTube, online, or anywhere else.</p>
+                        <p data-i18n="story.p3">I learned to use answer files, to rebuild a system entirely, to activate Windows for free, to set up Office for free. I learned to optimize the correct, logical way — not the way of unverified online guides.</p>
 
 
                         <div class="pills-box" style="margin-top:2rem;">
@@ -1201,8 +1022,8 @@
                             <div class="pills">
                                 <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.1">Aim tweaks</span></span>
                                 <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.2">Ping tweaks</span></span>
-                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.3">Placebo registry "optimizers"</span></span>
-                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.4">Copy-pasted YouTube "fixes"</span></span>
+                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.3">Placebo registry tweaks</span></span>
+                                <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.4">Copy-pasted online "fixes"</span></span>
                                 <span class="pill"><i class="fas fa-times" aria-hidden="true"></i><span data-i18n="pill.5">Fake FPS claims</span></span>
                             </div>
                             <p class="pills-note" data-i18n="pills.note"><strong>We sell the edge of what is actually true</strong> — not the impossible.</p>
@@ -1275,7 +1096,7 @@
                                 <span class="pc-price" data-i18n="s.cpu.price">$75</span>
                             </div>
                             <h4 data-i18n="s.cpu.title">CPU Optimization</h4>
-                            <p data-i18n="s.cpu.desc">Registry-level tuning of 90+ CPU parameters. Higher FPS, lower latency, cooler sustained clocks.</p>
+                            <p data-i18n="s.cpu.desc">Registry-level tuning of 90+ CPU parameters. Lower latency and cooler sustained clocks — guaranteed. FPS gains depend on your hardware.</p>
                             <div class="pc-note">
                                 <i class="fas fa-info-circle" aria-hidden="true"></i>
                                 <span data-i18n="s.cpu.note">Windows-based PCs and laptops.</span>
@@ -1326,6 +1147,10 @@
 
 
                     </div>
+                    <p class="pricing-note reveal">
+                        <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        <span data-i18n="pricing.fps.note">FPS gains depend on your PC's capabilities. The lowest achievable delay is guaranteed.</span>
+                    </p>
                 </div>
 
 
@@ -1399,39 +1224,6 @@
                 <div class="partner reveal">
                     <h3><i class="fas fa-handshake" aria-hidden="true"></i><span data-i18n="partner.title">Partnership with repair shops &amp; PC builders</span></h3>
                     <p data-i18n="partner.text">We help repair shops and PC builders deliver professional Windows optimization using <span class="gold-accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.</p>
-                </div>
-            </div>
-        </section>
-
-
-        <div class="wrap"><div class="hairline"></div></div>
-
-
-        <!-- ===== RELAX ===== -->
-        <section class="sec-pad" id="relax">
-            <div class="wrap">
-                <div class="sec-head reveal">
-                    <span class="eyebrow" data-i18n="relax.eyebrow">04 — Reset</span>
-                    <h2 data-i18n="relax.title"><span class="gold-accent">Relax</span></h2>
-                    <p data-i18n="relax.sub">A quiet canvas for when the tuning is done. Four generative modes — no purpose, no metrics.</p>
-                </div>
-
-
-                <div class="relax-wrapper reveal d1">
-                    <canvas id="dreamCanvas"></canvas>
-                    <div class="relax-overlay">
-                        <div class="dream-mode-indicator">
-                            <i class="fas fa-eye" style="color:#c9a84c; margin-right:0.4rem;" aria-hidden="true"></i>
-                            <span data-i18n="dream.mode">Mode:</span>
-                            <span id="dreamModeLabel">Mandala</span>
-                        </div>
-                        <div class="dream-controls">
-                            <button class="dream-btn active" data-mode="mandala" type="button"><i class="fas fa-circle" aria-hidden="true"></i><span data-i18n="dream.btn.mandala">Mandala</span></button>
-                            <button class="dream-btn" data-mode="aurora" type="button"><i class="fas fa-water" aria-hidden="true"></i><span data-i18n="dream.btn.aurora">Aurora</span></button>
-                            <button class="dream-btn" data-mode="tesseract" type="button"><i class="fas fa-cube" aria-hidden="true"></i><span data-i18n="dream.btn.tesseract">Tesseract</span></button>
-                            <button class="dream-btn" data-mode="fractal" type="button"><i class="fas fa-leaf" aria-hidden="true"></i><span data-i18n="dream.btn.fractal">Fractal</span></button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1536,40 +1328,7 @@
 
     <script>
         // ============================================================
-        // 01 — MATRIX BACKGROUND
-        // ============================================================
-        (function initMatrix() {
-            const container = document.getElementById('matrixBg');
-            if (!container) return;
-            const chars = ['0', '1', '●', '◆', '◈', '▣', '⎔'];
-            const count = 44;
-            const fragment = document.createDocumentFragment();
-
-
-            for (let i = 0; i < count; i++) {
-                const span = document.createElement('span');
-                span.textContent = chars[Math.floor(Math.random() * chars.length)];
-                span.style.left = (Math.random() * 100) + '%';
-                const size = 0.8 + Math.random() * 1.4;
-                span.style.fontSize = size + 'rem';
-                const duration = 10 + Math.random() * 12;
-                span.style.animationDuration = duration + 's';
-                span.style.animationDelay = (Math.random() * 18) + 's';
-                span.style.opacity = 0.3 + Math.random() * 0.5;
-                span.style.color = `hsl(42, ${55 + Math.random() * 20}%, ${55 + Math.random() * 25}%)`;
-                const glow = 0.15 + Math.random() * 0.25;
-                span.style.textShadow =
-                    `0 0 {glow}), 0 0 {glow * 0.3})`;
-                span.style.willChange = 'transform, opacity';
-                span.style.backfaceVisibility = 'hidden';
-                fragment.appendChild(span);
-            }
-            container.appendChild(fragment);
-        })();
-
-
-        // ============================================================
-        // 02 — SCROLL PROGRESS
+        // 01 — SCROLL PROGRESS
         // ============================================================
         (function initScrollProgress() {
             const bar = document.getElementById('scrollProgress');
@@ -1593,71 +1352,7 @@
 
 
         // ============================================================
-        // 03 — BOOT OVERLAY
-        // ============================================================
-        (function initBoot() {
-            const boot = document.getElementById('boot');
-            const lines = document.getElementById('bootLines');
-            const skip = document.getElementById('bootSkip');
-            if (!boot || !lines) return;
-
-
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reduced) { boot.classList.add('done'); return; }
-
-
-            const items = [
-                'initializing visual engine',
-                'indexing registry parameters',
-                'loading tuning profiles',
-                'verifying environment',
-                'ready'
-            ];
-
-
-            let i = 0;
-            let finished = false;
-
-
-            function next() {
-                if (finished) return;
-                if (i >= items.length) { finish(); return; }
-                const div = document.createElement('div');
-                div.innerHTML = '▸ ' + items[i] + ' <b>✓</b>';
-                lines.appendChild(div);
-                requestAnimationFrame(function() { div.classList.add('in'); });
-                i++;
-                setTimeout(next, 220);
-            }
-
-
-            function finish() {
-                if (finished) return;
-                finished = true;
-                setTimeout(function() { boot.classList.add('done'); }, 280);
-            }
-
-
-            if (skip) skip.addEventListener('click', finish);
-            setTimeout(next, 120);
-            setTimeout(finish, 2600);
-        })();
-
-
-        // ============================================================
-        // 04 — HERO CONSOLE REVEAL
-        // ============================================================
-        (function initHeroConsole() {
-            const rows = document.querySelectorAll('#heroConsole .row');
-            if (!rows.length) return;
-            rows.forEach(function(row, idx) {
-                setTimeout(function() { row.classList.add('in'); }, 180 + idx * 130);
-            });
-        })();
-
-
-        // ============================================================
-        // 05 — REVEAL ON SCROLL
+        // 02 — REVEAL ON SCROLL
         // ============================================================
         (function initReveal() {
             const els = document.querySelectorAll('.reveal');
@@ -1687,7 +1382,7 @@
 
 
         // ============================================================
-        // 06 — STAT COUNTERS
+        // 03 — STAT COUNTERS
         // ============================================================
         (function initCounters() {
             const nums = document.querySelectorAll('[data-count]');
@@ -1734,7 +1429,7 @@
 
 
         // ============================================================
-        // 07 — COPY-TO-CLIPBOARD SOCIALS
+        // 04 — COPY-TO-CLIPBOARD SOCIALS
         // ============================================================
         (function initCopy() {
             document.querySelectorAll('[data-copy]').forEach(function(btn) {
@@ -1777,46 +1472,51 @@
 
 
         // ============================================================
-        // 08 — I18N
+        // 05 — I18N
         // ============================================================
         const TRANSLATIONS = {
             en: {
                 'logo.sub': 'Windows Performance Engineering',
                 'nav.method': 'Method',
                 'nav.pricing': 'Pricing',
-                'nav.relax': 'Relax',
                 'nav.contact': 'Contact',
                 'nav.cta': 'Book a session',
-                'boot.skip': 'Skip',
 
 
                 'hero.eyebrow': 'Windows Performance Engineering',
                 'hero.title': "We don't sell the impossible.<br><span class=\"grad\">We sell the edge of what's actually true.</span>",
-                'hero.tagline': 'Five months of registry-level research. More than 90 CPU parameters tested one by one. No aim tweaks. No ping myths. No YouTube folklore — only what the machine can actually prove.',
+                'hero.tagline': 'Five months of registry-level research. More than 90 CPU parameters tested one by one. No aim tweaks. No ping myths. No unverified advice — only what the machine can actually prove. FPS gains depend on your PC; the lowest achievable delay is guaranteed.',
                 'hero.btn.primary': 'Book a session',
                 'hero.btn.secondary': 'See pricing',
 
 
+                'hero.panel.title': 'What we guarantee',
+                'hero.panel.1': 'The lowest achievable input and display latency',
+                'hero.panel.2': 'FPS gains depend on your PC — measured, never promised',
+                'hero.panel.3': 'Every change verified; anything unmeasurable is removed',
+                'hero.panel.note': '<strong>FPS gains vary with hardware.</strong> The lowest achievable delay is guaranteed.',
+
+
                 'stats.1': 'CPU parameters tested',
                 'stats.2': 'Months of research',
-                'stats.3': 'False promises',
+                'stats.3': 'Fake FPS claims',
                 'stats.4': 'Measured, not guessed',
 
 
                 'story.eyebrow': '01 — Origin',
                 'story.title': 'I paid $80. Then $45. Then $15.<br><span class="muted">None of it worked.</span>',
-                'story.quote': "I'm a gamer myself. I will never disappoint you.",
+                'story.quote': "I'm a gamer myself. I built this on measurements, not promises.",
                 'story.quote.by': '— Founder, Sigma Performances',
                 'story.p1': 'So I stopped buying optimization and started learning the machine. I went into the Windows registry and found something most "optimizers" never mention: the CPU alone exposes more than 90 tunable parameters in Windows. I tested every one of them.',
                 'story.p2': 'I analyzed what actually consumes an insane amount of resources. I learned to combine tools to tune gaming monitors, controllers, mice and keyboards — each path, each setting, each result measured.',
-                'story.p3': 'I learned to use answer files, to rebuild a system entirely, to activate Windows for free, to set up Office for free. I learned to optimize the correct, logical way — not the way you find on YouTube, online, or anywhere else.',
+                'story.p3': 'I learned to use answer files, to rebuild a system entirely, to activate Windows for free, to set up Office for free. I learned to optimize the correct, logical way — not the way of unverified online guides.',
 
 
                 'pills.label': "What we don't sell",
                 'pill.1': 'Aim tweaks',
                 'pill.2': 'Ping tweaks',
-                'pill.3': 'Placebo registry "optimizers"',
-                'pill.4': 'Copy-pasted YouTube "fixes"',
+                'pill.3': 'Placebo registry tweaks',
+                'pill.4': 'Copy-pasted online "fixes"',
                 'pill.5': 'Fake FPS claims',
                 'pills.note': '<strong>We sell the edge of what is actually true</strong> — not the impossible.',
 
@@ -1838,12 +1538,13 @@
                 'pricing.title': 'Transparent pricing.<br><span class="muted">No bundles, no upsells.</span>',
                 'pricing.group.opt': 'Optimization',
                 'pricing.group.other': 'Additional Services',
+                'pricing.fps.note': "FPS gains depend on your PC's capabilities. The lowest achievable delay is guaranteed.",
 
 
                 's.cpu.tag': 'Flagship',
                 's.cpu.price': '$75',
                 's.cpu.title': 'CPU Optimization',
-                's.cpu.desc': 'Registry-level tuning of 90+ CPU parameters. Higher FPS, lower latency, cooler sustained clocks.',
+                's.cpu.desc': 'Registry-level tuning of 90+ CPU parameters. Lower latency and cooler sustained clocks — guaranteed. FPS gains depend on your hardware.',
                 's.cpu.note': 'Windows-based PCs and laptops.',
 
 
@@ -1894,16 +1595,6 @@
                 'partner.text': 'We help repair shops and PC builders deliver professional Windows optimization using <span class="gold-accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.',
 
 
-                'relax.eyebrow': '04 — Reset',
-                'relax.title': '<span class="gold-accent">Relax</span>',
-                'relax.sub': 'A quiet canvas for when the tuning is done. Four generative modes — no purpose, no metrics.',
-                'dream.mode': 'Mode:',
-                'dream.btn.mandala': 'Mandala',
-                'dream.btn.aurora': 'Aurora',
-                'dream.btn.tesseract': 'Tesseract',
-                'dream.btn.fractal': 'Fractal',
-
-
                 'contact.eyebrow': '05 — Contact',
                 'contact.title': "Let's measure your machine.",
                 'contact.sub': 'One conversation. No pressure, no packages, no script.',
@@ -1930,39 +1621,44 @@
                 'logo.sub': 'Ingénierie de performance Windows',
                 'nav.method': 'Méthode',
                 'nav.pricing': 'Tarifs',
-                'nav.relax': 'Détente',
                 'nav.contact': 'Contact',
                 'nav.cta': 'Réserver une session',
-                'boot.skip': 'Passer',
 
 
                 'hero.eyebrow': 'Ingénierie de performance Windows',
                 'hero.title': "Nous ne vendons pas l'impossible.<br><span class=\"grad\">Nous vendons la limite de ce qui est réellement vrai.</span>",
-                'hero.tagline': 'Cinq mois de recherche au niveau du registre. Plus de 90 paramètres CPU testés un par un. Aucun aim tweak. Aucun mythe de ping. Aucun folklore YouTube — uniquement ce que la machine peut réellement prouver.',
+                'hero.tagline': 'Cinq mois de recherche au niveau du registre. Plus de 90 paramètres CPU testés un par un. Aucun aim tweak. Aucun mythe de ping. Aucun conseil non vérifié — uniquement ce que la machine peut réellement prouver. Les gains de FPS dépendent de votre PC ; la latence la plus basse possible est garantie.',
                 'hero.btn.primary': 'Réserver une session',
                 'hero.btn.secondary': 'Voir les tarifs',
 
 
+                'hero.panel.title': 'Ce que nous garantissons',
+                'hero.panel.1': "La latence d'entrée et d'affichage la plus basse possible",
+                'hero.panel.2': 'Les gains de FPS dépendent de votre PC — mesurés, jamais promis',
+                'hero.panel.3': "Chaque changement est vérifié ; tout ce qui n'est pas mesurable est retiré",
+                'hero.panel.note': '<strong>Les gains de FPS varient selon le matériel.</strong> La latence la plus basse possible est garantie.',
+
+
                 'stats.1': 'Paramètres CPU testés',
                 'stats.2': 'Mois de recherche',
-                'stats.3': 'Fausses promesses',
+                'stats.3': 'Fausses promesses de FPS',
                 'stats.4': 'Mesuré, pas deviné',
 
 
                 'story.eyebrow': '01 — Origine',
                 'story.title': "J'ai payé 80 $. Puis 45 $. Puis 15 $.<br><span class=\"muted\">Rien de tout cela n'a fonctionné.</span>",
-                'story.quote': "Je suis moi-même joueur. Je ne vous décevrai jamais.",
+                'story.quote': "Je suis moi-même joueur. J'ai construit cela sur des mesures, pas des promesses.",
                 'story.quote.by': '— Fondateur, Sigma Performances',
                 'story.p1': "Alors j'ai arrêté d'acheter de l'optimisation et j'ai commencé à apprendre la machine. Je suis entré dans le registre Windows et j'ai découvert ce que la plupart des « optimiseurs » ne mentionnent jamais : le CPU seul expose plus de 90 paramètres réglables dans Windows. Je les ai tous testés.",
                 'story.p2': "J'ai analysé ce qui consomme réellement une quantité folle de ressources. J'ai appris à combiner des outils pour régler écrans gaming, manettes, souris et claviers — chaque chemin, chaque réglage, chaque résultat mesuré.",
-                'story.p3': "J'ai appris à utiliser les fichiers de réponse, à reconstruire entièrement un système, à activer Windows gratuitement, à installer Office gratuitement. J'ai appris à optimiser de la manière correcte et logique — pas celle que l'on trouve sur YouTube, en ligne, ou ailleurs.",
+                'story.p3': "J'ai appris à utiliser les fichiers de réponse, à reconstruire entièrement un système, à activer Windows gratuitement, à installer Office gratuitement. J'ai appris à optimiser de la manière correcte et logique — pas celle des guides en ligne non vérifiés.",
 
 
                 'pills.label': 'Ce que nous ne vendons pas',
                 'pill.1': 'Aim tweaks',
                 'pill.2': 'Ping tweaks',
-                'pill.3': '« Optimiseurs » placebo du registre',
-                'pill.4': '« Fixes » YouTube copiés-collés',
+                'pill.3': 'Réglages placebo du registre',
+                'pill.4': '« Fixes » en ligne copiés-collés',
                 'pill.5': 'Fausses promesses de FPS',
                 'pills.note': '<strong>Nous vendons la limite de ce qui est réellement vrai</strong> — pas l\'impossible.',
 
@@ -1984,12 +1680,13 @@
                 'pricing.title': 'Tarification transparente.<br><span class="muted">Aucun pack, aucune vente additionnelle.</span>',
                 'pricing.group.opt': 'Optimisation',
                 'pricing.group.other': 'Services additionnels',
+                'pricing.fps.note': 'Les gains de FPS dépendent des capacités de votre PC. La latence la plus basse possible est garantie.',
 
 
                 's.cpu.tag': 'Phare',
                 's.cpu.price': '75 $',
                 's.cpu.title': 'Optimisation CPU',
-                's.cpu.desc': 'Réglage au niveau du registre de plus de 90 paramètres CPU. Plus de FPS, moins de latence, des fréquences soutenues plus fraîches.',
+                's.cpu.desc': 'Réglage au niveau du registre de plus de 90 paramètres CPU. Latence réduite et fréquences soutenues plus fraîches — garanties. Les gains de FPS dépendent de votre matériel.',
                 's.cpu.note': 'PC et ordinateurs portables Windows.',
 
 
@@ -2040,16 +1737,6 @@
                 'partner.text': 'Nous aidons les ateliers de réparation et les assembleurs à livrer une optimisation Windows professionnelle avec <span class="gold-accent">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec de la performance logicielle — stable, reproductible et rapide.',
 
 
-                'relax.eyebrow': '04 — Reset',
-                'relax.title': '<span class="gold-accent">Détente</span>',
-                'relax.sub': 'Une toile silencieuse pour quand le réglage est terminé. Quatre modes génératifs — sans but, sans métriques.',
-                'dream.mode': 'Mode :',
-                'dream.btn.mandala': 'Mandala',
-                'dream.btn.aurora': 'Aurore',
-                'dream.btn.tesseract': 'Tesseract',
-                'dream.btn.fractal': 'Fractale',
-
-
                 'contact.eyebrow': '05 — Contact',
                 'contact.title': 'Mesurons votre machine.',
                 'contact.sub': 'Une conversation. Sans pression, sans forfaits, sans script.',
@@ -2076,39 +1763,44 @@
                 'logo.sub': 'Ingeniería de rendimiento Windows',
                 'nav.method': 'Método',
                 'nav.pricing': 'Precios',
-                'nav.relax': 'Relájate',
                 'nav.contact': 'Contacto',
                 'nav.cta': 'Reservar una sesión',
-                'boot.skip': 'Saltar',
 
 
                 'hero.eyebrow': 'Ingeniería de rendimiento Windows',
                 'hero.title': "No vendemos lo imposible.<br><span class=\"grad\">Vendemos el límite de lo que es realmente cierto.</span>",
-                'hero.tagline': 'Cinco meses de investigación a nivel de registro. Más de 90 parámetros de CPU probados uno por uno. Sin aim tweaks. Sin mitos de ping. Sin folclore de YouTube — solo lo que la máquina puede demostrar.',
+                'hero.tagline': 'Cinco meses de investigación a nivel de registro. Más de 90 parámetros de CPU probados uno por uno. Sin aim tweaks. Sin mitos de ping. Sin consejos no verificados — solo lo que la máquina puede demostrar. Las ganancias de FPS dependen de tu PC; la menor latencia posible está garantizada.',
                 'hero.btn.primary': 'Reservar una sesión',
                 'hero.btn.secondary': 'Ver precios',
 
 
+                'hero.panel.title': 'Lo que garantizamos',
+                'hero.panel.1': 'La menor latencia de entrada y pantalla posible',
+                'hero.panel.2': 'Las ganancias de FPS dependen de tu PC — medidas, nunca prometidas',
+                'hero.panel.3': 'Cada cambio se verifica; lo que no es medible se elimina',
+                'hero.panel.note': '<strong>Las ganancias de FPS varían según el hardware.</strong> La menor latencia posible está garantizada.',
+
+
                 'stats.1': 'Parámetros de CPU probados',
                 'stats.2': 'Meses de investigación',
-                'stats.3': 'Falsas promesas',
+                'stats.3': 'Falsas promesas de FPS',
                 'stats.4': 'Medido, no adivinado',
 
 
                 'story.eyebrow': '01 — Origen',
                 'story.title': "Pagué 80 $. Luego 45 $. Luego 15 $.<br><span class=\"muted\">Nada de eso funcionó.</span>",
-                'story.quote': 'Soy jugador. Nunca te decepcionaré.',
+                'story.quote': 'Soy jugador. Construí esto sobre mediciones, no promesas.',
                 'story.quote.by': '— Fundador, Sigma Performances',
                 'story.p1': 'Así que dejé de comprar optimización y empecé a aprender la máquina. Entré en el registro de Windows y encontré algo que la mayoría de los "optimizadores" nunca menciona: la CPU sola expone más de 90 parámetros ajustables en Windows. Los probé todos.',
                 'story.p2': 'Analicé qué consume realmente una cantidad enorme de recursos. Aprendí a combinar herramientas para ajustar monitores gaming, mandos, ratones y teclados — cada ruta, cada ajuste, cada resultado medido.',
-                'story.p3': 'Aprendí a usar archivos de respuesta, a reconstruir un sistema por completo, a activar Windows gratis, a configurar Office gratis. Aprendí a optimizar de la forma correcta y lógica — no la que encuentras en YouTube, en línea o en cualquier otro lugar.',
+                'story.p3': 'Aprendí a usar archivos de respuesta, a reconstruir un sistema por completo, a activar Windows gratis, a configurar Office gratis. Aprendí a optimizar de la forma correcta y lógica — no la de guías en línea no verificadas.',
 
 
                 'pills.label': 'Lo que no vendemos',
                 'pill.1': 'Aim tweaks',
                 'pill.2': 'Ping tweaks',
-                'pill.3': '"Optimizadores" placebo del registro',
-                'pill.4': '"Fixes" de YouTube copiados',
+                'pill.3': 'Ajustes placebo del registro',
+                'pill.4': '"Fixes" copiados de internet',
                 'pill.5': 'Falsas promesas de FPS',
                 'pills.note': '<strong>Vendemos el límite de lo que es realmente cierto</strong> — no lo imposible.',
 
@@ -2130,12 +1822,13 @@
                 'pricing.title': 'Precios transparentes.<br><span class="muted">Sin paquetes, sin ventas adicionales.</span>',
                 'pricing.group.opt': 'Optimización',
                 'pricing.group.other': 'Servicios adicionales',
+                'pricing.fps.note': 'Las ganancias de FPS dependen de las capacidades de tu PC. La menor latencia posible está garantizada.',
 
 
                 's.cpu.tag': 'Estrella',
                 's.cpu.price': '75 $',
                 's.cpu.title': 'Optimización de CPU',
-                's.cpu.desc': 'Ajuste a nivel de registro de más de 90 parámetros de CPU. Más FPS, menos latencia, frecuencias sostenidas más frías.',
+                's.cpu.desc': 'Ajuste a nivel de registro de más de 90 parámetros de CPU. Menor latencia y frecuencias sostenidas más frías — garantizadas. Las ganancias de FPS dependen de tu hardware.',
                 's.cpu.note': 'PC y portátiles con Windows.',
 
 
@@ -2184,16 +1877,6 @@
 
                 'partner.title': 'Asociación con talleres de reparación y ensambladores de PC',
                 'partner.text': 'Ayudamos a talleres y ensambladores a ofrecer optimización profesional de Windows con <span class="gold-accent">archivos de respuesta, Batch, PowerShell y herramientas de ajuste</span>. Extiende tus reparaciones de hardware con rendimiento de software — estable, repetible y rápido.',
-
-
-                'relax.eyebrow': '04 — Reset',
-                'relax.title': '<span class="gold-accent">Relájate</span>',
-                'relax.sub': 'Un lienzo silencioso para cuando el ajuste ha terminado. Cuatro modos generativos — sin propósito, sin métricas.',
-                'dream.mode': 'Modo:',
-                'dream.btn.mandala': 'Mandala',
-                'dream.btn.aurora': 'Aurora',
-                'dream.btn.tesseract': 'Teseracto',
-                'dream.btn.fractal': 'Fractal',
 
 
                 'contact.eyebrow': '05 — Contacto',
@@ -2258,400 +1941,6 @@
             sel.addEventListener('change', function() { setLanguage(this.value); });
             applyTranslations();
         })();
-
-
-        // ============================================================
-        // 09 — DREAMSCAPE CANVAS
-        // ============================================================
-        (function initDreamscape() {
-            const canvas = document.getElementById('dreamCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let W, H, dpr = 1;
-            let mode = 'mandala';
-            let time = 0;
-            let animId = null;
-            let stars = [];
-
-
-            function resize() {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                dpr = window.devicePixelRatio || 1;
-                W = rect.width || 800;
-                H = rect.height || Math.max(280, W * 0.4375);
-                canvas.width = W * dpr;
-                canvas.height = H * dpr;
-                canvas.style.width = W + 'px';
-                canvas.style.height = H + 'px';
-                ctx.setTransform(1, 0, 0, 1, 0, 0);
-                ctx.scale(dpr, dpr);
-                initStars();
-            }
-
-
-            function initStars() {
-                stars = [];
-                for (let i = 0; i < 160; i++) {
-                    stars.push({
-                        x: Math.random() * W,
-                        y: Math.random() * H,
-                        r: Math.random() * 1.8 + 0.3,
-                        a: Math.random() * 0.6 + 0.2,
-                        speed: Math.random() * 0.005 + 0.002
-                    });
-                }
-            }
-
-
-            const palettes = {
-                mandala: {
-                    bg: [5, 6, 8],
-                    colors: [[201,168,76],[95,123,137],[111,195,223],[180,140,100],[140,100,180]]
-                },
-                aurora: {
-                    bg: [2, 5, 12],
-                    colors: [[80,200,255],[100,255,200],[200,100,255],[255,200,100],[50,255,150]]
-                },
-                tesseract: {
-                    bg: [2, 2, 6],
-                    colors: [[201,168,76],[70,180,255],[255,100,150],[100,255,220],[180,120,255]]
-                },
-                fractal: {
-                    bg: [4, 6, 10],
-                    colors: [[60,200,180],[200,160,60],[160,100,200],[60,180,220],[220,140,80]]
-                }
-            };
-
-
-            function getPalette() { return palettes[mode] || palettes.mandala; }
-
-
-            function lerpColor(c1, c2, t) {
-                return [
-                    c1[0] + (c2[0] - c1[0]) * t,
-                    c1[1] + (c2[1] - c1[1]) * t,
-                    c1[2] + (c2[2] - c1[2]) * t
-                ];
-            }
-
-
-            function renderMandala(t) {
-                const pal = getPalette();
-                const cx = W / 2, cy = H / 2;
-                const baseR = Math.min(W, H) * 0.32;
-                const layers = 8, rotations = 6;
-
-
-                for (let l = 0; l < layers; l++) {
-                    const r = baseR * (0.3 + 0.7 * (l / layers));
-                    const phase = t * 0.15 + l * 0.4;
-                    const alpha = 0.15 + 0.6 * (1 - l / layers);
-                    const idx = (l + Math.floor(t * 0.05)) % pal.colors.length;
-                    const c = pal.colors[idx];
-                    const nxt = pal.colors[(idx + 1) % pal.colors.length];
-                    const mix = (Math.sin(t * 0.1 + l) * 0.5 + 0.5);
-                    const col = lerpColor(c, nxt, mix);
-                    const cr = col[0] | 0, cg = col[1] | 0, cb = col[2] | 0;
-
-
-                    ctx.beginPath();
-                    const pts = 60;
-                    for (let i = 0; i <= pts; i++) {
-                        const a = (i / pts) * Math.PI * 2 * rotations + phase;
-                        const petal = 1 + 0.5 * Math.sin(a * rotations + t * 0.2);
-                        const rr = r * (0.6 + 0.4 * petal);
-                        const x = cx + rr * Math.cos(a + t * 0.05);
-                        const y = cy + rr * Math.sin(a + t * 0.05);
-                        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-                    }
-                    ctx.closePath();
-                    ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (alpha * 0.6) + ')';
-                    ctx.fill();
-                    ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (alpha * 0.3) + ')';
-                    ctx.lineWidth = 0.8;
-                    ctx.stroke();
-                }
-
-
-                const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseR * 0.5);
-                const gc = pal.colors[Math.floor(t * 0.03) % pal.colors.length];
-                grad.addColorStop(0, 'rgba(' + gc[0] + ',' + gc[1] + ',' + gc[2] + ',0.15)');
-                grad.addColorStop(1, 'rgba(' + gc[0] + ',' + gc[1] + ',' + gc[2] + ',0)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(cx - baseR * 0.5, cy - baseR * 0.5, baseR, baseR);
-
-
-                for (let i = 0; i < 30; i++) {
-                    const a = i * 1.2 + t * 0.3;
-                    const r2 = baseR * (0.2 + 0.6 * (0.5 + 0.5 * Math.sin(i + t * 0.1)));
-                    const x = cx + r2 * Math.cos(a);
-                    const y = cy + r2 * Math.sin(a);
-                    const ci = pal.colors[i % pal.colors.length];
-                    ctx.beginPath();
-                    ctx.arc(x, y, 1.5 + Math.sin(t * 0.5 + i) * 0.8, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.4)';
-                    ctx.fill();
-                }
-            }
-
-
-            function renderAurora(t) {
-                const pal = getPalette();
-                const w = W, h = H;
-
-
-                for (let wv = 0; wv < 5; wv++) {
-                    const phase = wv * 0.8 + t * 0.06;
-                    const amp = 0.2 + 0.3 * (1 - wv / 5);
-                    const freq = 0.015 + 0.01 * wv;
-                    const yBase = h * (0.2 + 0.6 * (wv / 5));
-                    const alpha = 0.08 + 0.12 * (1 - wv / 5);
-                    const ci = pal.colors[wv % pal.colors.length];
-
-
-                    ctx.beginPath();
-                    for (let x = 0; x <= w; x += 2) {
-                        const y = yBase
-                            + Math.sin(x * freq + phase) * amp * h * 0.25
-                            + Math.sin(x * freq * 0.5 + t * 0.04 + wv) * amp * h * 0.15;
-                        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-                    }
-                    ctx.lineTo(w, h);
-                    ctx.lineTo(0, h);
-                    ctx.closePath();
-
-
-                    const grad = ctx.createLinearGradient(0, yBase - h * 0.3, 0, yBase + h * 0.3);
-                    grad.addColorStop(0, 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.3) + ')');
-                    grad.addColorStop(0.5, 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.7) + ')');
-                    grad.addColorStop(1, 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.1) + ')');
-                    ctx.fillStyle = grad;
-                    ctx.fill();
-                }
-
-
-                for (let i = 0; i < 50; i++) {
-                    const x = (i * 37 + t * 10) % w;
-                    const y = (i * 73 + t * 6 + Math.sin(i + t * 0.1) * 40) % h;
-                    const ci = pal.colors[i % pal.colors.length];
-                    ctx.beginPath();
-                    ctx.arc(x, y, 0.5 + Math.sin(t * 0.5 + i) * 0.5 + 0.3, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (0.3 + 0.3 * Math.sin(t * 0.7 + i)) + ')';
-                    ctx.fill();
-                }
-            }
-
-
-            function rot3(v, rx, ry, rz) {
-                let x = v[0], y = v[1], z = v[2];
-                let cos = Math.cos(rx), sin = Math.sin(rx);
-                let ny = y * cos - z * sin, nz = y * sin + z * cos;
-                y = ny; z = nz;
-                cos = Math.cos(ry); sin = Math.sin(ry);
-                let nx = x * cos + z * sin;
-                nz = -x * sin + z * cos;
-                x = nx; z = nz;
-                cos = Math.cos(rz); sin = Math.sin(rz);
-                nx = x * cos - y * sin;
-                ny = x * sin + y * cos;
-                x = nx; y = ny;
-                return [x, y, z];
-            }
-
-
-            function renderTesseract(t) {
-                const pal = getPalette();
-                const cx = W / 2, cy = H / 2;
-                const size = Math.min(W, H) * 0.2;
-                const rotX = t * 0.08, rotY = t * 0.05, rotZ = t * 0.03;
-
-
-                const verts = [
-                    [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
-                    [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
-                ];
-                const edges = [
-                    [0,1],[1,2],[2,3],[3,0],
-                    [4,5],[5,6],[6,7],[7,4],
-                    [0,4],[1,5],[2,6],[3,7]
-                ];
-
-
-                const proj = verts.map(function(v) {
-                    const r = rot3(v, rotX, rotY, rotZ);
-                    const s = 1 + r[2] * 0.15;
-                    return { x: cx + r[0] * size * s, y: cy + r[1] * size * s, z: r[2], s: s };
-                });
-
-
-                edges.forEach(function(e) {
-                    const i = e[0], j = e[1];
-                    const p1 = proj[i], p2 = proj[j];
-                    const alpha = 0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.1 + i + j));
-                    const ci = pal.colors[(i + j + Math.floor(t * 0.02)) % pal.colors.length];
-
-
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.8) + ')';
-                    ctx.lineWidth = 1.2 + 0.6 * Math.sin(t * 0.2 + i + j);
-                    ctx.shadowColor = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.3)';
-                    ctx.shadowBlur = 15;
-                    ctx.stroke();
-                });
-                ctx.shadowBlur = 0;
-
-
-                proj.forEach(function(p, idx) {
-                    const ci = pal.colors[idx % pal.colors.length];
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, 2 + 1.5 * Math.sin(t * 0.1 + idx), 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.8)';
-                    ctx.shadowColor = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.5)';
-                    ctx.shadowBlur = 20;
-                    ctx.fill();
-                });
-                ctx.shadowBlur = 0;
-            }
-
-
-            function renderFractal(t) {
-                const pal = getPalette();
-                const cx = W / 2, cy = H / 2;
-                const depth = 7;
-                const len = Math.min(W, H) * 0.35;
-
-
-                function drawBranch(x, y, angle, length, d) {
-                    if (d > depth || length < 2) return;
-                    const ex = x + length * Math.cos(angle);
-                    const ey = y + length * Math.sin(angle);
-                    const alpha = 0.3 + 0.7 * (1 - d / depth);
-                    const ci = pal.colors[(d + Math.floor(t * 0.02)) % pal.colors.length];
-
-
-                    ctx.beginPath();
-                    ctx.moveTo(x, y);
-                    ctx.lineTo(ex, ey);
-                    ctx.strokeStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',' + (alpha * 0.8) + ')';
-                    ctx.lineWidth = Math.max(0.5, (depth - d) * 0.8);
-                    ctx.shadowColor = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.1)';
-                    ctx.shadowBlur = 8;
-                    ctx.stroke();
-                    ctx.shadowBlur = 0;
-
-
-                    const ba = 0.4 + 0.15 * Math.sin(t * 0.1 + d);
-                    const lf = 0.7 + 0.05 * Math.sin(t * 0.08 + d * 0.5);
-                    drawBranch(ex, ey, angle - ba, length * lf, d + 1);
-                    drawBranch(ex, ey, angle + ba, length * lf, d + 1);
-                }
-
-
-                const baseAngle = Math.PI / 2 + 0.1 * Math.sin(t * 0.04);
-                drawBranch(cx, cy, baseAngle, len, 0);
-
-
-                for (let i = 0; i < 40; i++) {
-                    const a = i * 1.7 + t * 0.05;
-                    const r = (0.2 + 0.3 * (0.5 + 0.5 * Math.sin(i + t * 0.1))) * len;
-                    const x = cx + r * Math.cos(a);
-                    const y = cy + r * Math.sin(a);
-                    const ci = pal.colors[i % pal.colors.length];
-                    ctx.beginPath();
-                    ctx.arc(x, y, 0.8 + 0.6 * Math.sin(t * 0.3 + i), 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(' + ci[0] + ',' + ci[1] + ',' + ci[2] + ',0.3)';
-                    ctx.fill();
-                }
-            }
-
-
-            function render() {
-                ctx.setTransform(1, 0, 0, 1, 0, 0);
-                ctx.scale(dpr, dpr);
-
-
-                const pal = getPalette();
-                const br = pal.bg[0], bg = pal.bg[1], bb = pal.bg[2];
-
-
-                const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
-                bgGrad.addColorStop(0, 'rgb(' + (br + 8) + ',' + (bg + 8) + ',' + (bb + 12) + ')');
-                bgGrad.addColorStop(1, 'rgb(' + br + ',' + bg + ',' + bb + ')');
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, W, H);
-
-
-                stars.forEach(function(s) {
-                    const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed * 30 + s.x);
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r * (0.6 + 0.4 * twinkle), 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(200,210,230,' + (s.a * twinkle) + ')';
-                    ctx.fill();
-                });
-
-
-                switch (mode) {
-                    case 'mandala': renderMandala(time); break;
-                    case 'aurora': renderAurora(time); break;
-                    case 'tesseract': renderTesseract(time); break;
-                    case 'fractal': renderFractal(time); break;
-                    default: renderMandala(time);
-                }
-
-
-                time += 0.016;
-                animId = requestAnimationFrame(render);
-            }
-
-
-            function setDreamMode(newMode) {
-                if (newMode === mode) return;
-                mode = newMode;
-                time = 0;
-                document.querySelectorAll('.dream-btn').forEach(function(b) {
-                    b.classList.toggle('active', b.dataset.mode === mode);
-                });
-                const label = document.getElementById('dreamModeLabel');
-                const names = {
-                    mandala: 'Mandala',
-                    aurora: 'Aurora',
-                    tesseract: 'Tesseract',
-                    fractal: 'Fractal'
-                };
-                if (label) label.textContent = names[mode] || 'Mandala';
-            }
-
-
-            function initDreamscape() {
-                resize();
-                window.addEventListener('resize', resize);
-                document.querySelectorAll('.dream-btn').forEach(function(btn) {
-                    btn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        setDreamMode(this.dataset.mode);
-                    });
-                });
-                if (animId) cancelAnimationFrame(animId);
-                time = 0;
-                render();
-            }
-
-
-            if (document.readyState === 'complete') {
-                initDreamscape();
-            } else {
-                window.addEventListener('load', initDreamscape);
-            }
-        })();
-
-
-        // ============================================================
-        // 10 — CONSOLE LOG
-        // ============================================================
-        console.log('%cSIGMA PERFORMANCES', 'color:#c9a84c;font-weight:700;letter-spacing:.2em;');
-        console.log('%cWindows Performance Engineering — measured, not guessed.', 'color:#7a8a94;');
     </script>
 </body>
 </html>

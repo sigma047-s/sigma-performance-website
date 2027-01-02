@@ -6,7 +6,7 @@
     <title>Sigma Performances — Windows Performance Engineering</title>
     <meta name="description" content="Windows performance engineering built on original research, not on promises. No aim tweaks, no ping myths. Only what the machine can prove." />
     <meta name="theme-color" content="#0a0a0b" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23c9a84c'/%3E%3Cpath d='M21 15H15C11.7 15 9.5 16.6 9.5 19C9.5 21.4 11.7 23 15 23H16.5C19 23 21 24.5 21 26.5C21 28.5 19 33 15 33H9.5' fill='none' stroke='%230a0a0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 33V15H30C34.5 15 38 17.5 38 21.5C38 25.5 34.5 28 30 28H24V33' fill='none' stroke='%230a0a0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2 L58 16 V48 L32 62 L6 48 V16 Z' fill='%23c9a84c'/%3E%3Cg stroke='%230a0a0b' stroke-width='5' stroke-linecap='square' stroke-linejoin='miter' fill='none'%3E%3Cpath d='M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33'/%3E%3C/g%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -825,10 +825,11 @@
     <header class="nav">
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="Sigma Performances, home">
-                <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-                    <rect width="48" height="48" rx="11" fill="#c9a84c" />
-                    <path d="M21 15H15C11.7 15 9.5 16.6 9.5 19C9.5 21.4 11.7 23 15 23H16.5C19 23 21 24.5 21 26.5C21 28.5 19 33 15 33H9.5" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M24 33V15H30C34.5 15 38 17.5 38 21.5C38 25.5 34.5 28 30 28H24V33" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 2 L58 16 V48 L32 62 L6 48 V16 Z" fill="#c9a84c" />
+                    <g stroke="#0a0a0b" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+                        <path d="M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33" />
+                    </g>
                 </svg>
                 <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
             </a>
@@ -921,7 +922,7 @@
                     <article class="method-card">
                         <span class="method-num">02</span>
                         <h3 data-i18n="method.2.title">Tune</h3>
-                        <p data-i18n="method.2.desc">The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings, controller polling, keyboard and mouse rates, depends on whether the client asked for those services.</p>
+                        <p data-i18n="method.2.desc">The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings, controller polling, keyboard and mouse, depends on whether the client asked for those services.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">03</span>
@@ -995,7 +996,7 @@
                             <span class="price-amount" data-i18n="s.cpu.price">$75</span>
                         </div>
                         <h3 data-i18n="s.cpu.title">CPU Optimization</h3>
-                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of the retained CPU parameters. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware. I don't invent them.</p>
+                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of the CPU using PowerShell. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware. I don't invent them.</p>
                         <p class="price-note" data-i18n="s.cpu.note">Windows-based PCs and laptops. The price reflects original research. The debloat pass that comes with it is free.</p>
                     </article>
 
@@ -1015,7 +1016,7 @@
                             <span class="price-amount" data-i18n="s.controller.price">$20</span>
                         </div>
                         <h3 data-i18n="s.controller.title">Controllers</h3>
-                        <p class="price-desc" data-i18n="s.controller.desc">Calibration and polling-rate adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers need no optimization at all.</p>
+                        <p class="price-desc" data-i18n="s.controller.desc">Calibration and polling adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers need no optimization at all.</p>
                         <p class="price-note" data-i18n="s.controller.note">PC, laptop and gaming consoles. Compatibility and benefit are confirmed before booking.</p>
                     </article>
 
@@ -1025,7 +1026,7 @@
                             <span class="price-amount" data-i18n="s.keyboard.price">$10</span>
                         </div>
                         <h3 data-i18n="s.keyboard.title">Keyboards and Mice</h3>
-                        <p class="price-desc" data-i18n="s.keyboard.desc">Polling-rate tuning on supported keyboards and mice.</p>
+                        <p class="price-desc" data-i18n="s.keyboard.desc">Polling tuning on supported keyboards and mice.</p>
                         <p class="price-note" data-i18n="s.keyboard.note">Selected models only. Compatibility is confirmed before booking. Mouse and keyboard tuning is limited. Not every model is optimized.</p>
                     </article>
                 </div>
@@ -1098,10 +1099,6 @@
                     <div class="faq-item">
                         <h3 data-i18n="faq.q2">Can you guarantee FPS gains?</h3>
                         <p data-i18n="faq.a2">No. What I guarantee is the lowest achievable delay. FPS gains vary by hardware, and I won't pretend otherwise.</p>
-                    </div>
-                    <div class="faq-item">
-                        <h3 data-i18n="faq.q3">Do you use aim or ping tweaks?</h3>
-                        <p data-i18n="faq.a3">No. I do not sell them, and I do not believe in them.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q4">How does a remote session work?</h3>
@@ -1204,10 +1201,11 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <svg class="logo logo-lg" viewBox="0 0 48 48" aria-hidden="true">
-                        <rect width="48" height="48" rx="11" fill="#c9a84c" />
-                        <path d="M21 15H15C11.7 15 9.5 16.6 9.5 19C9.5 21.4 11.7 23 15 23H16.5C19 23 21 24.5 21 26.5C21 28.5 19 33 15 33H9.5" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M24 33V15H30C34.5 15 38 17.5 38 21.5C38 25.5 34.5 28 30 28H24V33" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                    <svg class="logo logo-lg" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 2 L58 16 V48 L32 62 L6 48 V16 Z" fill="#c9a84c" />
+                        <g stroke="#0a0a0b" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+                            <path d="M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33" />
+                        </g>
                     </svg>
                     <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
                     <p data-i18n="footer.brand.text">Measured, not guessed. Windows performance engineering built on research, not promises.</p>
@@ -1336,7 +1334,7 @@
                 "method.1.title": "Inspect",
                 "method.1.desc": "I navigate across the entire system and check what has already been modified. I ask whether many tweaks, tools or scripts are already in place. If there is any doubt about tweaks from a previous session, I tell the client to reset.",
                 "method.2.title": "Tune",
-                "method.2.desc": "The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings, controller polling, keyboard and mouse rates, depends on whether the client asked for those services.",
+                "method.2.desc": "The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings, controller polling, keyboard and mouse, depends on whether the client asked for those services.",
                 "method.3.title": "Rebuild, when needed",
                 "method.3.desc": "If the system has been heavily modified, the client can ask me to use my answer file for five dollars, or reset themselves. Either way, the goal is a clean starting point.",
 
@@ -1376,7 +1374,7 @@
                 "s.cpu.tag": "Flagship",
                 "s.cpu.price": "$75",
                 "s.cpu.title": "CPU Optimization",
-                "s.cpu.desc": "Registry-level tuning of the retained CPU parameters. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware. I don't invent them.",
+                "s.cpu.desc": "Registry-level tuning of the CPU using PowerShell. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware. I don't invent them.",
                 "s.cpu.note": "Windows-based PCs and laptops. The price reflects original research. The debloat pass that comes with it is free.",
 
                 "s.monitor.price": "$5",
@@ -1386,12 +1384,12 @@
 
                 "s.controller.price": "$20",
                 "s.controller.title": "Controllers",
-                "s.controller.desc": "Calibration and polling-rate adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers need no optimization at all.",
+                "s.controller.desc": "Calibration and polling adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers need no optimization at all.",
                 "s.controller.note": "PC, laptop and gaming consoles. Compatibility and benefit are confirmed before booking.",
 
                 "s.keyboard.price": "$10",
                 "s.keyboard.title": "Keyboards and Mice",
-                "s.keyboard.desc": "Polling-rate tuning on supported keyboards and mice.",
+                "s.keyboard.desc": "Polling tuning on supported keyboards and mice.",
                 "s.keyboard.note": "Selected models only. Compatibility is confirmed before booking. Mouse and keyboard tuning is limited. Not every model is optimized.",
 
                 "s.winact.price": "Free",
@@ -1424,8 +1422,6 @@
                 "faq.a1": "The research behind it. Everything was tested, measured, and chosen before your session. The free community tools that come with it are not billed.",
                 "faq.q2": "Can you guarantee FPS gains?",
                 "faq.a2": "No. What I guarantee is the lowest achievable delay. FPS gains vary by hardware, and I won't pretend otherwise.",
-                "faq.q3": "Do you use aim or ping tweaks?",
-                "faq.a3": "No. I do not sell them, and I do not believe in them.",
                 "faq.q4": "How does a remote session work?",
                 "faq.a4": "Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.",
                 "faq.q6": "Do I need to reinstall Windows?",
@@ -1521,7 +1517,7 @@
                 "method.1.title": "Inspecter",
                 "method.1.desc": "Je parcours l'ensemble du système et je vérifie ce qui a déjà été modifié. Je demande s'il y a déjà beaucoup de tweaks, d'outils ou de scripts. En cas de doute sur des tweaks d'une session précédente, je demande au client de réinitialiser.",
                 "method.2.title": "Régler",
-                "method.2.desc": "Le travail CPU se fait en deux passes : mon étape d'optimisation payante et la passe de débloat gratuite. Tout se fait dans PowerShell, des paramètres d'alimentation aux services en arrière-plan. Ce qui suit, comme les timings de l'écran, le polling des manettes, les taux du clavier et de la souris, dépend de si le client a demandé ces services.",
+                "method.2.desc": "Le travail CPU se fait en deux passes : mon étape d'optimisation payante et la passe de débloat gratuite. Tout se fait dans PowerShell, des paramètres d'alimentation aux services en arrière-plan. Ce qui suit, comme les timings de l'écran, le polling des manettes, le clavier et la souris, dépend de si le client a demandé ces services.",
                 "method.3.title": "Reconstruire, au besoin",
                 "method.3.desc": "Si le système a été lourdement modifié, le client peut me demander d'utiliser mon fichier de réponse pour cinq dollars, ou réinitialiser lui-même. Dans les deux cas, le but est un point de départ propre.",
 
@@ -1561,7 +1557,7 @@
                 "s.cpu.tag": "Phare",
                 "s.cpu.price": "75 $",
                 "s.cpu.title": "Optimisation CPU",
-                "s.cpu.desc": "Réglage au niveau du registre des paramètres CPU conservés. Latence réduite sur tout le système, garantie. Les gains de FPS dépendent de votre matériel. Je n'en invente pas.",
+                "s.cpu.desc": "Réglage au niveau du registre du CPU avec PowerShell. Latence réduite sur tout le système, garantie. Les gains de FPS dépendent de votre matériel. Je n'en invente pas.",
                 "s.cpu.note": "PC et ordinateurs portables Windows. Le prix reflète la recherche originale. La passe de débloat qui l'accompagne est gratuite.",
 
                 "s.monitor.price": "5 $",
@@ -1571,12 +1567,12 @@
 
                 "s.controller.price": "20 $",
                 "s.controller.title": "Manettes",
-                "s.controller.desc": "Calibration et ajustement du taux de polling pour une réponse optimale en jeu. Certaines cartes permettent déjà un réglage jusqu'à 8K, donc certaines manettes n'ont pas besoin d'optimisation.",
+                "s.controller.desc": "Calibration et ajustement du polling pour une réponse optimale en jeu. Certaines cartes permettent déjà un réglage jusqu'à 8K, donc certaines manettes n'ont pas besoin d'optimisation.",
                 "s.controller.note": "PC, ordinateurs portables et consoles. Compatibilité et bénéfice confirmés avant réservation.",
 
                 "s.keyboard.price": "10 $",
                 "s.keyboard.title": "Claviers et souris",
-                "s.keyboard.desc": "Réglage du taux de polling sur claviers et souris compatibles.",
+                "s.keyboard.desc": "Réglage du polling sur claviers et souris compatibles.",
                 "s.keyboard.note": "Modèles sélectionnés uniquement. Compatibilité confirmée avant réservation. Le réglage souris et clavier est limité. Tous les modèles ne sont pas optimisés.",
 
                 "s.winact.price": "Gratuit",
@@ -1609,8 +1605,6 @@
                 "faq.a1": "La recherche derrière. Tout a été testé, mesuré et choisi avant votre session. Les outils communautaires gratuits qui l'accompagnent ne sont pas facturés.",
                 "faq.q2": "Pouvez-vous garantir des gains de FPS ?",
                 "faq.a2": "Non. Ce que je garantis, c'est la latence la plus basse possible. Les gains de FPS varient selon le matériel, et je ne prétendrai pas le contraire.",
-                "faq.q3": "Utilisez-vous des aim tweaks ou des ping tweaks ?",
-                "faq.a3": "Non. Je ne les vends pas, et je n'y crois pas.",
                 "faq.q4": "Comment se déroule une session à distance ?",
                 "faq.a4": "Par AnyDesk, avec votre consentement. Vous supervisez toute la session et pouvez vous déconnecter à tout moment. Je ne touche pas à vos fichiers personnels.",
                 "faq.q6": "Dois-je réinstaller Windows ?",

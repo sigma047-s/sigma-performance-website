@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sigma Performances — Windows Performance Engineering</title>
-    <meta name="description" content="Five years testing what the market sells. Five months of original research. More than ninety CPU parameters tested, fifty retained. No aim tweaks, no ping myths. Only what the machine can prove." />
+    <meta name="description" content="Windows performance engineering built on original research, not on promises. No aim tweaks, no ping myths. Only what the machine can prove." />
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23c9a84c'/%3E%3Cpath d='M21 14H13C9 14 6.5 16.5 6.5 20C6.5 23.5 9 25.5 13 25.5H16C20 25.5 22.5 28 22.5 31.5C22.5 35 20 37.5 16 37.5H8' stroke='%230a0a0b' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22.5 37.5V14H29C34 14 37 17 37 21C37 25 34 28 29 28H22.5' stroke='%230a0a0b' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,6 +89,7 @@
             margin-bottom: 12px;
         }
         .dim { color: var(--text-2); }
+        .hl { color: var(--accent); font-weight: 500; }
 
         /* ============================================================
            BUTTONS
@@ -222,31 +223,6 @@
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-        }
-
-        /* ============================================================
-           STATS
-           ============================================================ */
-        .stats { padding: 40px 0; }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-        .stat-num {
-            display: block;
-            font-size: clamp(28px, 3vw, 36px);
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: -0.02em;
-            line-height: 1;
-            margin-bottom: 6px;
-            font-variant-numeric: tabular-nums;
-        }
-        .stat-label {
-            font-size: 13px;
-            color: var(--text-3);
-            line-height: 1.4;
         }
 
         /* ============================================================
@@ -684,9 +660,8 @@
         }
         .social {
             display: inline-flex;
-            align-items: center;
+            align-items: baseline;
             gap: 8px;
-            font-size: 13px;
             color: var(--text-2);
             border: 1px solid var(--border);
             border-radius: 8px;
@@ -695,8 +670,21 @@
             cursor: pointer;
             transition: border-color .2s ease, color .2s ease;
         }
-        .social:hover { border-color: var(--border-2); color: var(--text); }
-        .social.copied { border-color: var(--green); color: var(--green); }
+        .social:hover { border-color: var(--border-2); }
+        .social-platform {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .social-handle {
+            font-size: 13px;
+            color: var(--text-2);
+        }
+        .social:hover .social-handle { color: var(--text); }
+        .social.copied { border-color: var(--green); }
+        .social.copied .social-handle { color: var(--green); }
 
         .contact-cta {
             background: var(--surface);
@@ -800,7 +788,6 @@
             .pricing-grid { grid-template-columns: 1fr; }
             .policy-grid { grid-template-columns: 1fr; }
             .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
             .nav-links { display: none; }
             .footer-top { grid-template-columns: 1fr; gap: 32px; }
             .footer-cols { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
@@ -811,7 +798,6 @@
             .hero { padding: 64px 0 48px; }
             .hero h1 { max-width: none; }
             .faq-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
             .nav-inner { gap: 12px; }
             .footer-cols { grid-template-columns: 1fr; gap: 28px; }
             .footer-bottom { flex-direction: column; align-items: flex-start; }
@@ -822,7 +808,6 @@
             .brand-text { display: none; }
         }
         @media (max-width: 380px) {
-            .stats-grid { grid-template-columns: 1fr; }
             .hero-actions .btn { width: 100%; }
         }
 
@@ -873,34 +858,10 @@
             <div class="container">
                 <p class="hero-label" data-i18n="hero.label">Windows Performance Engineering</p>
                 <h1 data-i18n="hero.title">I don't sell the impossible. <span class="dim">I sell the edge of what is actually true.</span></h1>
-                <p class="hero-sub" data-i18n="hero.sub">Five years testing what the market sells. Five months of original research. More than ninety CPU parameters tested, fifty retained. No aim tweaks, no ping myths. Only what the machine can prove.</p>
+                <p class="hero-sub" data-i18n="hero.sub">Built on original research, not on promises. No aim tweaks, no ping myths, no copy-pasted fixes. Only what the machine can prove.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary" data-i18n="hero.btn.primary">Book a session</a>
                     <a href="#pricing" class="btn btn-secondary" data-i18n="hero.btn.secondary">See pricing</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== STATS ===== -->
-        <section class="stats">
-            <div class="container">
-                <div class="stats-grid">
-                    <div>
-                        <span class="stat-num">5</span>
-                        <span class="stat-label" data-i18n="stats.1">Years testing the market</span>
-                    </div>
-                    <div>
-                        <span class="stat-num">90+</span>
-                        <span class="stat-label" data-i18n="stats.2">CPU parameters tested</span>
-                    </div>
-                    <div>
-                        <span class="stat-num">50</span>
-                        <span class="stat-label" data-i18n="stats.3">Retained after testing</span>
-                    </div>
-                    <div>
-                        <span class="stat-num">1</span>
-                        <span class="stat-label" data-i18n="stats.4">Person behind it all</span>
-                    </div>
                 </div>
             </div>
         </section>
@@ -911,11 +872,11 @@
                 <div class="story-grid">
                     <div>
                         <span class="section-label" data-i18n="story.label">01. Origin</span>
-                        <h2 data-i18n="story.title">I paid eighty dollars. Then forty-five. Then fifteen. None of it worked, so I spent five months finding out why.</h2>
-                        <p data-i18n="story.p1">For five years I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.</p>
-                        <p data-i18n="story.p2">I began by asking what actually causes performance issues. The answer kept pointing back to one component: the CPU. I expanded the power plan settings with a single command and found what most people never see. The processor exposes a remarkable number of tunable parameters in the Windows registry. I tested every one of them. I kept fifty. The rest caused problems.</p>
+                        <h2 data-i18n="story.title">I paid eighty dollars. Then forty-five. Then fifteen. None of it worked.</h2>
+                        <p data-i18n="story.p1">For <span class="hl">five years</span> I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.</p>
+                        <p data-i18n="story.p2">I began by asking what actually causes performance issues. The answer kept pointing back to one component: the CPU. I expanded the power plan settings with a single command and found what most people never see. The processor exposes a remarkable number of tunable parameters in the Windows registry. I tested <span class="hl">every one of them</span>. I kept <span class="hl">fifty</span>. The rest caused problems.</p>
                         <p data-i18n="story.p3">Task Manager does not show everything, so I classified what genuinely consumes CPU resources. I started with the scanners: Windows Defender, Windows Update, and the services that hurt older machines most, such as SysMain and Superfetch. Then I moved to the smaller consumers. The debloat pass removes what keeps running in the background. On older devices, that is precisely what keeps them running well.</p>
-                        <p data-i18n="story.p4">Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day and night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere. I work alone: no team, no middleman.</p>
+                        <p data-i18n="story.p4">Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took <span class="hl">five months of day and night work</span>. I did not do it because I had to. I did it because I was tired of seeing lies everywhere. I work alone: no team, no middleman.</p>
                         <blockquote>
                             <span data-i18n="story.quote">I'm a gamer myself. I built this on measurements, not promises.</span>
                             <cite data-i18n="story.quote.by">Founder, Sigma Performances</cite>
@@ -955,17 +916,17 @@
                     <article class="method-card">
                         <span class="method-num">01</span>
                         <h3 data-i18n="method.1.title">Inspect</h3>
-                        <p data-i18n="method.1.desc">I navigate across the entire system and check what has already been modified. Then I ask: are there many existing tweaks, tools or scripts?</p>
+                        <p data-i18n="method.1.desc">I navigate across the entire system and check what has already been modified. I ask whether many tweaks, tools or scripts are already in place. If there is any doubt about tweaks from a previous session, I tell the client to reset.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">02</span>
                         <h3 data-i18n="method.2.title">Tune</h3>
-                        <p data-i18n="method.2.desc">I tune with PowerShell. CPU parameters first (more than ninety tested, fifty retained), then devices: monitor timings, controller polling, keyboard and mouse rates, through dedicated tools.</p>
+                        <p data-i18n="method.2.desc">The full CPU optimization. The parameters are power-settings related only. What follows, such as monitor timings, controller polling, keyboard and mouse rates, depends on whether the client asked for those services.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">03</span>
                         <h3 data-i18n="method.3.title">Rebuild, when needed</h3>
-                        <p data-i18n="method.3.desc">If the system has been heavily modified, a clean Windows install from an answer file comes first. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.</p>
+                        <p data-i18n="method.3.desc">If the system has been heavily modified, the client can ask me to use my answer file for five dollars, or reset himself. The install skips the setup steps, runs fully offline, and lets you pick the edition to activate later.</p>
                     </article>
                 </div>
             </div>
@@ -994,7 +955,7 @@
                             <li data-i18n="process.s1.l6">Device Cleanup: unknown and ghost devices</li>
                             <li data-i18n="process.s1.l7">Telemetry and tracking removal</li>
                             <li data-i18n="process.s1.l8">PowerCfg registry policy</li>
-                            <li data-i18n="process.s1.l9">CPU optimization: AC/DC, more than ninety tested, fifty retained</li>
+                            <li data-i18n="process.s1.l9">CPU optimization: AC/DC power parameters</li>
                         </ul>
                         <p class="process-note" data-i18n="process.s1.note">Priced on the research behind it, not on the free community tools it complements.</p>
                     </article>
@@ -1034,7 +995,7 @@
                             <span class="price-amount" data-i18n="s.cpu.price">$75</span>
                         </div>
                         <h3 data-i18n="s.cpu.title">CPU Optimization</h3>
-                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and I never invent them.</p>
+                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of the retained CPU parameters. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and I never invent them.</p>
                         <p class="price-note" data-i18n="s.cpu.note">Windows-based PCs and laptops. The price reflects original research. The debloat pass that comes with it is free.</p>
                     </article>
 
@@ -1085,7 +1046,7 @@
                             <h4 data-i18n="s.answerfile.title">Windows Installation with Answer File</h4>
                             <p data-i18n="s.answerfile.desc">A clean Windows install from a bootable USB using an answer file. It does not debloat at the source. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.</p>
                         </div>
-                        <span class="amount" data-i18n="s.answerfile.price">$25</span>
+                        <span class="amount" data-i18n="s.answerfile.price">$5</span>
                     </li>
                     <li>
                         <div>
@@ -1132,7 +1093,7 @@
                 <div class="faq-grid">
                     <div class="faq-item">
                         <h3 data-i18n="faq.q1">What am I actually paying for?</h3>
-                        <p data-i18n="faq.a1">The research. Five years of testing and five months of original work on the CPU parameters. The free community tools that come with it are not billed.</p>
+                        <p data-i18n="faq.a1">The research behind it. Everything was tested, measured, and chosen before your session. The free community tools that come with it are not billed.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q2">Can you guarantee FPS gains?</h3>
@@ -1148,7 +1109,7 @@
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q5">What gets modified on my system?</h3>
-                        <p data-i18n="faq.a5">Registry CPU parameters, power settings, background services, telemetry, and device polling rates through PowerShell and dedicated tools. Every module can be reverted.</p>
+                        <p data-i18n="faq.a5">Power-settings related CPU parameters in the registry, background services, telemetry, and device polling rates through PowerShell and dedicated tools. Every module can be reverted.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q6">Do I need to reinstall Windows?</h3>
@@ -1214,13 +1175,16 @@
                                 <span class="contact-k" data-i18n="contact.socials">Socials, tap to copy</span>
                                 <div class="socials">
                                     <button class="social" type="button" data-copy="marc_sigma">
-                                        <span>marc_sigma</span>
+                                        <span class="social-platform">Discord</span>
+                                        <span class="social-handle">marc_sigma</span>
                                     </button>
                                     <button class="social" type="button" data-copy="sigma performances">
-                                        <span>sigma performances</span>
+                                        <span class="social-platform">TikTok</span>
+                                        <span class="social-handle">sigma performances</span>
                                     </button>
                                     <button class="social" type="button" data-copy="sigma.performances">
-                                        <span>sigma.performances</span>
+                                        <span class="social-platform">Instagram</span>
+                                        <span class="social-handle">sigma.performances</span>
                                     </button>
                                 </div>
                             </div>
@@ -1304,13 +1268,13 @@
                     if (!text) return;
 
                     function done() {
-                        const span = btn.querySelector('span');
-                        const original = span.textContent;
+                        const handle = btn.querySelector('.social-handle');
+                        const original = handle.textContent;
                         btn.classList.add('copied');
-                        span.textContent = 'Copied';
+                        handle.textContent = 'Copied';
                         setTimeout(function() {
                             btn.classList.remove('copied');
-                            span.textContent = original;
+                            handle.textContent = original;
                         }, 1400);
                     }
 
@@ -1348,21 +1312,16 @@
 
                 "hero.label": "Windows Performance Engineering",
                 "hero.title": "I don't sell the impossible. <span class=\"dim\">I sell the edge of what is actually true.</span>",
-                "hero.sub": "Five years testing what the market sells. Five months of original research. More than ninety CPU parameters tested, fifty retained. No aim tweaks, no ping myths. Only what the machine can prove.",
+                "hero.sub": "Built on original research, not on promises. No aim tweaks, no ping myths, no copy-pasted fixes. Only what the machine can prove.",
                 "hero.btn.primary": "Book a session",
                 "hero.btn.secondary": "See pricing",
 
-                "stats.1": "Years testing the market",
-                "stats.2": "CPU parameters tested",
-                "stats.3": "Retained after testing",
-                "stats.4": "Person behind it all",
-
                 "story.label": "01. Origin",
-                "story.title": "I paid eighty dollars. Then forty-five. Then fifteen. None of it worked, so I spent five months finding out why.",
-                "story.p1": "For five years I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.",
-                "story.p2": "I began by asking what actually causes performance issues. The answer kept pointing back to one component: the CPU. I expanded the power plan settings with a single command and found what most people never see. The processor exposes a remarkable number of tunable parameters in the Windows registry. I tested every one of them. I kept fifty. The rest caused problems.",
+                "story.title": "I paid eighty dollars. Then forty-five. Then fifteen. None of it worked.",
+                "story.p1": "For <span class=\"hl\">five years</span> I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.",
+                "story.p2": "I began by asking what actually causes performance issues. The answer kept pointing back to one component: the CPU. I expanded the power plan settings with a single command and found what most people never see. The processor exposes a remarkable number of tunable parameters in the Windows registry. I tested <span class=\"hl\">every one of them</span>. I kept <span class=\"hl\">fifty</span>. The rest caused problems.",
                 "story.p3": "Task Manager does not show everything, so I classified what genuinely consumes CPU resources. I started with the scanners: Windows Defender, Windows Update, and the services that hurt older machines most, such as SysMain and Superfetch. Then I moved to the smaller consumers. The debloat pass removes what keeps running in the background. On older devices, that is precisely what keeps them running well.",
-                "story.p4": "Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day and night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere. I work alone: no team, no middleman.",
+                "story.p4": "Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took <span class=\"hl\">five months of day and night work</span>. I did not do it because I had to. I did it because I was tired of seeing lies everywhere. I work alone: no team, no middleman.",
                 "story.quote": "I'm a gamer myself. I built this on measurements, not promises.",
                 "story.quote.by": "Founder, Sigma Performances",
                 "story.no.title": "What I don't sell",
@@ -1379,11 +1338,11 @@
                 "method.title": "A process, not a promise.",
                 "method.sub": "Every session follows the same phases. Nothing is guessed. Everything is measured.",
                 "method.1.title": "Inspect",
-                "method.1.desc": "I navigate across the entire system and check what has already been modified. Then I ask: are there many existing tweaks, tools or scripts?",
+                "method.1.desc": "I navigate across the entire system and check what has already been modified. I ask whether many tweaks, tools or scripts are already in place. If there is any doubt about tweaks from a previous session, I tell the client to reset.",
                 "method.2.title": "Tune",
-                "method.2.desc": "I tune with PowerShell. CPU parameters first (more than ninety tested, fifty retained), then devices: monitor timings, controller polling, keyboard and mouse rates, through dedicated tools.",
+                "method.2.desc": "The full CPU optimization. The parameters are power-settings related only. What follows, such as monitor timings, controller polling, keyboard and mouse rates, depends on whether the client asked for those services.",
                 "method.3.title": "Rebuild, when needed",
-                "method.3.desc": "If the system has been heavily modified, a clean Windows install from an answer file comes first. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.",
+                "method.3.desc": "If the system has been heavily modified, the client can ask me to use my answer file for five dollars, or reset himself. The install skips the setup steps, runs fully offline, and lets you pick the edition to activate later.",
 
                 "process.label": "03. The Process",
                 "process.title": "Two stages. One paid, one free.",
@@ -1399,7 +1358,7 @@
                 "process.s1.l6": "Device Cleanup: unknown and ghost devices",
                 "process.s1.l7": "Telemetry and tracking removal",
                 "process.s1.l8": "PowerCfg registry policy",
-                "process.s1.l9": "CPU optimization: AC/DC, more than ninety tested, fifty retained",
+                "process.s1.l9": "CPU optimization: AC/DC power parameters",
                 "process.s1.note": "Priced on the research behind it, not on the free community tools it complements.",
                 "process.s2.tag": "Free",
                 "process.s2.title": "Debloat Pass",
@@ -1421,7 +1380,7 @@
                 "s.cpu.tag": "Flagship",
                 "s.cpu.price": "$75",
                 "s.cpu.title": "CPU Optimization",
-                "s.cpu.desc": "Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and I never invent them.",
+                "s.cpu.desc": "Registry-level tuning of the retained CPU parameters. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and I never invent them.",
                 "s.cpu.note": "Windows-based PCs and laptops. The price reflects original research. The debloat pass that comes with it is free.",
 
                 "s.monitor.price": "$5",
@@ -1443,7 +1402,7 @@
                 "s.winact.title": "Windows Activation",
                 "s.winact.desc": "Clean, legitimate Windows activation, handled for you at no charge.",
 
-                "s.answerfile.price": "$25",
+                "s.answerfile.price": "$5",
                 "s.answerfile.title": "Windows Installation with Answer File",
                 "s.answerfile.desc": "A clean Windows install from a bootable USB using an answer file. It does not debloat at the source. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.",
 
@@ -1466,7 +1425,7 @@
                 "faq.title": "Questions, answered straight.",
                 "faq.sub": "No spin, no script. These are the questions people actually ask before booking.",
                 "faq.q1": "What am I actually paying for?",
-                "faq.a1": "The research. Five years of testing and five months of original work on the CPU parameters. The free community tools that come with it are not billed.",
+                "faq.a1": "The research behind it. Everything was tested, measured, and chosen before your session. The free community tools that come with it are not billed.",
                 "faq.q2": "Can you guarantee FPS gains?",
                 "faq.a2": "No. The lowest achievable delay is guaranteed. FPS gains depend on your hardware, and I never invent them.",
                 "faq.q3": "Do you use aim or ping tweaks?",
@@ -1474,7 +1433,7 @@
                 "faq.q4": "How does a remote session work?",
                 "faq.a4": "Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.",
                 "faq.q5": "What gets modified on my system?",
-                "faq.a5": "Registry CPU parameters, power settings, background services, telemetry, and device polling rates through PowerShell and dedicated tools. Every module can be reverted.",
+                "faq.a5": "Power-settings related CPU parameters in the registry, background services, telemetry, and device polling rates through PowerShell and dedicated tools. Every module can be reverted.",
                 "faq.q6": "Do I need to reinstall Windows?",
                 "faq.a6": "Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.",
                 "faq.q7": "Are the prices in Canadian dollars?",
@@ -1540,21 +1499,16 @@
 
                 "hero.label": "Ingénierie de performance Windows",
                 "hero.title": "Je ne vends pas l'impossible. <span class=\"dim\">Je vends la limite de ce qui est réellement vrai.</span>",
-                "hero.sub": "Cinq ans à tester ce que le marché vend. Cinq mois de recherche originale. Plus de quatre-vingt-dix paramètres CPU testés, cinquante conservés. Aucun aim tweak, aucun mythe de ping. Uniquement ce que la machine peut prouver.",
+                "hero.sub": "Fondé sur la recherche originale, pas sur des promesses. Aucun aim tweak, aucun mythe de ping, aucune correction copiée-collée. Uniquement ce que la machine peut prouver.",
                 "hero.btn.primary": "Réserver une session",
                 "hero.btn.secondary": "Voir les tarifs",
 
-                "stats.1": "Années à tester le marché",
-                "stats.2": "Paramètres CPU testés",
-                "stats.3": "Conservés après tests",
-                "stats.4": "Personne derrière tout ça",
-
                 "story.label": "01. Origine",
-                "story.title": "J'ai payé quatre-vingts dollars. Puis quarante-cinq. Puis quinze. Rien de tout cela n'a fonctionné, alors j'ai passé cinq mois à comprendre pourquoi.",
-                "story.p1": "Pendant cinq ans, j'ai testé ce que le marché vend : optimisations payantes, gratuites, guides YouTube, guides de forums. J'ai fini par me lasser de voir des mensonges partout et j'ai décidé de prendre le problème au sérieux.",
-                "story.p2": "J'ai commencé par me demander ce qui cause réellement les problèmes de performance. La réponse pointait toujours vers un même composant : le CPU. J'ai étendu les paramètres du mode d'alimentation avec une seule commande et j'ai découvert ce que la plupart des gens ne voient jamais. Le processeur expose un nombre remarquable de paramètres réglables dans le registre Windows. Je les ai tous testés. J'en ai conservé cinquante. Les autres causaient des problèmes.",
+                "story.title": "J'ai payé quatre-vingts dollars. Puis quarante-cinq. Puis quinze. Rien de tout cela n'a fonctionné.",
+                "story.p1": "Pendant <span class=\"hl\">cinq ans</span>, j'ai testé ce que le marché vend : optimisations payantes, gratuites, guides YouTube, guides de forums. J'ai fini par me lasser de voir des mensonges partout et j'ai décidé de prendre le problème au sérieux.",
+                "story.p2": "J'ai commencé par me demander ce qui cause réellement les problèmes de performance. La réponse pointait toujours vers un même composant : le CPU. J'ai étendu les paramètres du mode d'alimentation avec une seule commande et j'ai découvert ce que la plupart des gens ne voient jamais. Le processeur expose un nombre remarquable de paramètres réglables dans le registre Windows. Je les ai <span class=\"hl\">tous testés</span>. J'en ai conservé <span class=\"hl\">cinquante</span>. Les autres causaient des problèmes.",
                 "story.p3": "Le Gestionnaire des tâches ne montre pas tout, alors j'ai classé ce qui consomme réellement des ressources CPU. J'ai commencé par les scanners : Windows Defender, Windows Update, et les services qui pénalisent le plus les machines anciennes, comme SysMain et Superfetch. Puis je suis passé aux consommateurs plus légers. La passe de débloat retire ce qui continue de tourner en arrière-plan. Sur les appareils plus anciens, c'est précisément ce qui les maintient performants.",
-                "story.p4": "Ajoutez la logique d'utilisation de chaque outil pour régler écrans, manettes, souris et claviers, et l'ensemble du projet a demandé cinq mois de travail jour et nuit. Je ne l'ai pas fait par obligation. Je l'ai fait parce que j'étais las de voir des mensonges partout. Je travaille seul : pas d'équipe, pas d'intermédiaire.",
+                "story.p4": "Ajoutez la logique d'utilisation de chaque outil pour régler écrans, manettes, souris et claviers, et l'ensemble du projet a demandé <span class=\"hl\">cinq mois de travail jour et nuit</span>. Je ne l'ai pas fait par obligation. Je l'ai fait parce que j'étais las de voir des mensonges partout. Je travaille seul : pas d'équipe, pas d'intermédiaire.",
                 "story.quote": "Je suis moi-même joueur. J'ai construit cela sur des mesures, pas sur des promesses.",
                 "story.quote.by": "Fondateur, Sigma Performances",
                 "story.no.title": "Ce que je ne vends pas",
@@ -1571,11 +1525,11 @@
                 "method.title": "Un processus, pas une promesse.",
                 "method.sub": "Chaque session suit les mêmes phases. Rien n'est deviné. Tout est mesuré.",
                 "method.1.title": "Inspecter",
-                "method.1.desc": "Je parcours l'ensemble du système et je vérifie ce qui a déjà été modifié. Puis je demande : y a-t-il déjà beaucoup de tweaks, d'outils ou de scripts ?",
+                "method.1.desc": "Je parcours l'ensemble du système et je vérifie ce qui a déjà été modifié. Je demande s'il y a déjà beaucoup de tweaks, d'outils ou de scripts. En cas de doute sur des tweaks d'une session précédente, je demande au client de réinitialiser.",
                 "method.2.title": "Régler",
-                "method.2.desc": "Je règle avec PowerShell. D'abord les paramètres CPU (plus de quatre-vingt-dix testés, cinquante conservés), puis les périphériques : timings de l'écran, polling des manettes, taux du clavier et de la souris, via des outils dédiés.",
+                "method.2.desc": "L'optimisation CPU complète. Les paramètres concernent uniquement l'alimentation. Ce qui suit, comme les timings de l'écran, le polling des manettes, les taux du clavier et de la souris, dépend de si le client a demandé ces services.",
                 "method.3.title": "Reconstruire, au besoin",
-                "method.3.desc": "Si le système a été lourdement modifié, une installation Windows propre depuis un fichier de réponse passe d'abord. Elle saute les étapes de configuration, installe entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
+                "method.3.desc": "Si le système a été lourdement modifié, le client peut me demander d'utiliser mon fichier de réponse pour cinq dollars, ou réinitialiser lui-même. L'installation saute les étapes de configuration, se fait entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
 
                 "process.label": "03. Le processus",
                 "process.title": "Deux étapes. Une payante, une gratuite.",
@@ -1591,7 +1545,7 @@
                 "process.s1.l6": "Nettoyage des périphériques : inconnus et fantômes",
                 "process.s1.l7": "Suppression de la télémétrie et du suivi",
                 "process.s1.l8": "Politique de registre PowerCfg",
-                "process.s1.l9": "Optimisation CPU : AC/DC, plus de quatre-vingt-dix testés, cinquante conservés",
+                "process.s1.l9": "Optimisation CPU : paramètres d'alimentation AC/DC",
                 "process.s1.note": "Tarifé sur la recherche qui le sous-tend, pas sur les outils communautaires gratuits qu'il complète.",
                 "process.s2.tag": "Gratuit",
                 "process.s2.title": "Passe de débloat",
@@ -1613,7 +1567,7 @@
                 "s.cpu.tag": "Phare",
                 "s.cpu.price": "75 $",
                 "s.cpu.title": "Optimisation CPU",
-                "s.cpu.desc": "Réglage au niveau du registre de cinquante paramètres CPU conservés, choisis parmi plus de quatre-vingt-dix testés. Latence réduite sur tout le système, garantie. Les gains de FPS dépendent de votre matériel, et je n'en invente jamais.",
+                "s.cpu.desc": "Réglage au niveau du registre des paramètres CPU conservés. Latence réduite sur tout le système, garantie. Les gains de FPS dépendent de votre matériel, et je n'en invente jamais.",
                 "s.cpu.note": "PC et ordinateurs portables Windows. Le prix reflète la recherche originale. La passe de débloat qui l'accompagne est gratuite.",
 
                 "s.monitor.price": "5 $",
@@ -1635,7 +1589,7 @@
                 "s.winact.title": "Activation de Windows",
                 "s.winact.desc": "Activation Windows propre et légitime, prise en charge sans frais.",
 
-                "s.answerfile.price": "25 $",
+                "s.answerfile.price": "5 $",
                 "s.answerfile.title": "Installation de Windows avec fichier de réponse",
                 "s.answerfile.desc": "Installation Windows propre depuis une clé USB bootable avec fichier de réponse. Elle ne débloate pas à la source. Elle saute les étapes pénibles, installe entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
 
@@ -1658,7 +1612,7 @@
                 "faq.title": "Des questions, des réponses directes.",
                 "faq.sub": "Pas de discours, pas de script. Voici les questions que les gens posent réellement avant de réserver.",
                 "faq.q1": "Que payez-vous exactement ?",
-                "faq.a1": "La recherche. Cinq ans de tests et cinq mois de travail original sur les paramètres CPU. Les outils communautaires gratuits qui l'accompagnent ne sont pas facturés.",
+                "faq.a1": "La recherche derrière. Tout a été testé, mesuré et choisi avant votre session. Les outils communautaires gratuits qui l'accompagnent ne sont pas facturés.",
                 "faq.q2": "Pouvez-vous garantir des gains de FPS ?",
                 "faq.a2": "Non. La latence la plus basse possible est garantie. Les gains de FPS dépendent de votre matériel, et je ne les invente jamais.",
                 "faq.q3": "Utilisez-vous des aim tweaks ou des ping tweaks ?",
@@ -1666,7 +1620,7 @@
                 "faq.q4": "Comment se déroule une session à distance ?",
                 "faq.a4": "Par AnyDesk, avec votre consentement. Vous supervisez toute la session et pouvez vous déconnecter à tout moment. Je ne touche pas à vos fichiers personnels.",
                 "faq.q5": "Qu'est-ce qui est modifié sur mon système ?",
-                "faq.a5": "Les paramètres CPU du registre, l'alimentation, les services en arrière-plan, la télémétrie, et les taux de polling des périphériques via PowerShell et des outils dédiés. Chaque module peut être annulé.",
+                "faq.a5": "Les paramètres CPU liés à l'alimentation dans le registre, les services en arrière-plan, la télémétrie et les taux de polling des périphériques via PowerShell et des outils dédiés. Chaque module peut être annulé.",
                 "faq.q6": "Dois-je réinstaller Windows ?",
                 "faq.a6": "Seulement si votre système a été lourdement modifié. Pour la plupart des machines, non. Une reconstruction propre est optionnelle, pas obligatoire.",
                 "faq.q7": "Les prix sont-ils en dollars canadiens ?",

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sigma Performances — Windows Performance Engineering</title>
-    <meta name="description" content="Five years testing what the market sells. Five months of original research. 90+ CPU parameters tested, 50 retained. No aim tweaks. No ping myths. Only what the machine can prove." />
+    <meta name="description" content="Five years testing what the market sells. Five months of original research. Ninety-plus CPU parameters tested, fifty retained. No aim tweaks, no ping myths — only what the machine can prove." />
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='32' y='44' font-family='Inter,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23c9a84c'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,6 @@
         :root {
             --bg: #0a0a0b;
             --surface: #141416;
-            --surface-2: #1a1a1d;
             --border: #26262a;
             --border-2: #333338;
             --text: #f5f5f7;
@@ -29,6 +28,7 @@
             --radius: 12px;
             --radius-lg: 16px;
             --maxw: 1120px;
+            --gutter: 24px;
         }
 
         /* ============================================================
@@ -54,6 +54,11 @@
         a { color: inherit; text-decoration: none; }
         button, select { font: inherit; }
         ::selection { background: rgba(201, 168, 76, .25); color: var(--text); }
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
 
         /* ============================================================
            LAYOUT
@@ -62,7 +67,7 @@
             width: 100%;
             max-width: var(--maxw);
             margin-inline: auto;
-            padding-inline: 24px;
+            padding-inline: var(--gutter);
         }
         section { padding: 96px 0; }
 
@@ -90,6 +95,7 @@
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             padding: 10px 20px;
             border-radius: 8px;
@@ -100,10 +106,7 @@
             transition: background .2s ease, border-color .2s ease, color .2s ease;
             white-space: nowrap;
         }
-        .btn-primary {
-            background: var(--accent);
-            color: #0a0a0b;
-        }
+        .btn-primary { background: var(--accent); color: #0a0a0b; }
         .btn-primary:hover { background: var(--accent-hi); }
         .btn-secondary {
             background: transparent;
@@ -133,7 +136,7 @@
             align-items: center;
             justify-content: space-between;
             height: 64px;
-            gap: 32px;
+            gap: 24px;
         }
         .brand {
             font-size: 15px;
@@ -312,7 +315,7 @@
         }
 
         /* ============================================================
-           BUILT FOR BAND
+           BUILT FOR
            ============================================================ */
         .built-for { padding: 48px 0; }
         .built-for p {
@@ -416,7 +419,7 @@
         .process-price.free { color: var(--green); }
         .process-card h3 {
             font-size: 20px;
-            margin: 8px 0 8px;
+            margin: 8px 0;
         }
         .process-desc {
             font-size: 14px;
@@ -531,9 +534,7 @@
             line-height: 1.5;
         }
 
-        .additional-list {
-            list-style: none;
-        }
+        .additional-list { list-style: none; }
         .additional-list li {
             display: flex;
             justify-content: space-between;
@@ -727,13 +728,22 @@
             .nav-links { display: none; }
         }
         @media (max-width: 640px) {
+            :root { --gutter: 20px; }
             section { padding: 64px 0; }
             .hero { padding: 64px 0 48px; }
+            .hero h1 { max-width: none; }
             .method-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
             .brand { font-size: 14px; }
+            .nav-inner { gap: 12px; }
+            .nav-right { gap: 8px; }
             .footer-inner { flex-direction: column; align-items: flex-start; }
             .additional-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .process-card, .price-card, .contact-cta { padding: 24px; }
+        }
+        @media (max-width: 380px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .hero-actions .btn { width: 100%; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -763,7 +773,6 @@
                     <select id="langSelect" aria-label="Language switcher">
                         <option value="en">EN</option>
                         <option value="fr">FR</option>
-                        <option value="es">ES</option>
                     </select>
                 </div>
                 <a href="#contact" class="btn btn-primary btn-sm">
@@ -780,7 +789,7 @@
             <div class="container">
                 <p class="hero-label" data-i18n="hero.label">Windows Performance Engineering</p>
                 <h1 data-i18n="hero.title">We don't sell the impossible.<br><span class="dim">We sell the edge of what's actually true.</span></h1>
-                <p class="hero-sub" data-i18n="hero.sub">Five years testing what the market sells. Five months of original research. 90+ CPU parameters tested — 50 retained. No aim tweaks. No ping myths. Only what the machine can prove.</p>
+                <p class="hero-sub" data-i18n="hero.sub">Five years testing what the market sells. Five months of original research. Ninety-plus CPU parameters tested, fifty retained. No aim tweaks, no ping myths — only what the machine can prove.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary">
                         <span data-i18n="hero.btn.primary">Book a session</span>
@@ -822,11 +831,11 @@
                 <div class="story-grid">
                     <div>
                         <span class="section-label" data-i18n="story.label">01 — Origin</span>
-                        <h2 data-i18n="story.title">I paid $80. Then $45. Then $15.<br><span class="dim">None of it worked. So I spent five months finding out why.</span></h2>
-                        <p data-i18n="story.p1">For five years I tested what the market sells — paid optimizations, free ones, YouTube guides, forum guides. Then I got sick of seeing lies everywhere and decided to take it extremely seriously.</p>
-                        <p data-i18n="story.p2">I started reasoning about what actually causes performance issues, and landed on one idea: everything works through the CPU. I expanded the power plan settings with a command and found what most people never see — the CPU exposes an insane number of tunable parameters in the Windows registry. I tested every one of them. I kept 50. The rest caused problems.</p>
-                        <p data-i18n="story.p3">Task Manager doesn't show everything. So I classified what genuinely consumes CPU resources — starting with all the scanning: Windows Defender, Windows Update, and what hurts older machines like SysMain/Superfetch — then the smaller consumers. The debloat pass removes what keeps running in the background; on older devices, that's what keeps them running well.</p>
-                        <p data-i18n="story.p4">Add the logic of how each tool is used to tune displays, controllers, mice and keyboards — and all of it took five months of day-and-night work. Not because I had to. Because I was sick of seeing lies everywhere.</p>
+                        <h2 data-i18n="story.title">I paid eighty dollars. Then forty-five. Then fifteen. None of it worked, so I spent five months finding out why.</h2>
+                        <p data-i18n="story.p1">For five years I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.</p>
+                        <p data-i18n="story.p2">I began by asking what actually causes performance issues. The answer kept pointing back to one component — the CPU. I expanded the power plan settings with a single command and found what most people never see: the processor exposes a remarkable number of tunable parameters in the Windows registry. I tested every one of them. I kept fifty. The rest caused problems.</p>
+                        <p data-i18n="story.p3">Task Manager does not show everything, so I classified what genuinely consumes CPU resources. I started with the scanners — Windows Defender, Windows Update, and the services that hurt older machines most, such as SysMain and Superfetch — then moved to the smaller consumers. The debloat pass removes what keeps running in the background. On older devices, that is precisely what keeps them running well.</p>
+                        <p data-i18n="story.p4">Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day-and-night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere.</p>
                         <blockquote>
                             <span data-i18n="story.quote">I'm a gamer myself. I built this on measurements, not promises.</span>
                             <cite data-i18n="story.quote.by">— Founder, Sigma Performances</cite>
@@ -851,7 +860,7 @@
         <section class="built-for">
             <div class="container">
                 <span class="section-label" data-i18n="built.label">Built for</span>
-                <p data-i18n="built.text">Revit &amp; AutoCAD workstations · All-day PCs · Heavy multitasking · Tight budgets · Competitive gamers · Repair shops &amp; PC builders</p>
+                <p data-i18n="built.text">Revit and AutoCAD workstations · All-day PCs · Heavy multitasking · Tight budgets · Competitive gamers · Repair shops and PC builders</p>
             </div>
         </section>
 
@@ -871,12 +880,12 @@
                     <article class="method-card">
                         <span class="method-num">02</span>
                         <h3 data-i18n="method.2.title">Rebuild</h3>
-                        <p data-i18n="method.2.desc">When it matters, a clean Windows install from an answer file. It doesn't debloat at the source — it skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.</p>
+                        <p data-i18n="method.2.desc">When it matters, a clean Windows install from an answer file. It does not debloat at the source; it skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">03</span>
                         <h3 data-i18n="method.3.title">Tune</h3>
-                        <p data-i18n="method.3.desc">The CPU work is done in two passes: an optimization pass (power settings, heavy background services, device cleanup, telemetry, PowerCfg and the full AC/DC processor tuning — 90+ parameters tested, 50 retained) and a debloat pass. Display timings, controller polling and input path are tuned separately.</p>
+                        <p data-i18n="method.3.desc">The CPU work happens in two passes. First, an optimization pass: power settings, heavy background services, device cleanup, telemetry, PowerCfg, and the full AC/DC processor tuning — ninety-plus parameters tested, fifty retained. Then a debloat pass. Display timings, controller polling and the input path are tuned separately.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">04</span>
@@ -892,7 +901,7 @@
             <div class="container">
                 <span class="section-label" data-i18n="process.label">03 — The Process</span>
                 <h2 data-i18n="process.title">Two stages. One paid, one free.</h2>
-                <p class="process-sub" data-i18n="process.sub">The CPU work is split in two stages. The optimization stage is my original research — that's what you pay for. The debloat stage is inspired by public projects — it's free.</p>
+                <p class="process-sub" data-i18n="process.sub">The CPU work is split into two stages. The optimization stage is my original research, and that is what you pay for. The debloat stage is inspired by public projects, and it is free.</p>
 
                 <div class="process-grid">
                     <article class="process-card featured">
@@ -901,19 +910,19 @@
                             <span class="process-price" data-i18n="process.s1.price">$75</span>
                         </div>
                         <h3 data-i18n="process.s1.title">CPU Optimization &amp; Resource Control</h3>
-                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, then five months of day-and-night original research. Every module can be applied or reverted on its own.</p>
+                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day-and-night original research. Every module can be applied or reverted on its own.</p>
                         <ul class="feature-list">
                             <li data-i18n="process.s1.l1">Windows Defender — disable or restore</li>
                             <li data-i18n="process.s1.l2">Windows Update — disable or restore</li>
-                            <li data-i18n="process.s1.l3">Search History — disable or restore + clear</li>
+                            <li data-i18n="process.s1.l3">Search History — disable or restore, plus clear</li>
                             <li data-i18n="process.s1.l4">Windows Search Indexer — disable or restore</li>
                             <li data-i18n="process.s1.l5">SysMain / Superfetch — disable or restore</li>
-                            <li data-i18n="process.s1.l6">Device Cleanup — unknown + ghost devices</li>
-                            <li data-i18n="process.s1.l7">Telemetry &amp; tracking removal</li>
+                            <li data-i18n="process.s1.l6">Device Cleanup — unknown and ghost devices</li>
+                            <li data-i18n="process.s1.l7">Telemetry and tracking removal</li>
                             <li data-i18n="process.s1.l8">PowerCfg registry policy</li>
-                            <li data-i18n="process.s1.l9">CPU optimization — AC/DC, 90+ tested, 50 retained</li>
+                            <li data-i18n="process.s1.l9">CPU optimization — AC/DC, ninety-plus tested, fifty retained</li>
                         </ul>
-                        <p class="process-note" data-i18n="process.s1.note">Priced on the research behind it — not on the free community tools it complements.</p>
+                        <p class="process-note" data-i18n="process.s1.note">Priced on the research behind it, not on the free community tools it complements.</p>
                     </article>
 
                     <article class="process-card">
@@ -922,18 +931,18 @@
                             <span class="process-price free" data-i18n="process.s2.price">Free</span>
                         </div>
                         <h3 data-i18n="process.s2.title">Debloat Pass</h3>
-                        <p class="process-desc" data-i18n="process.s2.desc">Frees the CPU further by removing what Windows keeps running in the background. Inspired by public GitHub projects — credited, and not charged for.</p>
+                        <p class="process-desc" data-i18n="process.s2.desc">Frees the CPU further by removing what Windows keeps running in the background. Inspired by public GitHub projects, credited, and not charged for.</p>
                         <ul class="feature-list">
-                            <li data-i18n="process.s2.l1">AppX package removal (Store, winget kept)</li>
+                            <li data-i18n="process.s2.l1">AppX package removal (Store and winget kept)</li>
                             <li data-i18n="process.s2.l2">UI cleanup — taskbar, Start, File Explorer</li>
-                            <li data-i18n="process.s2.l3">Notifications &amp; suggestions</li>
-                            <li data-i18n="process.s2.l4">AI removal — Copilot, Recall, browser &amp; Office AI</li>
+                            <li data-i18n="process.s2.l3">Notifications and suggestions</li>
+                            <li data-i18n="process.s2.l4">AI removal — Copilot, Recall, browser and Office AI</li>
                         </ul>
                         <p class="process-note" data-i18n="process.s2.note">Inspired by public GitHub projects. Credited. No charge.</p>
                     </article>
                 </div>
 
-                <p class="pricing-note" data-i18n="process.titus.note"><strong>Chris Titus Tool — free.</strong> Used for things like disabling Reserved Storage. His tool is free, so it isn't billed either — only my own work is.</p>
+                <p class="pricing-note" data-i18n="process.titus.note"><strong>Chris Titus Tool is free.</strong> We use it for things like disabling Reserved Storage. His tool is free, so it is not billed either — only my own work is.</p>
             </div>
         </section>
 
@@ -951,8 +960,8 @@
                             <span class="price-amount" data-i18n="s.cpu.price">$75</span>
                         </div>
                         <h3 data-i18n="s.cpu.title">CPU Optimization</h3>
-                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of 50 retained CPU parameters — out of 90+ tested. Lower latency across the whole system — guaranteed. FPS gains depend on your hardware, and we never invent them.</p>
-                        <p class="price-note" data-i18n="s.cpu.note">Windows-based PCs and laptops. Price reflects original research; the debloat pass that comes with it is free.</p>
+                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and we never invent them.</p>
+                        <p class="price-note" data-i18n="s.cpu.note">Windows-based PCs and laptops. The price reflects original research; the debloat pass that comes with it is free.</p>
                     </article>
 
                     <article class="price-card">
@@ -962,7 +971,7 @@
                         </div>
                         <h3 data-i18n="s.monitor.title">Gaming Monitors</h3>
                         <p class="price-desc" data-i18n="s.monitor.desc">Display timings and refresh-rate tuning for minimum display latency.</p>
-                        <p class="price-note" data-i18n="s.monitor.note">External monitors on PC, laptop or console — internal laptop panels are not covered.</p>
+                        <p class="price-note" data-i18n="s.monitor.note">External monitors on PC, laptop or console. Internal laptop panels are not covered.</p>
                     </article>
 
                     <article class="price-card">
@@ -971,8 +980,8 @@
                             <span class="price-amount" data-i18n="s.controller.price">$20</span>
                         </div>
                         <h3 data-i18n="s.controller.title">Controllers</h3>
-                        <p class="price-desc" data-i18n="s.controller.desc">Calibration and polling-rate adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers don't need optimization at all.</p>
-                        <p class="price-note" data-i18n="s.controller.note">PC, laptop and gaming consoles. Compatibility and benefit confirmed before booking.</p>
+                        <p class="price-desc" data-i18n="s.controller.desc">Calibration and polling-rate adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers need no optimization at all.</p>
+                        <p class="price-note" data-i18n="s.controller.note">PC, laptop and gaming consoles. Compatibility and benefit are confirmed before booking.</p>
                     </article>
 
                     <article class="price-card">
@@ -982,32 +991,32 @@
                         </div>
                         <h3 data-i18n="s.keyboard.title">Keyboards &amp; Mice</h3>
                         <p class="price-desc" data-i18n="s.keyboard.desc">Polling-rate tuning on supported keyboards and mice.</p>
-                        <p class="price-note" data-i18n="s.keyboard.note">Selected models only — compatibility confirmed before booking. Mouse and keyboard tuning is limited; not every model is optimized.</p>
+                        <p class="price-note" data-i18n="s.keyboard.note">Selected models only. Compatibility is confirmed before booking. Mouse and keyboard tuning is limited; not every model is optimized.</p>
                     </article>
                 </div>
 
-                <p class="pricing-note" data-i18n="pricing.fps.note">FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible — anyone selling that is selling a myth. The lowest achievable delay is guaranteed.</p>
+                <p class="pricing-note" data-i18n="pricing.fps.note">FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible; anyone selling that is selling a myth. The lowest achievable delay is guaranteed.</p>
 
                 <p class="pricing-group-title" data-i18n="pricing.additional">Additional Services</p>
                 <ul class="additional-list">
                     <li>
                         <div>
                             <h4 data-i18n="s.winact.title">Windows Activation</h4>
-                            <p data-i18n="s.winact.desc">Clean, legitimate Windows activation — handled for you at no charge.</p>
+                            <p data-i18n="s.winact.desc">Clean, legitimate Windows activation, handled for you at no charge.</p>
                         </div>
                         <span class="amount free" data-i18n="s.winact.price">Free</span>
                     </li>
                     <li>
                         <div>
                             <h4 data-i18n="s.answerfile.title">Windows Installation with Answer File</h4>
-                            <p data-i18n="s.answerfile.desc">Clean Windows install from a bootable USB using an answer file. It doesn't debloat at the source — it skips the annoying setup steps, installs fully offline, and lets you pick the Windows edition to activate later.</p>
+                            <p data-i18n="s.answerfile.desc">A clean Windows install from a bootable USB using an answer file. It does not debloat at the source; it skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.</p>
                         </div>
                         <span class="amount" data-i18n="s.answerfile.price">$25</span>
                     </li>
                     <li>
                         <div>
                             <h4 data-i18n="s.office.title">Windows Office Setup</h4>
-                            <p data-i18n="s.office.desc">Complete Office installation and configuration — included at no charge.</p>
+                            <p data-i18n="s.office.desc">Complete Office installation and configuration, included at no charge.</p>
                         </div>
                         <span class="amount free" data-i18n="s.office.price">Free</span>
                     </li>
@@ -1021,7 +1030,7 @@
                     <li>
                         <div>
                             <h4 data-i18n="s.fortnite.title">Fortnite Montages</h4>
-                            <p data-i18n="s.fortnite.desc">Edited gameplay montages — scope and length determine the final price.</p>
+                            <p data-i18n="s.fortnite.desc">Edited gameplay montages. Scope and length determine the final price.</p>
                         </div>
                         <span class="amount" data-i18n="s.fortnite.price">$10 – $25</span>
                     </li>
@@ -1033,8 +1042,8 @@
         <section style="padding-top:0;">
             <div class="container">
                 <div class="partner">
-                    <h3 data-i18n="partner.title">Partnership with repair shops &amp; PC builders</h3>
-                    <p data-i18n="partner.text">We're open to help repair shops and PC builders deliver professional Windows optimization using <span class="accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.</p>
+                    <h3 data-i18n="partner.title">Partnership with repair shops and PC builders</h3>
+                    <p data-i18n="partner.text">We are open to helping repair shops and PC builders deliver professional Windows optimization using <span class="accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.</p>
                 </div>
             </div>
         </section>
@@ -1082,8 +1091,8 @@
 
                     <div class="contact-cta">
                         <span class="response-tag" data-i18n="contact.response">We respond within 12 hours</span>
-                        <h3 data-i18n="contact.cta.title">Tell us what your machine is doing — and what it should be doing.</h3>
-                        <p data-i18n="contact.cta.sub">Send your hardware, your symptoms, and what you've already tried. You'll get a straight answer — even if the answer is "this won't help you."</p>
+                        <h3 data-i18n="contact.cta.title">Tell us what your machine is doing, and what it should be doing.</h3>
+                        <p data-i18n="contact.cta.sub">Send your hardware, your symptoms, and what you have already tried. You will get a straight answer, even if the answer is that this will not help you.</p>
                         <a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry" class="btn btn-primary">
                             <span data-i18n="contact.cta.btn">Start the conversation</span>
                         </a>
@@ -1162,7 +1171,7 @@
 
                 'hero.label': 'Windows Performance Engineering',
                 'hero.title': "We don't sell the impossible.<br><span class=\"dim\">We sell the edge of what's actually true.</span>",
-                'hero.sub': 'Five years testing what the market sells. Five months of original research. 90+ CPU parameters tested — 50 retained. No aim tweaks. No ping myths. Only what the machine can prove.',
+                'hero.sub': 'Five years testing what the market sells. Five months of original research. Ninety-plus CPU parameters tested, fifty retained. No aim tweaks, no ping myths — only what the machine can prove.',
                 'hero.btn.primary': 'Book a session',
                 'hero.btn.secondary': 'See pricing',
 
@@ -1172,11 +1181,11 @@
                 'stats.4': 'Fake FPS claims',
 
                 'story.label': '01 — Origin',
-                'story.title': 'I paid $80. Then $45. Then $15.<br><span class="dim">None of it worked. So I spent five months finding out why.</span>',
-                'story.p1': 'For five years I tested what the market sells — paid optimizations, free ones, YouTube guides, forum guides. Then I got sick of seeing lies everywhere and decided to take it extremely seriously.',
-                'story.p2': 'I started reasoning about what actually causes performance issues, and landed on one idea: everything works through the CPU. I expanded the power plan settings with a command and found what most people never see — the CPU exposes an insane number of tunable parameters in the Windows registry. I tested every one of them. I kept 50. The rest caused problems.',
-                'story.p3': "Task Manager doesn't show everything. So I classified what genuinely consumes CPU resources — starting with all the scanning: Windows Defender, Windows Update, and what hurts older machines like SysMain/Superfetch — then the smaller consumers. The debloat pass removes what keeps running in the background; on older devices, that's what keeps them running well.",
-                'story.p4': 'Add the logic of how each tool is used to tune displays, controllers, mice and keyboards — and all of it took five months of day-and-night work. Not because I had to. Because I was sick of seeing lies everywhere.',
+                'story.title': 'I paid eighty dollars. Then forty-five. Then fifteen. None of it worked, so I spent five months finding out why.',
+                'story.p1': 'For five years I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.',
+                'story.p2': 'I began by asking what actually causes performance issues. The answer kept pointing back to one component — the CPU. I expanded the power plan settings with a single command and found what most people never see: the processor exposes a remarkable number of tunable parameters in the Windows registry. I tested every one of them. I kept fifty. The rest caused problems.',
+                'story.p3': 'Task Manager does not show everything, so I classified what genuinely consumes CPU resources. I started with the scanners — Windows Defender, Windows Update, and the services that hurt older machines most, such as SysMain and Superfetch — then moved to the smaller consumers. The debloat pass removes what keeps running in the background. On older devices, that is precisely what keeps them running well.',
+                'story.p4': 'Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day-and-night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere.',
                 'story.quote': "I'm a gamer myself. I built this on measurements, not promises.",
                 'story.quote.by': '— Founder, Sigma Performances',
                 'story.no.title': "What we don't sell",
@@ -1187,7 +1196,7 @@
                 'story.no.5': 'Fake FPS claims',
 
                 'built.label': 'Built for',
-                'built.text': 'Revit & AutoCAD workstations · All-day PCs · Heavy multitasking · Tight budgets · Competitive gamers · Repair shops & PC builders',
+                'built.text': 'Revit and AutoCAD workstations · All-day PCs · Heavy multitasking · Tight budgets · Competitive gamers · Repair shops and PC builders',
 
                 'method.label': '02 — Method',
                 'method.title': 'A process, not a promise.',
@@ -1195,78 +1204,78 @@
                 'method.1.title': 'Diagnose',
                 'method.1.desc': 'Baseline the machine. Identify what is genuinely consuming CPU, memory and input latency — not what a listicle says should.',
                 'method.2.title': 'Rebuild',
-                'method.2.desc': "When it matters, a clean Windows install from an answer file. It doesn't debloat at the source — it skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.",
+                'method.2.desc': 'When it matters, a clean Windows install from an answer file. It does not debloat at the source; it skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.',
                 'method.3.title': 'Tune',
-                'method.3.desc': 'The CPU work is done in two passes: an optimization pass (power settings, heavy background services, device cleanup, telemetry, PowerCfg and the full AC/DC processor tuning — 90+ parameters tested, 50 retained) and a debloat pass. Display timings, controller polling and input path are tuned separately.',
+                'method.3.desc': 'The CPU work happens in two passes. First, an optimization pass: power settings, heavy background services, device cleanup, telemetry, PowerCfg, and the full AC/DC processor tuning — ninety-plus parameters tested, fifty retained. Then a debloat pass. Display timings, controller polling and the input path are tuned separately.',
                 'method.4.title': 'Verify',
                 'method.4.desc': 'Re-measure. If a change does nothing measurable, it does not stay. That is the whole point.',
 
                 'process.label': '03 — The Process',
                 'process.title': 'Two stages. One paid, one free.',
-                'process.sub': "The CPU work is split in two stages. The optimization stage is my original research — that's what you pay for. The debloat stage is inspired by public projects — it's free.",
+                'process.sub': 'The CPU work is split into two stages. The optimization stage is my original research, and that is what you pay for. The debloat stage is inspired by public projects, and it is free.',
                 'process.s1.tag': 'Paid',
                 'process.s1.price': '$75',
                 'process.s1.title': 'CPU Optimization & Resource Control',
-                'process.s1.desc': 'The part that comes entirely from me: five years testing what the market sells, then five months of day-and-night original research. Every module can be applied or reverted on its own.',
+                'process.s1.desc': 'The part that comes entirely from me: five years testing what the market sells, followed by five months of day-and-night original research. Every module can be applied or reverted on its own.',
                 'process.s1.l1': 'Windows Defender — disable or restore',
                 'process.s1.l2': 'Windows Update — disable or restore',
-                'process.s1.l3': 'Search History — disable or restore + clear',
+                'process.s1.l3': 'Search History — disable or restore, plus clear',
                 'process.s1.l4': 'Windows Search Indexer — disable or restore',
                 'process.s1.l5': 'SysMain / Superfetch — disable or restore',
-                'process.s1.l6': 'Device Cleanup — unknown + ghost devices',
-                'process.s1.l7': 'Telemetry & tracking removal',
+                'process.s1.l6': 'Device Cleanup — unknown and ghost devices',
+                'process.s1.l7': 'Telemetry and tracking removal',
                 'process.s1.l8': 'PowerCfg registry policy',
-                'process.s1.l9': 'CPU optimization — AC/DC, 90+ tested, 50 retained',
-                'process.s1.note': 'Priced on the research behind it — not on the free community tools it complements.',
+                'process.s1.l9': 'CPU optimization — AC/DC, ninety-plus tested, fifty retained',
+                'process.s1.note': 'Priced on the research behind it, not on the free community tools it complements.',
                 'process.s2.tag': 'Free',
                 'process.s2.price': 'Free',
                 'process.s2.title': 'Debloat Pass',
-                'process.s2.desc': 'Frees the CPU further by removing what Windows keeps running in the background. Inspired by public GitHub projects — credited, and not charged for.',
-                'process.s2.l1': 'AppX package removal (Store, winget kept)',
+                'process.s2.desc': 'Frees the CPU further by removing what Windows keeps running in the background. Inspired by public GitHub projects, credited, and not charged for.',
+                'process.s2.l1': 'AppX package removal (Store and winget kept)',
                 'process.s2.l2': 'UI cleanup — taskbar, Start, File Explorer',
-                'process.s2.l3': 'Notifications & suggestions',
-                'process.s2.l4': 'AI removal — Copilot, Recall, browser & Office AI',
+                'process.s2.l3': 'Notifications and suggestions',
+                'process.s2.l4': 'AI removal — Copilot, Recall, browser and Office AI',
                 'process.s2.note': 'Inspired by public GitHub projects. Credited. No charge.',
-                'process.titus.note': "<strong>Chris Titus Tool — free.</strong> Used for things like disabling Reserved Storage. His tool is free, so it isn't billed either — only my own work is.",
+                'process.titus.note': '<strong>Chris Titus Tool is free.</strong> We use it for things like disabling Reserved Storage. His tool is free, so it is not billed either — only my own work is.',
 
                 'pricing.label': '04 — Services & Pricing',
                 'pricing.title': 'Transparent pricing.<br><span class="dim">No bundles, no upsells.</span>',
                 'pricing.main': 'Optimization',
                 'pricing.additional': 'Additional Services',
-                'pricing.fps.note': "FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible — anyone selling that is selling a myth. The lowest achievable delay is guaranteed.",
+                'pricing.fps.note': "FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible; anyone selling that is selling a myth. The lowest achievable delay is guaranteed.",
 
                 's.cpu.tag': 'Flagship',
                 's.cpu.price': '$75',
                 's.cpu.title': 'CPU Optimization',
-                's.cpu.desc': 'Registry-level tuning of 50 retained CPU parameters — out of 90+ tested. Lower latency across the whole system — guaranteed. FPS gains depend on your hardware, and we never invent them.',
-                's.cpu.note': 'Windows-based PCs and laptops. Price reflects original research; the debloat pass that comes with it is free.',
+                's.cpu.desc': 'Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and we never invent them.',
+                's.cpu.note': 'Windows-based PCs and laptops. The price reflects original research; the debloat pass that comes with it is free.',
 
                 's.monitor.price': '$5',
                 's.monitor.title': 'Gaming Monitors',
                 's.monitor.desc': 'Display timings and refresh-rate tuning for minimum display latency.',
-                's.monitor.note': 'External monitors on PC, laptop or console — internal laptop panels are not covered.',
+                's.monitor.note': 'External monitors on PC, laptop or console. Internal laptop panels are not covered.',
 
                 's.controller.price': '$20',
                 's.controller.title': 'Controllers',
-                's.controller.desc': "Calibration and polling-rate adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers don't need optimization at all.",
-                's.controller.note': 'PC, laptop and gaming consoles. Compatibility and benefit confirmed before booking.',
+                's.controller.desc': 'Calibration and polling-rate adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers need no optimization at all.',
+                's.controller.note': 'PC, laptop and gaming consoles. Compatibility and benefit are confirmed before booking.',
 
                 's.keyboard.price': '$10',
                 's.keyboard.title': 'Keyboards & Mice',
                 's.keyboard.desc': 'Polling-rate tuning on supported keyboards and mice.',
-                's.keyboard.note': 'Selected models only — compatibility confirmed before booking. Mouse and keyboard tuning is limited; not every model is optimized.',
+                's.keyboard.note': 'Selected models only. Compatibility is confirmed before booking. Mouse and keyboard tuning is limited; not every model is optimized.',
 
                 's.winact.price': 'Free',
                 's.winact.title': 'Windows Activation',
-                's.winact.desc': 'Clean, legitimate Windows activation — handled for you at no charge.',
+                's.winact.desc': 'Clean, legitimate Windows activation, handled for you at no charge.',
 
                 's.answerfile.price': '$25',
                 's.answerfile.title': 'Windows Installation with Answer File',
-                's.answerfile.desc': "Clean Windows install from a bootable USB using an answer file. It doesn't debloat at the source — it skips the annoying setup steps, installs fully offline, and lets you pick the Windows edition to activate later.",
+                's.answerfile.desc': 'A clean Windows install from a bootable USB using an answer file. It does not debloat at the source; it skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.',
 
                 's.office.price': 'Free',
                 's.office.title': 'Windows Office Setup',
-                's.office.desc': 'Complete Office installation and configuration — included at no charge.',
+                's.office.desc': 'Complete Office installation and configuration, included at no charge.',
 
                 's.drivers.price': 'Free',
                 's.drivers.title': 'Drivers Installation',
@@ -1274,10 +1283,10 @@
 
                 's.fortnite.price': '$10 – $25',
                 's.fortnite.title': 'Fortnite Montages',
-                's.fortnite.desc': 'Edited gameplay montages — scope and length determine the final price.',
+                's.fortnite.desc': 'Edited gameplay montages. Scope and length determine the final price.',
 
-                'partner.title': 'Partnership with repair shops & PC builders',
-                'partner.text': "We're open to help repair shops and PC builders deliver professional Windows optimization using <span class=\"accent\">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.",
+                'partner.title': 'Partnership with repair shops and PC builders',
+                'partner.text': 'We are open to helping repair shops and PC builders deliver professional Windows optimization using <span class="accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.',
 
                 'contact.label': '05 — Contact',
                 'contact.title': "Let's measure your machine.",
@@ -1288,8 +1297,8 @@
                 'contact.location.value': 'Ottawa, ON · Global reach',
                 'contact.socials': 'Socials — tap to copy',
                 'contact.response': 'We respond within 12 hours',
-                'contact.cta.title': "Tell us what your machine is doing — and what it should be doing.",
-                'contact.cta.sub': 'Send your hardware, your symptoms, and what you\'ve already tried. You\'ll get a straight answer — even if the answer is "this won\'t help you."',
+                'contact.cta.title': 'Tell us what your machine is doing, and what it should be doing.',
+                'contact.cta.sub': 'Send your hardware, your symptoms, and what you have already tried. You will get a straight answer, even if the answer is that this will not help you.',
                 'contact.cta.btn': 'Start the conversation',
 
                 'footer.copy': '© 2026 Sigma Performances · Windows Performance Engineering',
@@ -1309,7 +1318,7 @@
 
                 'hero.label': 'Ingénierie de performance Windows',
                 'hero.title': "Nous ne vendons pas l'impossible.<br><span class=\"dim\">Nous vendons la limite de ce qui est réellement vrai.</span>",
-                'hero.sub': "Cinq ans à tester ce que le marché vend. Cinq mois de recherche originale. Plus de 90 paramètres CPU testés — 50 conservés. Aucun aim tweak. Aucun mythe de ping. Uniquement ce que la machine peut prouver.",
+                'hero.sub': "Cinq ans à tester ce que le marché vend. Cinq mois de recherche originale. Plus de quatre-vingt-dix paramètres CPU testés, cinquante conservés. Aucun aim tweak, aucun mythe de ping — uniquement ce que la machine peut prouver.",
                 'hero.btn.primary': 'Réserver une session',
                 'hero.btn.secondary': 'Voir les tarifs',
 
@@ -1319,18 +1328,18 @@
                 'stats.4': 'Fausses promesses de FPS',
 
                 'story.label': '01 — Origine',
-                'story.title': "J'ai payé 80 $. Puis 45 $. Puis 15 $.<br><span class=\"dim\">Rien de tout cela n'a fonctionné. Alors j'ai passé cinq mois à comprendre pourquoi.</span>",
-                'story.p1': "Pendant cinq ans, j'ai testé ce que le marché vend — optimisations payantes, gratuites, guides YouTube, guides de forums. Puis j'en ai eu marre de voir des mensonges partout et j'ai décidé de prendre cela extrêmement au sérieux.",
-                'story.p2': "J'ai commencé à raisonner sur ce qui cause réellement les problèmes de performance, et je suis arrivé à une idée : tout passe par le CPU. J'ai étendu les paramètres du mode d'alimentation avec une commande et j'ai découvert ce que la plupart des gens ne voient jamais — le CPU expose un nombre insensé de paramètres réglables dans le registre Windows. Je les ai tous testés. J'en ai conservé 50. Les autres causaient des problèmes.",
-                'story.p3': "Le Gestionnaire des tâches ne montre pas tout. J'ai donc classé ce qui consomme réellement des ressources CPU — en commençant par tous les scans : Windows Defender, Windows Update, et ce qui pénalise les machines plus anciennes comme SysMain/Superfetch — puis les consommateurs plus légers. La passe de débloat retire ce qui continue de tourner en arrière-plan ; sur les appareils plus anciens, c'est ce qui les maintient performants.",
-                'story.p4': "Ajoutez la logique d'utilisation de chaque outil pour régler écrans, manettes, souris et claviers — et tout cela a pris cinq mois de travail jour et nuit. Pas parce que je le devais. Parce que j'en avais marre de voir des mensonges partout.",
-                'story.quote': "Je suis moi-même joueur. J'ai construit cela sur des mesures, pas des promesses.",
+                'story.title': "J'ai payé quatre-vingts dollars. Puis quarante-cinq. Puis quinze. Rien de tout cela n'a fonctionné, alors j'ai passé cinq mois à comprendre pourquoi.",
+                'story.p1': "Pendant cinq ans, j'ai testé ce que le marché vend : optimisations payantes, gratuites, guides YouTube, guides de forums. J'ai fini par me lasser de voir des mensonges partout et j'ai décidé de prendre le problème au sérieux.",
+                'story.p2': "J'ai commencé par me demander ce qui cause réellement les problèmes de performance. La réponse pointait toujours vers un même composant : le CPU. J'ai étendu les paramètres du mode d'alimentation avec une seule commande et j'ai découvert ce que la plupart des gens ne voient jamais : le processeur expose un nombre remarquable de paramètres réglables dans le registre Windows. Je les ai tous testés. J'en ai conservé cinquante. Les autres causaient des problèmes.",
+                'story.p3': "Le Gestionnaire des tâches ne montre pas tout. J'ai donc classé ce qui consomme réellement des ressources CPU. J'ai commencé par les scanners — Windows Defender, Windows Update, et les services qui pénalisent le plus les machines anciennes, comme SysMain et Superfetch — puis je suis passé aux consommateurs plus légers. La passe de débloat retire ce qui continue de tourner en arrière-plan. Sur les appareils plus anciens, c'est précisément ce qui les maintient performants.",
+                'story.p4': "Ajoutez la logique d'utilisation de chaque outil pour régler écrans, manettes, souris et claviers, et l'ensemble du projet a demandé cinq mois de travail jour et nuit. Je ne l'ai pas fait par obligation. Je l'ai fait parce que j'étais las de voir des mensonges partout.",
+                'story.quote': "Je suis moi-même joueur. J'ai construit cela sur des mesures, pas sur des promesses.",
                 'story.quote.by': '— Fondateur, Sigma Performances',
                 'story.no.title': 'Ce que nous ne vendons pas',
                 'story.no.1': 'Aim tweaks',
                 'story.no.2': 'Ping tweaks',
                 'story.no.3': 'Réglages placebo du registre',
-                'story.no.4': '« Fixes » en ligne copiés-collés',
+                'story.no.4': '« Fixes » copiés-collés en ligne',
                 'story.no.5': 'Fausses promesses de FPS',
 
                 'built.label': 'Conçu pour',
@@ -1340,58 +1349,58 @@
                 'method.title': 'Un processus, pas une promesse.',
                 'method.sub': "Chaque session suit les mêmes quatre phases. Rien n'est deviné ; tout est mesuré.",
                 'method.1.title': 'Diagnostiquer',
-                'method.1.desc': "Établir une base de référence. Identifier ce qui consomme réellement CPU, mémoire et latence d'entrée — pas ce qu'une liste dit.",
+                'method.1.desc': "Établir une base de référence. Identifier ce qui consomme réellement CPU, mémoire et latence d'entrée — pas ce qu'une liste prétend.",
                 'method.2.title': 'Reconstruire',
-                'method.2.desc': "Quand cela compte, une installation Windows propre depuis un fichier de réponse. Elle ne débloate pas à la source — elle saute simplement les étapes pénibles, installe Windows entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
+                'method.2.desc': "Quand cela compte, une installation Windows propre depuis un fichier de réponse. Elle ne débloate pas à la source ; elle saute les étapes pénibles, installe Windows entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
                 'method.3.title': 'Régler',
-                'method.3.desc': "Le travail CPU se fait en deux passes : une passe d'optimisation (alimentation, services lourds, nettoyage de périphériques, télémétrie, PowerCfg et le réglage complet AC/DC du processeur — 90+ paramètres testés, 50 conservés) et une passe de débloat. Les timings d'affichage, le polling des manettes et le chemin d'entrée sont réglés séparément.",
+                'method.3.desc': "Le travail CPU se fait en deux passes. D'abord une passe d'optimisation : alimentation, services lourds, nettoyage de périphériques, télémétrie, PowerCfg et le réglage complet AC/DC du processeur — plus de quatre-vingt-dix paramètres testés, cinquante conservés. Puis une passe de débloat. Les timings d'affichage, le polling des manettes et le chemin d'entrée sont réglés séparément.",
                 'method.4.title': 'Vérifier',
                 'method.4.desc': "Re-mesurer. Si un changement ne produit rien de mesurable, il ne reste pas. C'est tout l'intérêt.",
 
                 'process.label': '03 — Le processus',
                 'process.title': 'Deux étapes. Une payante, une gratuite.',
-                'process.sub': "Le travail CPU est divisé en deux étapes. L'étape d'optimisation est ma recherche originale — c'est ce que vous payez. L'étape de débloat s'inspire de projets publics — elle est gratuite.",
+                'process.sub': "Le travail CPU est divisé en deux étapes. L'étape d'optimisation est ma recherche originale, et c'est ce que vous payez. L'étape de débloat s'inspire de projets publics, et elle est gratuite.",
                 'process.s1.tag': 'Payant',
                 'process.s1.price': '75 $',
                 'process.s1.title': 'Optimisation CPU et contrôle des ressources',
-                'process.s1.desc': 'La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Chaque module peut être appliqué ou annulé séparément.',
+                'process.s1.desc': "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Chaque module peut être appliqué ou annulé séparément.",
                 'process.s1.l1': 'Windows Defender — désactiver ou restaurer',
                 'process.s1.l2': 'Windows Update — désactiver ou restaurer',
-                'process.s1.l3': 'Historique de recherche — désactiver ou restaurer + effacer',
+                'process.s1.l3': 'Historique de recherche — désactiver ou restaurer, puis effacer',
                 'process.s1.l4': 'Indexeur Windows Search — désactiver ou restaurer',
                 'process.s1.l5': 'SysMain / Superfetch — désactiver ou restaurer',
-                'process.s1.l6': 'Nettoyage des périphériques — inconnus + fantômes',
+                'process.s1.l6': 'Nettoyage des périphériques — inconnus et fantômes',
                 'process.s1.l7': 'Suppression de la télémétrie et du suivi',
                 'process.s1.l8': 'Registre PowerCfg',
-                'process.s1.l9': 'Optimisation CPU — AC/DC, 90+ testés, 50 conservés',
-                'process.s1.note': "Tarifé sur la recherche derrière — pas sur les outils communautaires gratuits qu'il complète.",
+                'process.s1.l9': 'Optimisation CPU — AC/DC, plus de quatre-vingt-dix testés, cinquante conservés',
+                'process.s1.note': "Tarifé sur la recherche derrière, pas sur les outils communautaires gratuits qu'il complète.",
                 'process.s2.tag': 'Gratuit',
                 'process.s2.price': 'Gratuit',
                 'process.s2.title': 'Passe de débloat',
-                'process.s2.desc': 'Libère davantage le CPU en retirant ce que Windows garde en arrière-plan. Inspiré de projets GitHub publics — crédité, et non facturé.',
-                'process.s2.l1': 'Suppression des paquets AppX (Store, winget conservés)',
+                'process.s2.desc': 'Libère davantage le CPU en retirant ce que Windows garde en arrière-plan. Inspiré de projets GitHub publics, crédité, et non facturé.',
+                'process.s2.l1': 'Suppression des paquets AppX (Store et winget conservés)',
                 'process.s2.l2': "Nettoyage de l'interface — barre des tâches, Démarrer, Explorateur",
                 'process.s2.l3': 'Notifications et suggestions',
                 'process.s2.l4': "Suppression de l'IA — Copilot, Recall, IA navigateurs et Office",
                 'process.s2.note': 'Inspiré de projets GitHub publics. Crédité. Aucun frais.',
-                'process.titus.note': "<strong>Outil Chris Titus — gratuit.</strong> Utilisé pour des choses comme désactiver le stockage réservé. Son outil est gratuit, donc il n'est pas facturé non plus — seul mon propre travail l'est.",
+                'process.titus.note': "<strong>L'outil Chris Titus est gratuit.</strong> Nous l'utilisons pour des choses comme désactiver le stockage réservé. Son outil étant gratuit, il n'est pas facturé non plus — seul mon propre travail l'est.",
 
                 'pricing.label': '04 — Services et tarifs',
                 'pricing.title': 'Tarification transparente.<br><span class="dim">Aucun pack, aucune vente additionnelle.</span>',
                 'pricing.main': 'Optimisation',
                 'pricing.additional': 'Services additionnels',
-                'pricing.fps.note': "Les gains de FPS dépendent des capacités de votre PC et ne sont jamais promis. Passer de 60 FPS à 400 FPS est impossible — quiconque vend cela vend un mythe. La latence la plus basse possible est garantie.",
+                'pricing.fps.note': "Les gains de FPS dépendent des capacités de votre PC et ne sont jamais promis. Passer de 60 FPS à 400 FPS est impossible ; quiconque vend cela vend un mythe. La latence la plus basse possible est garantie.",
 
                 's.cpu.tag': 'Phare',
                 's.cpu.price': '75 $',
                 's.cpu.title': 'Optimisation CPU',
-                's.cpu.desc': "Réglage au niveau du registre de 50 paramètres CPU conservés — sur plus de 90 testés. Latence réduite sur tout le système — garantie. Les gains de FPS dépendent de votre matériel, et nous n'en inventons jamais.",
+                's.cpu.desc': "Réglage au niveau du registre de cinquante paramètres CPU conservés, choisis parmi plus de quatre-vingt-dix testés. Latence réduite sur tout le système, garantie. Les gains de FPS dépendent de votre matériel, et nous n'en inventons jamais.",
                 's.cpu.note': "PC et ordinateurs portables Windows. Le prix reflète la recherche originale ; la passe de débloat qui l'accompagne est gratuite.",
 
                 's.monitor.price': '5 $',
                 's.monitor.title': 'Écrans gaming',
                 's.monitor.desc': "Timings d'affichage et taux de rafraîchissement réglés pour une latence d'affichage minimale.",
-                's.monitor.note': "Écrans externes sur PC, portable ou console — les dalles internes de portables ne sont pas couvertes.",
+                's.monitor.note': "Écrans externes sur PC, portable ou console. Les dalles internes de portables ne sont pas couvertes.",
 
                 's.controller.price': '20 $',
                 's.controller.title': 'Manettes',
@@ -1401,19 +1410,19 @@
                 's.keyboard.price': '10 $',
                 's.keyboard.title': 'Claviers et souris',
                 's.keyboard.desc': 'Réglage du taux de polling sur claviers et souris compatibles.',
-                's.keyboard.note': 'Modèles sélectionnés uniquement — compatibilité confirmée avant réservation. Le réglage souris/clavier est limité ; tous les modèles ne sont pas optimisés.',
+                's.keyboard.note': 'Modèles sélectionnés uniquement. Compatibilité confirmée avant réservation. Le réglage souris et clavier est limité ; tous les modèles ne sont pas optimisés.',
 
                 's.winact.price': 'Gratuit',
                 's.winact.title': 'Activation de Windows',
-                's.winact.desc': 'Activation Windows propre et légitime — prise en charge sans frais.',
+                's.winact.desc': 'Activation Windows propre et légitime, prise en charge sans frais.',
 
                 's.answerfile.price': '25 $',
                 's.answerfile.title': 'Installation de Windows avec fichier de réponse',
-                's.answerfile.desc': "Installation Windows propre depuis une clé USB bootable avec fichier de réponse. Elle ne débloate pas à la source — elle saute les étapes pénibles, installe entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
+                's.answerfile.desc': "Installation Windows propre depuis une clé USB bootable avec fichier de réponse. Elle ne débloate pas à la source ; elle saute les étapes pénibles, installe entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
 
                 's.office.price': 'Gratuit',
                 's.office.title': 'Installation de Windows Office',
-                's.office.desc': "Installation et configuration complètes d'Office — inclus sans frais.",
+                's.office.desc': "Installation et configuration complètes d'Office, incluses sans frais.",
 
                 's.drivers.price': 'Gratuit',
                 's.drivers.title': 'Installation des pilotes',
@@ -1421,7 +1430,7 @@
 
                 's.fortnite.price': '10 $ – 25 $',
                 's.fortnite.title': 'Montages Fortnite',
-                's.fortnite.desc': 'Montages de gameplay édités — la portée et la durée déterminent le prix final.',
+                's.fortnite.desc': 'Montages de gameplay édités. La portée et la durée déterminent le prix final.',
 
                 'partner.title': 'Partenariat avec ateliers de réparation et assembleurs PC',
                 'partner.text': "Nous sommes ouverts à aider les ateliers de réparation et les assembleurs à livrer une optimisation Windows professionnelle avec <span class=\"accent\">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec de la performance logicielle — stable, reproductible et rapide.",
@@ -1435,8 +1444,8 @@
                 'contact.location.value': 'Ottawa, ON · Portée mondiale',
                 'contact.socials': 'Réseaux — appuyez pour copier',
                 'contact.response': 'Nous répondons sous 12 heures',
-                'contact.cta.title': "Dites-nous ce que fait votre machine — et ce qu'elle devrait faire.",
-                'contact.cta.sub': "Envoyez votre matériel, vos symptômes et ce que vous avez déjà essayé. Vous obtiendrez une réponse directe — même si la réponse est « cela ne vous aidera pas ».",
+                'contact.cta.title': "Dites-nous ce que fait votre machine, et ce qu'elle devrait faire.",
+                'contact.cta.sub': "Envoyez votre matériel, vos symptômes et ce que vous avez déjà essayé. Vous obtiendrez une réponse directe, même si la réponse est que cela ne vous aidera pas.",
                 'contact.cta.btn': 'Démarrer la conversation',
 
                 'footer.copy': '© 2026 Sigma Performances · Ingénierie de performance Windows',
@@ -1445,153 +1454,6 @@
                 'footer.process': 'Processus',
                 'footer.pricing': 'Tarifs',
                 'footer.contact': 'Contact'
-            },
-
-            es: {
-                'nav.method': 'Método',
-                'nav.process': 'Proceso',
-                'nav.pricing': 'Precios',
-                'nav.contact': 'Contacto',
-                'nav.cta': 'Reservar una sesión',
-
-                'hero.label': 'Ingeniería de rendimiento Windows',
-                'hero.title': "No vendemos lo imposible.<br><span class=\"dim\">Vendemos el límite de lo que es realmente cierto.</span>",
-                'hero.sub': 'Cinco años probando lo que vende el mercado. Cinco meses de investigación original. Más de 90 parámetros de CPU probados — 50 conservados. Sin aim tweaks. Sin mitos de ping. Solo lo que la máquina puede demostrar.',
-                'hero.btn.primary': 'Reservar una sesión',
-                'hero.btn.secondary': 'Ver precios',
-
-                'stats.1': 'Parámetros de CPU probados',
-                'stats.2': 'Parámetros de CPU conservados',
-                'stats.3': 'Meses de investigación original',
-                'stats.4': 'Falsas promesas de FPS',
-
-                'story.label': '01 — Origen',
-                'story.title': "Pagué 80 $. Luego 45 $. Luego 15 $.<br><span class=\"dim\">Nada de eso funcionó. Así que pasé cinco meses averiguando por qué.</span>",
-                'story.p1': 'Durante cinco años probé lo que vende el mercado — optimizaciones de pago, gratuitas, guías de YouTube, guías de foros. Luego me harté de ver mentiras por todas partes y decidí tomarlo extremadamente en serio.',
-                'story.p2': 'Empecé a razonar sobre qué causa realmente los problemas de rendimiento, y llegué a una idea: todo pasa por la CPU. Expandí los ajustes del plan de energía con un comando y encontré lo que la mayoría nunca ve — la CPU expone una cantidad absurda de parámetros ajustables en el registro de Windows. Los probé todos. Conservé 50. El resto causaba problemas.',
-                'story.p3': 'El Administrador de tareas no lo muestra todo. Así que clasifiqué qué consume realmente recursos de CPU — empezando por todos los escaneos: Windows Defender, Windows Update, y lo que perjudica a equipos más antiguos como SysMain/Superfetch — luego los consumidores más pequeños. La pasada de debloat quita lo que sigue corriendo en segundo plano; en equipos más antiguos, eso es lo que los mantiene rindiendo bien.',
-                'story.p4': 'Añade la lógica de cómo se usa cada herramienta para ajustar pantallas, mandos, ratones y teclados — y todo eso tomó cinco meses de trabajo día y noche. No porque tuviera que hacerlo. Porque estaba harto de ver mentiras por todas partes.',
-                'story.quote': 'Soy jugador. Construí esto sobre mediciones, no promesas.',
-                'story.quote.by': '— Fundador, Sigma Performances',
-                'story.no.title': 'Lo que no vendemos',
-                'story.no.1': 'Aim tweaks',
-                'story.no.2': 'Ping tweaks',
-                'story.no.3': 'Ajustes placebo del registro',
-                'story.no.4': '"Fixes" copiados de internet',
-                'story.no.5': 'Falsas promesas de FPS',
-
-                'built.label': 'Pensado para',
-                'built.text': 'Estaciones Revit y AutoCAD · PC encendidos todo el día · Multitarea intensa · Presupuestos ajustados · Jugadores competitivos · Talleres de reparación y ensambladores',
-
-                'method.label': '02 — Método',
-                'method.title': 'Un proceso, no una promesa.',
-                'method.sub': 'Cada sesión sigue las mismas cuatro fases. Nada se adivina; todo se mide.',
-                'method.1.title': 'Diagnosticar',
-                'method.1.desc': 'Establecer una línea base. Identificar qué consume realmente CPU, memoria y latencia de entrada — no lo que dice una lista.',
-                'method.2.title': 'Reconstruir',
-                'method.2.desc': 'Cuando importa, una instalación limpia de Windows desde un archivo de respuesta. No quita bloatware en el origen — simplemente salta los pasos molestos, instala Windows totalmente sin conexión y permite elegir la edición para activar después.',
-                'method.3.title': 'Ajustar',
-                'method.3.desc': 'El trabajo de CPU se hace en dos pasadas: una pasada de optimización (energía, servicios pesados, limpieza de dispositivos, telemetría, PowerCfg y el ajuste completo AC/DC del procesador — 90+ parámetros probados, 50 conservados) y una pasada de debloat. Los timings de pantalla, el polling de mandos y la ruta de entrada se ajustan por separado.',
-                'method.4.title': 'Verificar',
-                'method.4.desc': 'Volver a medir. Si un cambio no produce nada medible, no se queda. Ese es el punto.',
-
-                'process.label': '03 — El proceso',
-                'process.title': 'Dos etapas. Una de pago, una gratis.',
-                'process.sub': 'El trabajo de CPU se divide en dos etapas. La etapa de optimización es mi investigación original — eso es lo que pagas. La etapa de debloat se inspira en proyectos públicos — es gratis.',
-                'process.s1.tag': 'De pago',
-                'process.s1.price': '75 $',
-                'process.s1.title': 'Optimización de CPU y control de recursos',
-                'process.s1.desc': 'La parte que sale enteramente de mí: cinco años probando lo que vende el mercado, luego cinco meses de investigación original día y noche. Cada módulo puede aplicarse o revertirse por separado.',
-                'process.s1.l1': 'Windows Defender — desactivar o restaurar',
-                'process.s1.l2': 'Windows Update — desactivar o restaurar',
-                'process.s1.l3': 'Historial de búsqueda — desactivar o restaurar + borrar',
-                'process.s1.l4': 'Indexador de Windows Search — desactivar o restaurar',
-                'process.s1.l5': 'SysMain / Superfetch — desactivar o restaurar',
-                'process.s1.l6': 'Limpieza de dispositivos — desconocidos + fantasma',
-                'process.s1.l7': 'Eliminación de telemetría y rastreo',
-                'process.s1.l8': 'Registro PowerCfg',
-                'process.s1.l9': 'Optimización de CPU — AC/DC, 90+ probados, 50 conservados',
-                'process.s1.note': 'El precio se basa en la investigación detrás — no en las herramientas comunitarias gratuitas que complementa.',
-                'process.s2.tag': 'Gratis',
-                'process.s2.price': 'Gratis',
-                'process.s2.title': 'Pasada de debloat',
-                'process.s2.desc': 'Libera más la CPU quitando lo que Windows mantiene en segundo plano. Inspirado en proyectos públicos de GitHub — acreditado y no cobrado.',
-                'process.s2.l1': 'Eliminación de paquetes AppX (Store, winget conservados)',
-                'process.s2.l2': 'Limpieza de interfaz — barra de tareas, Inicio, Explorador',
-                'process.s2.l3': 'Notificaciones y sugerencias',
-                'process.s2.l4': 'Eliminación de IA — Copilot, Recall, IA de navegadores y Office',
-                'process.s2.note': 'Inspirado en proyectos públicos de GitHub. Acreditado. Sin coste.',
-                'process.titus.note': '<strong>Herramienta Chris Titus — gratis.</strong> Usada para cosas como desactivar el almacenamiento reservado. Su herramienta es gratis, así que tampoco se cobra — solo se cobra mi propio trabajo.',
-
-                'pricing.label': '04 — Servicios y precios',
-                'pricing.title': 'Precios transparentes.<br><span class="dim">Sin paquetes, sin ventas adicionales.</span>',
-                'pricing.main': 'Optimización',
-                'pricing.additional': 'Servicios adicionales',
-                'pricing.fps.note': 'Las ganancias de FPS dependen de las capacidades de tu PC y nunca se prometen. Pasar de 60 FPS a 400 FPS es imposible — quien vende eso vende un mito. La menor latencia posible está garantizada.',
-
-                's.cpu.tag': 'Estrella',
-                's.cpu.price': '75 $',
-                's.cpu.title': 'Optimización de CPU',
-                's.cpu.desc': 'Ajuste a nivel de registro de 50 parámetros de CPU conservados — de más de 90 probados. Menor latencia en todo el sistema — garantizada. Las ganancias de FPS dependen de tu hardware, y nunca las inventamos.',
-                's.cpu.note': 'PC y portátiles con Windows. El precio refleja la investigación original; la pasada de debloat que lo acompaña es gratis.',
-
-                's.monitor.price': '5 $',
-                's.monitor.title': 'Monitores gaming',
-                's.monitor.desc': 'Timings de pantalla y tasa de refresco ajustados para una latencia mínima.',
-                's.monitor.note': 'Pantallas externas en PC, portátil o consola — los paneles internos de portátiles no están cubiertos.',
-
-                's.controller.price': '20 $',
-                's.controller.title': 'Mandos',
-                's.controller.desc': 'Calibración y ajuste del polling rate para una respuesta óptima en juego. Algunas placas ya permiten ajustar hasta 8K, así que algunos mandos no necesitan optimización.',
-                's.controller.note': 'PC, portátiles y consolas. Compatibilidad y beneficio confirmados antes de reservar.',
-
-                's.keyboard.price': '10 $',
-                's.keyboard.title': 'Teclados y ratones',
-                's.keyboard.desc': 'Ajuste del polling rate en teclados y ratones compatibles.',
-                's.keyboard.note': 'Solo modelos seleccionados — compatibilidad confirmada antes de reservar. El ajuste de ratón y teclado es limitado; no todos los modelos están optimizados.',
-
-                's.winact.price': 'Gratis',
-                's.winact.title': 'Activación de Windows',
-                's.winact.desc': 'Activación limpia y legítima de Windows — gestionada sin coste.',
-
-                's.answerfile.price': '25 $',
-                's.answerfile.title': 'Instalación de Windows con archivo de respuesta',
-                's.answerfile.desc': 'Instalación limpia de Windows desde un USB booteable con archivo de respuesta. No quita bloatware en el origen — salta los pasos molestos, instala totalmente sin conexión y permite elegir la edición para activar después.',
-
-                's.office.price': 'Gratis',
-                's.office.title': 'Instalación de Windows Office',
-                's.office.desc': 'Instalación y configuración completas de Office — incluidas sin coste.',
-
-                's.drivers.price': 'Gratis',
-                's.drivers.title': 'Instalación de drivers',
-                's.drivers.desc': 'Identificación e instalación de drivers óptimamente adaptados a tu configuración de hardware.',
-
-                's.fortnite.price': '10 $ – 25 $',
-                's.fortnite.title': 'Montajes de Fortnite',
-                's.fortnite.desc': 'Montajes de gameplay editados — el alcance y la duración determinan el precio final.',
-
-                'partner.title': 'Asociación con talleres de reparación y ensambladores de PC',
-                'partner.text': 'Estamos abiertos a ayudar a talleres de reparación y ensambladores a ofrecer optimización profesional de Windows con <span class="accent">archivos de respuesta, Batch, PowerShell y herramientas de ajuste</span>. Extiende tus reparaciones de hardware con rendimiento de software — estable, repetible y rápido.',
-
-                'contact.label': '05 — Contacto',
-                'contact.title': 'Midamos tu máquina.',
-                'contact.sub': 'Una conversación. Sin presión, sin paquetes, sin guion.',
-                'contact.email': 'Correo',
-                'contact.web': 'Sitio web',
-                'contact.location': 'Ubicación',
-                'contact.location.value': 'Ottawa, ON · Alcance global',
-                'contact.socials': 'Redes — toca para copiar',
-                'contact.response': 'Respondemos en 12 horas',
-                'contact.cta.title': 'Cuéntanos qué hace tu máquina — y qué debería hacer.',
-                'contact.cta.sub': 'Envía tu hardware, tus síntomas y lo que ya has probado. Recibirás una respuesta directa — incluso si la respuesta es "esto no te ayudará".',
-                'contact.cta.btn': 'Iniciar la conversación',
-
-                'footer.copy': '© 2026 Sigma Performances · Ingeniería de rendimiento Windows',
-                'footer.tag': 'Medido, no adivinado.',
-                'footer.method': 'Método',
-                'footer.process': 'Proceso',
-                'footer.pricing': 'Precios',
-                'footer.contact': 'Contacto'
             }
         };
 

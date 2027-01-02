@@ -3,14 +3,154 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ============================================================
+         SIGMA PERFORMANCES — PRODUCTION BUILD
+         Architecture notes (edit before launch):
+         1. Replace the founder surname in [data-i18n="founder.name"].
+         2. Add a real portrait: replace .founder-portrait content with <img>.
+         3. Add /og-image.jpg (1200x630) for social sharing.
+         4. Prices are set to USD — change currency line if billing in CAD.
+         5. Legal dialogs are professional templates — have a lawyer review.
+         6. Analytics: add a privacy-first script (Plausible/Umami) before </body>.
+         ============================================================ -->
+
     <title>Sigma Performances — Windows Performance Engineering</title>
-    <meta name="description" content="Five years testing what the market sells. Five months of day-and-night original research. 90+ CPU parameters tested, 50 retained. Monitors, controllers, mice and keyboards tuned. No aim tweaks. No ping myths. Only what the machine can prove." />
+    <meta name="description" content="Measured Windows performance engineering. 90+ CPU parameters tested, 50 retained. Before/after measurement report on every session. Remote worldwide, based in Ottawa. Refund if it cannot be measured." />
+    <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#07090c" />
+    <link rel="canonical" href="https://sigmaperformances.com/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sigma Performances" />
+    <meta property="og:title" content="Sigma Performances — Windows Performance Engineering" />
+    <meta property="og:description" content="Measured, not guessed. 90+ CPU parameters tested, 50 retained. Before/after report on every session." />
+    <meta property="og:url" content="https://sigmaperformances.com/" />
+    <meta property="og:image" content="https://sigmaperformances.com/og-image.jpg" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale:alternate" content="fr_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sigma Performances — Windows Performance Engineering" />
+    <meta name="twitter:description" content="Measured, not guessed. 90+ CPU parameters tested, 50 retained. Before/after report on every session." />
+    <meta name="twitter:image" content="https://sigmaperformances.com/og-image.jpg" />
+
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307090c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23c9a84c'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Pinned stable release (the previous beta URL was deprecated) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- ============================================================
+         STRUCTURED DATA
+         ============================================================ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://sigmaperformances.com/#business",
+          "name": "Sigma Performances",
+          "description": "Windows performance engineering: measured CPU, display, controller and input-path tuning. Before/after measurement report on every session.",
+          "url": "https://sigmaperformances.com/",
+          "email": "sigmaperformances.tech@gmail.com",
+          "image": "https://sigmaperformances.com/og-image.jpg",
+          "priceRange": "$5–$75 USD",
+          "areaServed": { "@type": "Place", "name": "Worldwide" },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ottawa",
+            "addressRegion": "ON",
+            "addressCountry": "CA"
+          },
+          "founder": { "@type": "Person", "name": "Marc" },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+            "opens": "09:00",
+            "closes": "21:00"
+          },
+          "serviceType": [
+            "Windows Performance Optimization",
+            "CPU Latency Tuning",
+            "Display and Input-Path Tuning",
+            "Windows Clean Installation"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CPU Optimization" }, "price": "75", "priceCurrency": "USD" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gaming Monitor Tuning" }, "price": "5", "priceCurrency": "USD" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Controller Tuning" }, "price": "20", "priceCurrency": "USD" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Keyboard and Mouse Tuning" }, "price": "10", "priceCurrency": "USD" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Windows Installation with Answer File" }, "price": "25", "priceCurrency": "USD" }
+            ]
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://sigmaperformances.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is it safe to disable Windows Defender and Windows Update?",
+              "acceptedAnswer": { "@type": "Answer", "text": "It is opt-in, reversible, and never done silently. Disabling Defender or Update lowers your protection, so it is recommended only for dedicated gaming or offline machines, or where alternative security is already in place. On work machines, security stays on and we optimize everything else." }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the settings survive Windows updates?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Most survive. Major feature updates can reset some registry values. Every module is documented and can be re-applied; we provide the reverse script for each change." }
+            },
+            {
+              "@type": "Question",
+              "name": "What exactly is guaranteed?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The lowest achievable latency on your hardware, verified against a baseline measurement. FPS gains depend on your components and are never promised. If the before/after report shows no measurable improvement on the agreed metrics, the optimization fee is refunded in full." }
+            },
+            {
+              "@type": "Question",
+              "name": "How does a remote session work?",
+              "acceptedAnswer": { "@type": "Answer", "text": "You connect to a secure remote session (RustDesk or AnyDesk), we take a baseline, apply documented modules, re-measure, and deliver a before/after report. A system restore point and registry export are created before any change. No files are retained after the session." }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to reinstall Windows?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Optimization works on your existing installation. A clean install from an answer file is optional and recommended only when a system has been heavily modified." }
+            },
+            {
+              "@type": "Question",
+              "name": "Which hardware and Windows versions do you support?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 and Windows 11 on desktops and laptops. External monitors, controllers, keyboards and mice on PC or console where the model supports tuning. Internal laptop panels and unsupported peripherals are excluded and confirmed before booking." }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does a session take?",
+              "acceptedAnswer": { "@type": "Answer", "text": "CPU optimization is typically 60–120 minutes including baseline and verification. Display, controller and input tuning is 15–30 minutes each. A clean install is scheduled separately." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you optimize a business with multiple machines?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Repair shops and PC builders can use the partnership track with answer files, Batch and PowerShell tooling for repeatable results across machines." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I pay?",
+              "acceptedAnswer": { "@type": "Answer", "text": "An invoice is issued after the session and the before/after report is delivered. Card, e-transfer or PayPal." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my data private?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Your contact details and hardware information are used only to answer your request. They are not sold or shared. You can request deletion at any time." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <style>
         /* ============================================================
            01 — DESIGN TOKENS
@@ -68,8 +208,34 @@
         }
         img, svg { display: block; max-width: 100%; }
         a { color: inherit; text-decoration: none; }
-        button, select { font: inherit; }
+        button, select, input, textarea { font: inherit; }
         ::selection { background: rgba(201, 168, 76, .25); color: var(--ink); }
+
+        /* ============================================================
+           03 — ACCESSIBILITY
+           ============================================================ */
+        .skip {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 2000;
+            background: var(--gold);
+            color: #0a0c0f;
+            padding: .8rem 1.2rem;
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            border-radius: 0 0 3px 0;
+        }
+        .skip:focus { left: 0; top: 0; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            padding: 0; margin: -1px; overflow: hidden;
+            clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
 
         /* ============================================================
            04 — SCROLL PROGRESS
@@ -186,9 +352,9 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 1.7rem;
             font-family: var(--font-mono);
-            font-size: .7rem;
+            font-size: .68rem;
             letter-spacing: .16em;
             text-transform: uppercase;
         }
@@ -210,7 +376,7 @@
         }
         .nav-links a:hover { color: var(--ink); }
         .nav-links a:hover::after { width: 100%; }
-        .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
 
         .lang { position: relative; font-family: var(--font-mono); font-size: .65rem; }
         .lang select {
@@ -235,6 +401,52 @@
         }
         .lang select:hover, .lang select:focus { border-color: var(--gold); color: var(--ink); }
         .lang select option { background: var(--panel); color: var(--ink); }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--line-2);
+            color: var(--ink-2);
+            width: 38px;
+            height: 38px;
+            border-radius: 3px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            transition: border-color .25s, color .25s;
+        }
+        .menu-btn:hover { border-color: var(--gold); color: var(--ink); }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(7, 9, 12, .98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 5rem var(--pad) 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+            overflow-y: auto;
+        }
+        .mobile-menu[hidden] { display: none; }
+        .mobile-menu a {
+            font-family: var(--font-mono);
+            font-size: .82rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mobile-menu a:hover { color: var(--gold); }
+        .mobile-menu .btn { margin-top: 1.4rem; justify-content: center; }
 
         /* ============================================================
            09 — BUTTONS
@@ -403,6 +615,72 @@
         .story h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 1.8rem; }
         .story p { margin-bottom: 1.2rem; color: var(--ink-2); line-height: 1.85; }
         .story p strong { color: var(--ink); font-weight: 500; }
+
+        /* Founder identity — the personality behind the service */
+        .founder-card {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+            border: 1px solid var(--line-2);
+            border-radius: 6px;
+            padding: 1.2rem;
+            background: rgba(18, 22, 28, .6);
+            margin-bottom: 1.6rem;
+        }
+        .founder-portrait {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: radial-gradient(circle at 50% 35%, rgba(201, 168, 76, .18), rgba(0, 0, 0, .4));
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            color: var(--gold);
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            font-weight: 700;
+            overflow: hidden;
+        }
+        .founder-portrait img { width: 100%; height: 100%; object-fit: cover; }
+        .founder-name {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+        .founder-role {
+            font-family: var(--font-mono);
+            font-size: .56rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin: .35rem 0 .7rem;
+        }
+        .founder-creds {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .35rem;
+        }
+        .founder-creds li {
+            font-size: .78rem;
+            color: var(--muted);
+            line-height: 1.5;
+            padding-left: .9rem;
+            position: relative;
+        }
+        .founder-creds li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: .55em;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
 
         .pull {
             margin-top: 2rem;
@@ -698,6 +976,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: clamp(2rem, 5vw, 4rem);
+            align-items: start;
         }
         .contact-card {
             border: 1px solid var(--line);
@@ -753,39 +1032,6 @@
         .social.copied { border-color: var(--green); color: var(--green); }
         .social.copied i { color: var(--green); }
 
-        .contact-cta {
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            padding: clamp(1.8rem, 4vw, 2.6rem);
-            background: linear-gradient(160deg, rgba(201, 168, 76, .08), rgba(14, 17, 22, .6));
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 1.4rem;
-        }
-        .contact-cta h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
-        .contact-cta p { color: var(--muted); font-size: .92rem; }
-        .response-tag {
-            font-family: var(--font-mono);
-            font-size: .58rem;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--green);
-            display: inline-flex;
-            align-items: center;
-            gap: .5rem;
-        }
-        .response-tag::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 10px rgba(110, 231, 168, .7);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-
         /* ============================================================
            19 — FOOTER
            ============================================================ */
@@ -817,16 +1063,22 @@
             font-size: .9rem;
             color: var(--muted);
         }
-        .footer-links { display: flex; gap: 1.4rem; align-items: center; }
-        .footer-links a {
+        .footer-links { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+        .footer-links a,
+        .footer-links button {
             font-family: var(--font-mono);
             font-size: .6rem;
             letter-spacing: .14em;
             text-transform: uppercase;
             color: var(--dim);
             transition: color .3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
         }
-        .footer-links a:hover { color: var(--gold); }
+        .footer-links a:hover,
+        .footer-links button:hover { color: var(--gold); }
 
         /* ============================================================
            20 — REVEAL
@@ -843,8 +1095,331 @@
         .d4 { transition-delay: .28s; }
 
         /* ============================================================
-           21 — RESPONSIVE
+           22 — PROOF SECTION (measurement methodology)
            ============================================================ */
+        .proof-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 1.2rem;
+        }
+        .proof-card {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 1.7rem;
+            background: rgba(14, 17, 22, .5);
+        }
+        .proof-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: .5rem;
+        }
+        .proof-card > p {
+            font-size: .86rem;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 1.2rem;
+        }
+        .metric-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .1rem;
+        }
+        .metric-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            border-bottom: 1px dashed var(--line);
+            padding: .62rem 0;
+            font-size: .86rem;
+            color: var(--ink-2);
+        }
+        .metric-list li:last-child { border-bottom: none; }
+        .metric-tool {
+            font-family: var(--font-mono);
+            font-size: .58rem;
+            letter-spacing: .08em;
+            color: var(--dim);
+            white-space: nowrap;
+        }
+        .protocol-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: .4rem;
+        }
+        .protocol-list li {
+            display: flex;
+            gap: .8rem;
+            align-items: flex-start;
+            font-size: .86rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+        .protocol-list li span.pnum {
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            color: var(--gold);
+            border: 1px solid rgba(201, 168, 76, .35);
+            border-radius: 2px;
+            padding: .15rem .45rem;
+            flex-shrink: 0;
+            margin-top: .1rem;
+        }
+        .proof-quote {
+            margin-top: 1.4rem;
+            border-top: 1px solid var(--line);
+            padding-top: 1rem;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+           23 — SECURITY ADVISORY
+           ============================================================ */
+        .advisory {
+            border: 1px solid rgba(255, 107, 107, .28);
+            border-left: 2px solid var(--red);
+            border-radius: 0 6px 6px 0;
+            background: linear-gradient(90deg, rgba(255, 107, 107, .06), rgba(14, 17, 22, .3));
+            padding: clamp(1.6rem, 3.5vw, 2.2rem);
+        }
+        .advisory h3 {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            margin-bottom: .8rem;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+        }
+        .advisory h3 i { color: var(--red); font-size: .85em; }
+        .advisory > p {
+            font-size: .88rem;
+            color: var(--ink-2);
+            line-height: 1.8;
+            max-width: 76ch;
+            margin-bottom: 1.2rem;
+        }
+        .advisory-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: .9rem 1.6rem;
+        }
+        .advisory-list li {
+            display: flex;
+            gap: .7rem;
+            align-items: flex-start;
+            font-size: .84rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+        .advisory-list li i {
+            color: var(--red);
+            font-size: .66rem;
+            margin-top: .3rem;
+            flex-shrink: 0;
+        }
+        .advisory-list li strong { color: var(--ink-2); font-weight: 500; }
+
+        /* ============================================================
+           24 — FAQ
+           ============================================================ */
+        .faq { display: flex; flex-direction: column; gap: .6rem; }
+        .faq details {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: rgba(14, 17, 22, .4);
+            transition: border-color .3s ease;
+        }
+        .faq details[open] { border-color: var(--line-2); }
+        .faq summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: .95rem;
+            color: var(--ink);
+            line-height: 1.45;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary i {
+            color: var(--gold);
+            font-size: .68rem;
+            flex-shrink: 0;
+            transition: transform .3s var(--ease);
+        }
+        .faq details[open] summary i { transform: rotate(45deg); }
+        .faq-a {
+            padding: 0 1.25rem 1.15rem;
+            color: var(--muted);
+            font-size: .87rem;
+            line-height: 1.78;
+            max-width: 78ch;
+        }
+        .faq-a strong { color: var(--ink-2); font-weight: 500; }
+
+        /* ============================================================
+           25 — INTAKE FORM
+           ============================================================ */
+        .form { display: flex; flex-direction: column; gap: 1rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .field { display: flex; flex-direction: column; gap: .4rem; }
+        .field label {
+            font-family: var(--font-mono);
+            font-size: .56rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .field input,
+        .field select,
+        .field textarea {
+            background: rgba(0, 0, 0, .32);
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            padding: .72rem .85rem;
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: .9rem;
+            line-height: 1.5;
+            transition: border-color .25s ease;
+            width: 100%;
+        }
+        .field textarea { resize: vertical; min-height: 76px; }
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+        .field input::placeholder,
+        .field textarea::placeholder { color: var(--dim); }
+        .consent {
+            display: flex;
+            gap: .65rem;
+            align-items: flex-start;
+            font-size: .8rem;
+            color: var(--muted);
+            line-height: 1.55;
+            cursor: pointer;
+        }
+        .consent input[type="checkbox"] {
+            margin-top: .22rem;
+            accent-color: var(--gold);
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .consent a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+        .form-actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+        .form-status {
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .04em;
+            color: var(--green);
+            min-height: 1.2em;
+        }
+        .form-status.err { color: var(--red); }
+        .form-note { font-size: .72rem; color: var(--dim); line-height: 1.6; }
+
+        /* ============================================================
+           26 — LEGAL DIALOGS
+           ============================================================ */
+        dialog.dlg {
+            border: 1px solid var(--line-2);
+            border-radius: 8px;
+            background: var(--panel);
+            color: var(--ink-2);
+            max-width: 760px;
+            width: calc(100% - 2rem);
+            padding: 0;
+            box-shadow: 0 40px 120px rgba(0, 0, 0, .7);
+        }
+        dialog.dlg::backdrop {
+            background: rgba(0, 0, 0, .72);
+            backdrop-filter: blur(4px);
+        }
+        .dlg-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.15rem 1.4rem;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            background: var(--panel);
+            border-radius: 8px 8px 0 0;
+        }
+        .dlg-head h3 { font-size: 1.15rem; }
+        .dlg-close {
+            background: none;
+            border: 1px solid var(--line-2);
+            color: var(--muted);
+            width: 34px;
+            height: 34px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: border-color .25s, color .25s;
+        }
+        .dlg-close:hover { border-color: var(--gold); color: var(--ink); }
+        .dlg-body {
+            padding: 1.4rem;
+            max-height: 68vh;
+            overflow: auto;
+        }
+        .dlg-body h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--ink);
+            margin: 1.3rem 0 .5rem;
+        }
+        .dlg-body h4:first-child { margin-top: 0; }
+        .dlg-body p {
+            font-size: .86rem;
+            line-height: 1.78;
+            color: var(--muted);
+            margin-bottom: .8rem;
+        }
+        .dlg-body ul {
+            margin: 0 0 .9rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .35rem;
+        }
+        .dlg-body li {
+            font-size: .86rem;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+        .dlg-body .dlg-updated {
+            font-family: var(--font-mono);
+            font-size: .56rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-top: 1.4rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+        }
+
+        /* ============================================================
+           27 — RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1080px) {
+            .nav-links { display: none; }
+            .menu-btn { display: inline-flex; }
+        }
         @media (max-width: 980px) {
             .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
             .hero-tag { max-width: none; }
@@ -853,19 +1428,23 @@
             .price-grid.opt { grid-template-columns: 1fr; }
             .price-grid.other { grid-template-columns: repeat(2, 1fr); }
             .contact-grid { grid-template-columns: 1fr; }
+            .proof-grid { grid-template-columns: 1fr; }
+            .advisory-list { grid-template-columns: 1fr; }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .stat:nth-child(2) { border-right: none; }
             .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
-            .nav-links { display: none; }
         }
         @media (max-width: 640px) {
             :root { --sec: 4.5rem; }
             .method-grid { grid-template-columns: 1fr; }
             .price-grid.other { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
             .brand-main { font-size: 1.05rem; }
             .nav-right { gap: .6rem; }
             .hero h1 { font-size: 2rem; }
             .footer-inner { flex-direction: column; align-items: flex-start; }
+            .founder-card { flex-direction: column; }
+            .metric-list li { flex-direction: column; align-items: flex-start; gap: .15rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -877,12 +1456,19 @@
             }
             .reveal { opacity: 1; transform: none; }
         }
+
+        @media print {
+            .nav, .scroll-progress, .mobile-menu, .menu-btn { display: none !important; }
+            body { background: #fff; color: #000; }
+        }
     </style>
 </head>
 <body>
 
+    <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
     <!-- ===== SCROLL PROGRESS ===== -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- ===== NAV ===== -->
     <header class="nav">
@@ -891,15 +1477,19 @@
                 <span class="brand-main">SIGMA <em>PERFORMANCES</em></span>
                 <span class="brand-sub" data-i18n="logo.sub">Windows Performance Engineering</span>
             </a>
+
             <nav class="nav-links" aria-label="Primary">
                 <a href="#method" data-i18n="nav.method">Method</a>
                 <a href="#process" data-i18n="nav.process">Process</a>
+                <a href="#proof" data-i18n="nav.proof">Proof</a>
                 <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+                <a href="#faq" data-i18n="nav.faq">FAQ</a>
                 <a href="#contact" data-i18n="nav.contact">Contact</a>
             </nav>
+
             <div class="nav-right">
                 <div class="lang">
-                    <select id="langSelect" aria-label="Language switcher">
+                    <select id="langSelect" aria-label="Language">
                         <option value="en">EN</option>
                         <option value="fr">FR</option>
                     </select>
@@ -908,14 +1498,31 @@
                     <span data-i18n="nav.cta">Book a session</span>
                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </a>
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     </header>
 
-    <main id="top">
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+        <a href="#method" data-i18n="nav.method">Method</a>
+        <a href="#process" data-i18n="nav.process">Process</a>
+        <a href="#proof" data-i18n="nav.proof">Proof</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#contact" class="btn btn-primary">
+            <span data-i18n="nav.cta">Book a session</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    <main id="main">
 
         <!-- ===== HERO ===== -->
-        <section class="hero">
+        <section class="hero" id="top">
             <div class="wrap">
                 <div class="hero-grid">
                     <div class="reveal in">
@@ -953,7 +1560,7 @@
                                     <span data-i18n="hero.panel.3">Every change verified; anything unmeasurable is removed</span>
                                 </li>
                             </ul>
-                            <p class="guarantee-note" data-i18n="hero.panel.note"><strong>FPS gains vary with hardware.</strong> The lowest achievable delay is guaranteed.</p>
+                            <p class="guarantee-note" data-i18n="hero.panel.note"><strong>FPS gains vary with hardware.</strong> The lowest achievable delay is guaranteed — or the fee is refunded.</p>
                         </div>
                     </div>
                 </div>
@@ -991,6 +1598,20 @@
                     <div class="reveal">
                         <span class="eyebrow" data-i18n="story.eyebrow">01 — Origin</span>
                         <h2 data-i18n="story.title">I paid $80. Then $45. Then $15.<br><span class="muted">None of it worked. So I spent five months finding out why.</span></h2>
+
+                        <div class="founder-card">
+                            <div class="founder-portrait" aria-hidden="true">M</div>
+                            <div>
+                                <div class="founder-name" data-i18n="founder.name">Marc</div>
+                                <div class="founder-role" data-i18n="founder.role">Founder &amp; Performance Engineer</div>
+                                <ul class="founder-creds">
+                                    <li data-i18n="founder.c1">5 years testing commercial optimizations</li>
+                                    <li data-i18n="founder.c2">5 months of original research — 90+ CPU parameters tested</li>
+                                    <li data-i18n="founder.c3">You talk to me, not a support queue</li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <div class="pull">
                             <p class="pull-q" data-i18n="story.quote">I'm a gamer myself. I built this on measurements, not promises.</p>
                             <p class="pull-by" data-i18n="story.quote.by">— Founder, Sigma Performances</p>
@@ -1138,11 +1759,84 @@
             </div>
         </section>
 
-        <!-- ===== PRICING ===== -->
-        <section class="sec-pad" id="pricing" style="padding-top:0;">
+        <div class="wrap"><div class="hairline"></div></div>
+
+        <!-- ===== PROOF / MEASUREMENT ===== -->
+        <section class="sec-pad" id="proof">
             <div class="wrap">
                 <div class="sec-head reveal">
-                    <span class="eyebrow" data-i18n="pricing.eyebrow">04 — Services &amp; Pricing</span>
+                    <span class="eyebrow" data-i18n="proof.eyebrow">04 — Proof</span>
+                    <h2 data-i18n="proof.title">Measured, not promised.</h2>
+                    <p data-i18n="proof.sub">We publish methodology, not cherry-picked screenshots. Every session starts with a baseline and ends with a before/after report — the same metrics, the same conditions.</p>
+                </div>
+
+                <div class="proof-grid">
+                    <div class="proof-card reveal">
+                        <h3 data-i18n="proof.deliver.title">What the report measures</h3>
+                        <p data-i18n="proof.deliver.desc">These are the metrics recorded before and after every session. If a change cannot move one of them, it does not stay.</p>
+                        <ul class="metric-list">
+                            <li><span data-i18n="proof.m1">Input latency</span><span class="metric-tool">LatencyMon</span></li>
+                            <li><span data-i18n="proof.m2">Frame-time consistency (1% lows)</span><span class="metric-tool">CapFrameX / PresentMon</span></li>
+                            <li><span data-i18n="proof.m3">DPC latency</span><span class="metric-tool">LatencyMon</span></li>
+                            <li><span data-i18n="proof.m4">Background CPU load</span><span class="metric-tool">Resource Monitor</span></li>
+                            <li><span data-i18n="proof.m5">Boot time</span><span class="metric-tool">Event Viewer / stopwatch</span></li>
+                            <li><span data-i18n="proof.m6">Idle power draw</span><span class="metric-tool">HWiNFO</span></li>
+                        </ul>
+                        <p class="proof-quote" data-i18n="proof.quote">"No report, no charge. The report is the product."</p>
+                    </div>
+
+                    <div class="proof-card reveal d1">
+                        <h3 data-i18n="proof.method.title">The measurement protocol</h3>
+                        <p data-i18n="proof.method.desc">So you can reproduce it yourself — and so nobody can sell you a screenshot.</p>
+                        <ul class="protocol-list">
+                            <li><span class="pnum">01</span><span data-i18n="proof.method.1">Clean boot, same test scene, same driver version. Baseline recorded before touching anything.</span></li>
+                            <li><span class="pnum">02</span><span data-i18n="proof.method.2">Modules applied one at a time, each with a documented reverse. Nothing stacked silently.</span></li>
+                            <li><span class="pnum">03</span><span data-i18n="proof.method.3">Re-measure under identical conditions. Results written into the report, wins and losses included.</span></li>
+                        </ul>
+                        <p class="proof-quote" data-i18n="proof.method.quote">"If the numbers don't move, the change comes out. That is the whole method."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECURITY ADVISORY ===== -->
+        <section class="sec-pad" style="padding-top:0;">
+            <div class="wrap">
+                <div class="advisory reveal">
+                    <h3>
+                        <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                        <span data-i18n="sec.title">Security &amp; stability — what you should know</span>
+                    </h3>
+                    <p data-i18n="sec.sub">Disabling security features is a real trade-off, and pretending otherwise would make us exactly what we criticize. Here is how we handle it.</p>
+                    <ul class="advisory-list">
+                        <li>
+                            <i class="fas fa-circle" aria-hidden="true"></i>
+                            <span data-i18n="sec.1"><strong>Backups first.</strong> A system restore point and a registry export are created before any change.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle" aria-hidden="true"></i>
+                            <span data-i18n="sec.2"><strong>Defender &amp; Update are opt-in.</strong> Reversible, never silent. Recommended only for dedicated gaming or offline machines, or where alternative security is already in place.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle" aria-hidden="true"></i>
+                            <span data-i18n="sec.3"><strong>Work machines keep security on.</strong> On business and productivity PCs we optimize everything else and leave protection intact.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle" aria-hidden="true"></i>
+                            <span data-i18n="sec.4"><strong>Full rollback.</strong> Every module has a documented reverse. Nothing is one-way.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap"><div class="hairline"></div></div>
+
+        <!-- ===== PRICING ===== -->
+        <section class="sec-pad" id="pricing">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="eyebrow" data-i18n="pricing.eyebrow">05 — Services &amp; Pricing</span>
                     <h2 data-i18n="pricing.title">Transparent pricing.<br><span class="muted">No bundles, no upsells.</span></h2>
                 </div>
 
@@ -1208,7 +1902,7 @@
                     </div>
                     <p class="pricing-note reveal">
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
-                        <span data-i18n="pricing.fps.note">FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible — anyone selling that is selling a myth. The lowest achievable delay is guaranteed.</span>
+                        <span data-i18n="pricing.fps.note">FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible — anyone selling that is selling a myth. The lowest achievable delay is guaranteed. Prices in USD; invoiced after the before/after report is delivered.</span>
                     </p>
                 </div>
 
@@ -1273,6 +1967,60 @@
             </div>
         </section>
 
+        <!-- ===== FAQ ===== -->
+        <section class="sec-pad" id="faq" style="padding-top:0;">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="eyebrow" data-i18n="faq.eyebrow">06 — Questions</span>
+                    <h2 data-i18n="faq.title">The questions worth asking.</h2>
+                    <p data-i18n="faq.sub">Straight answers — including the ones that cost us sales.</p>
+                </div>
+
+                <div class="faq reveal">
+                    <details>
+                        <summary><span data-i18n="faq.q1">Is it safe to disable Windows Defender and Windows Update?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a1">It is opt-in, reversible, and never done silently. Disabling Defender or Update lowers your protection, so it is recommended only for dedicated gaming or offline machines, or where alternative security is already in place. On work machines, security stays on and we optimize everything else. A restore point and registry export are created before any change.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q2">Will the settings survive Windows updates?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a2">Most survive. Major feature updates can reset some registry values. Every module is documented and can be re-applied; we provide the reverse script for each change so nothing is one-way.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q3">What exactly is guaranteed?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a3">The lowest achievable latency on your hardware, verified against a baseline measurement. FPS gains depend on your components and are never promised. If the before/after report shows no measurable improvement on the agreed metrics, the optimization fee is refunded in full.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q4">How does a remote session work?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a4">You connect to a secure remote session (RustDesk or AnyDesk). We take a baseline, apply documented modules, re-measure, and deliver a before/after report. No files are retained after the session.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q5">Do I need to reinstall Windows?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a5">No. Optimization works on your existing installation. A clean install from an answer file is optional and recommended only when a system has been heavily modified.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q6">Which hardware and Windows versions do you support?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a6">Windows 10 and Windows 11 on desktops and laptops. External monitors, controllers, keyboards and mice on PC or console where the model supports tuning. Internal laptop panels and unsupported peripherals are excluded and confirmed before booking.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q7">How long does a session take?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a7">CPU optimization is typically 60–120 minutes including baseline and verification. Display, controller and input tuning is 15–30 minutes each. A clean install is scheduled separately.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q8">Can you optimize a business with multiple machines?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a8">Yes. Repair shops and PC builders can use the partnership track with answer files, Batch and PowerShell tooling for repeatable results across machines.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q9">How do I pay?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a9">An invoice is issued after the session and the before/after report is delivered. Card, e-transfer or PayPal.</div>
+                    </details>
+                    <details>
+                        <summary><span data-i18n="faq.q10">Is my data private?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <div class="faq-a" data-i18n="faq.a10">Your contact details and hardware information are used only to answer your request. They are not sold or shared. You can request deletion at any time.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
         <!-- ===== PARTNERSHIP ===== -->
         <section class="sec-pad" style="padding-top:0;">
             <div class="wrap">
@@ -1289,12 +2037,13 @@
         <section class="sec-pad" id="contact">
             <div class="wrap">
                 <div class="sec-head reveal">
-                    <span class="eyebrow" data-i18n="contact.eyebrow">05 — Contact</span>
+                    <span class="eyebrow" data-i18n="contact.eyebrow">07 — Contact</span>
                     <h2 data-i18n="contact.title">Let's measure your machine.</h2>
                     <p data-i18n="contact.sub">One conversation. No pressure, no packages, no script.</p>
                 </div>
 
                 <div class="contact-grid">
+                    <!-- Direct details + form -->
                     <div class="contact-card reveal">
                         <div class="contact-row">
                             <div class="contact-ico"><i class="fas fa-envelope" aria-hidden="true"></i></div>
@@ -1318,7 +2067,15 @@
                             <div class="contact-ico"><i class="fas fa-map-pin" aria-hidden="true"></i></div>
                             <div>
                                 <span class="contact-k" data-i18n="contact.k.location">Location</span>
-                                <span class="contact-v" data-i18n="contact.location">Ottawa, ON · Global reach</span>
+                                <span class="contact-v" data-i18n="contact.location">Ottawa, ON · Remote worldwide</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-ico"><i class="fas fa-clock" aria-hidden="true"></i></div>
+                            <div>
+                                <span class="contact-k" data-i18n="contact.k.hours">Hours</span>
+                                <span class="contact-v" data-i18n="contact.hours">Mon–Sat · 09:00–21:00 ET</span>
                             </div>
                         </div>
 
@@ -1341,16 +2098,70 @@
                         </div>
                     </div>
 
+                    <!-- Intake form -->
                     <div class="contact-cta reveal d1">
                         <span class="response-tag" data-i18n="contact.response">We respond within 12 hours</span>
                         <h3 data-i18n="contact.cta.title">Tell us what your machine is doing — and what it should be doing.</h3>
                         <p data-i18n="contact.cta.sub">Send your hardware, your symptoms, and what you've already tried. You'll get a straight answer — even if the answer is "this won't help you."</p>
-                        <div>
-                            <a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry" class="btn btn-primary">
-                                <span data-i18n="contact.cta.btn">Start the conversation</span>
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                        </div>
+
+                        <form class="form" id="intakeForm" novalidate>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="f-name" data-i18n="contact.form.name">Name</label>
+                                    <input id="f-name" name="name" type="text" autocomplete="name" required />
+                                </div>
+                                <div class="field">
+                                    <label for="f-email" data-i18n="contact.form.email">Email</label>
+                                    <input id="f-email" name="email" type="email" autocomplete="email" required />
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="f-device" data-i18n="contact.form.device">CPU / GPU / RAM / Windows version</label>
+                                <input id="f-device" name="device" type="text" required />
+                            </div>
+
+                            <div class="field">
+                                <label for="f-service" data-i18n="contact.form.service">Service</label>
+                                <select id="f-service" name="service">
+                                    <option value="CPU Optimization — $75" data-i18n="contact.form.svc.cpu">CPU Optimization — $75</option>
+                                    <option value="Gaming Monitor — $5" data-i18n="contact.form.svc.monitor">Gaming Monitor — $5</option>
+                                    <option value="Controller — $20" data-i18n="contact.form.svc.controller">Controller — $20</option>
+                                    <option value="Keyboard &amp; Mouse — $10" data-i18n="contact.form.svc.keyboard">Keyboard &amp; Mouse — $10</option>
+                                    <option value="Windows Install (Answer File) — $25" data-i18n="contact.form.svc.install">Windows Install (Answer File) — $25</option>
+                                    <option value="Partnership / multiple machines" data-i18n="contact.form.svc.partner">Partnership / multiple machines</option>
+                                    <option value="Not sure yet" data-i18n="contact.form.svc.unsure">Not sure yet</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="f-goal" data-i18n="contact.form.goal">What should the machine do better?</label>
+                                <textarea id="f-goal" name="goal" rows="3" required></textarea>
+                            </div>
+
+                            <div class="field">
+                                <label for="f-tried" data-i18n="contact.form.tried">What have you already tried?</label>
+                                <textarea id="f-tried" name="tried" rows="2"></textarea>
+                            </div>
+
+                            <label class="consent">
+                                <input type="checkbox" id="f-consent" required />
+                                <span data-i18n="contact.form.consent">I agree to the Privacy Policy and to being contacted about this request.</span>
+                            </label>
+
+                            <div class="form-actions">
+                                <button class="btn btn-primary" type="submit">
+                                    <span data-i18n="contact.form.submit">Send request</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <button class="btn btn-ghost" type="button" id="copyDetails">
+                                    <span data-i18n="contact.form.copy">Copy details</span>
+                                </button>
+                            </div>
+
+                            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                            <p class="form-note" data-i18n="contact.form.note">No account, no newsletter. Your details are used only to answer this request.</p>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -1368,9 +2179,72 @@
                 <a href="#process" data-i18n="footer.process">Process</a>
                 <a href="#pricing" data-i18n="footer.pricing">Pricing</a>
                 <a href="#contact" data-i18n="footer.contact">Contact</a>
+                <button type="button" data-dialog="dlgPrivacy" data-i18n="footer.privacy">Privacy</button>
+                <button type="button" data-dialog="dlgTerms" data-i18n="footer.terms">Terms</button>
+                <button type="button" data-dialog="dlgRefund" data-i18n="footer.refund">Refund policy</button>
             </span>
         </div>
     </footer>
+
+    <!-- ===== LEGAL DIALOGS ===== -->
+    <dialog class="dlg" id="dlgPrivacy" aria-labelledby="dlgPrivacyTitle">
+        <div class="dlg-head">
+            <h3 id="dlgPrivacyTitle" data-i18n="legal.privacy.title">Privacy Policy</h3>
+            <button class="dlg-close" type="button" data-close aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="dlg-body">
+            <p data-i18n="legal.privacy.p1">We collect only what is needed to answer your request: your name, email address, hardware details, and the description of the issue you send us.</p>
+            <p data-i18n="legal.privacy.p2">Your information is used to reply to you, prepare a session, and issue an invoice. It is never sold, rented, or shared with advertisers.</p>
+            <p data-i18n="legal.privacy.p3">Remote sessions are used only to perform the agreed work. No personal files are copied or retained after the session ends.</p>
+            <p data-i18n="legal.privacy.p4">You may request access to, correction of, or deletion of your data at any time by emailing sigmaperformances.tech@gmail.com. Requests are handled within 30 days.</p>
+            <p data-i18n="legal.privacy.p5">This site does not use advertising cookies. If privacy-friendly analytics are added, they will be disclosed here.</p>
+            <p class="dlg-updated" data-i18n="legal.updated">Last updated: January 2026</p>
+        </div>
+    </dialog>
+
+    <dialog class="dlg" id="dlgTerms" aria-labelledby="dlgTermsTitle">
+        <div class="dlg-head">
+            <h3 id="dlgTermsTitle" data-i18n="legal.terms.title">Terms of Service</h3>
+            <button class="dlg-close" type="button" data-close aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="dlg-body">
+            <h4 data-i18n="legal.terms.h1">The service</h4>
+            <p data-i18n="legal.terms.p1">Sigma Performances provides remote and in-person Windows performance tuning, installation, and related configuration services. The scope of each session is agreed in writing before work begins.</p>
+            <h4 data-i18n="legal.terms.h2">What is not promised</h4>
+            <p data-i18n="legal.terms.p2">FPS gains depend on hardware and are never guaranteed. The guaranteed outcome is the lowest achievable latency on your hardware, verified against a baseline measurement.</p>
+            <h4 data-i18n="legal.terms.h3">Your responsibilities</h4>
+            <ul>
+                <li data-i18n="legal.terms.l1">You are responsible for backing up important data before any session.</li>
+                <li data-i18n="legal.terms.l2">You must have the legal right to modify the machine and its software.</li>
+                <li data-i18n="legal.terms.l3">Disabling security features is opt-in and requires your explicit consent.</li>
+            </ul>
+            <h4 data-i18n="legal.terms.h4">Liability</h4>
+            <p data-i18n="legal.terms.p3">Our liability is limited to the amount paid for the session. We are not liable for data loss, hardware failure, or third-party software behaviour beyond our control.</p>
+            <h4 data-i18n="legal.terms.h5">Governing law</h4>
+            <p data-i18n="legal.terms.p4">These terms are governed by the laws of the Province of Ontario, Canada.</p>
+            <p class="dlg-updated" data-i18n="legal.updated">Last updated: January 2026</p>
+        </div>
+    </dialog>
+
+    <dialog class="dlg" id="dlgRefund" aria-labelledby="dlgRefundTitle">
+        <div class="dlg-head">
+            <h3 id="dlgRefundTitle" data-i18n="legal.refund.title">Refund &amp; Guarantee Policy</h3>
+            <button class="dlg-close" type="button" data-close aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="dlg-body">
+            <h4 data-i18n="legal.refund.h1">The guarantee</h4>
+            <p data-i18n="legal.refund.p1">Every optimization session includes a before/after measurement report. If the report shows no measurable improvement on the agreed metrics, the optimization fee is refunded in full.</p>
+            <h4 data-i18n="legal.refund.h2">How it works</h4>
+            <ul>
+                <li data-i18n="legal.refund.l1">Metrics are agreed before the session begins.</li>
+                <li data-i18n="legal.refund.l2">Baseline and final measurements are taken under the same conditions.</li>
+                <li data-i18n="legal.refund.l3">If the agreed metric does not move, you request a refund within 14 days of the report.</li>
+            </ul>
+            <h4 data-i18n="legal.refund.h3">What is excluded</h4>
+            <p data-i18n="legal.refund.p2">FPS gains are not covered, because they depend on hardware. Sessions where the agreed scope was changed mid-session, or where the machine was modified by a third party afterwards, are also excluded.</p>
+            <p class="dlg-updated" data-i18n="legal.updated">Last updated: January 2026</p>
+        </div>
+    </dialog>
 
     <script>
         // ============================================================
@@ -1464,7 +2338,7 @@
         })();
 
         // ============================================================
-        // 04 — COPY-TO-CLIPBOARD SOCIALS
+        // 04 — COPY-TO-CLIPBOARD
         // ============================================================
         (function initCopy() {
             document.querySelectorAll('[data-copy]').forEach(function(btn) {
@@ -1503,14 +2377,134 @@
         })();
 
         // ============================================================
-        // 05 — I18N
+        // 05 — MOBILE MENU
+        // ============================================================
+        (function initMenu() {
+            const btn = document.getElementById('menuBtn');
+            const menu = document.getElementById('mobileMenu');
+            if (!btn || !menu) return;
+
+            function setOpen(open) {
+                btn.setAttribute('aria-expanded', String(open));
+                menu.hidden = !open;
+                btn.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
+                document.body.style.overflow = open ? 'hidden' : '';
+            }
+
+            btn.addEventListener('click', function() {
+                setOpen(menu.hidden);
+            });
+
+            menu.querySelectorAll('a').forEach(function(a) {
+                a.addEventListener('click', function() { setOpen(false); });
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+            });
+        })();
+
+        // ============================================================
+        // 06 — LEGAL DIALOGS
+        // ============================================================
+        (function initDialogs() {
+            document.querySelectorAll('[data-dialog]').forEach(function(trigger) {
+                trigger.addEventListener('click', function() {
+                    const dlg = document.getElementById(trigger.getAttribute('data-dialog'));
+                    if (dlg && typeof dlg.showModal === 'function') {
+                        dlg.showModal();
+                    }
+                });
+            });
+
+            document.querySelectorAll('dialog.dlg').forEach(function(dlg) {
+                dlg.addEventListener('click', function(e) {
+                    if (e.target === dlg) dlg.close();
+                });
+                dlg.querySelectorAll('[data-close]').forEach(function(btn) {
+                    btn.addEventListener('click', function() { dlg.close(); });
+                });
+            });
+        })();
+
+        // ============================================================
+        // 07 — INTAKE FORM (mailto + copy fallback, no backend)
+        // ============================================================
+        (function initForm() {
+            const form = document.getElementById('intakeForm');
+            if (!form) return;
+
+            const status = document.getElementById('formStatus');
+            const copyBtn = document.getElementById('copyDetails');
+            const TO = 'sigmaperformances.tech@gmail.com';
+
+            function value(id) {
+                const el = document.getElementById(id);
+                return el ? el.value.trim() : '';
+            }
+
+            function buildMessage() {
+                return [
+                    'Name: ' + value('f-name'),
+                    'Email: ' + value('f-email'),
+                    'Device: ' + value('f-device'),
+                    'Service: ' + value('f-service'),
+                    '',
+                    'Goal / symptoms:',
+                    value('f-goal'),
+                    '',
+                    'Already tried:',
+                    value('f-tried') || '—'
+                ].join('\n');
+            }
+
+            function setStatus(msg, isErr) {
+                status.textContent = msg;
+                status.classList.toggle('err', !!isErr);
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    setStatus(getTranslation('contact.form.status.err'), true);
+                    return;
+                }
+
+                const subject = encodeURIComponent('PC Optimization Inquiry — ' + value('f-service'));
+                const body = encodeURIComponent(buildMessage());
+                window.location.href = 'mailto:' + TO + '?subject=' + subject + '&body=' + body;
+
+                setStatus(getTranslation('contact.form.status.ok'), false);
+            });
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function() {
+                    const text = buildMessage();
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(function() {
+                            setStatus(getTranslation('contact.form.status.copied'), false);
+                        }).catch(function() {
+                            setStatus(getTranslation('contact.form.status.err'), true);
+                        });
+                    }
+                });
+            }
+        })();
+
+        // ============================================================
+        // 08 — I18N
         // ============================================================
         const TRANSLATIONS = {
             en: {
+                'a11y.skip': 'Skip to content',
                 'logo.sub': 'Windows Performance Engineering',
                 'nav.method': 'Method',
                 'nav.process': 'Process',
+                'nav.proof': 'Proof',
                 'nav.pricing': 'Pricing',
+                'nav.faq': 'FAQ',
                 'nav.contact': 'Contact',
                 'nav.cta': 'Book a session',
 
@@ -1519,12 +2513,11 @@
                 'hero.tagline': 'Five years testing what the market sells. Five months of day-and-night original research. More than 90 CPU parameters tested one by one — 50 kept, because the rest caused problems. No aim tweaks. No ping myths. No unverified advice — only what the machine can actually prove. FPS gains depend on your PC; the lowest achievable delay is guaranteed.',
                 'hero.btn.primary': 'Book a session',
                 'hero.btn.secondary': 'See pricing',
-
                 'hero.panel.title': 'What we guarantee',
                 'hero.panel.1': 'The lowest achievable input and display latency',
                 'hero.panel.2': 'FPS gains depend on your PC — measured, never promised',
                 'hero.panel.3': 'Every change verified; anything unmeasurable is removed',
-                'hero.panel.note': '<strong>FPS gains vary with hardware.</strong> The lowest achievable delay is guaranteed.',
+                'hero.panel.note': '<strong>FPS gains vary with hardware.</strong> The lowest achievable delay is guaranteed — or the fee is refunded.',
 
                 'stats.1': 'CPU parameters tested',
                 'stats.2': 'CPU parameters retained',
@@ -1539,6 +2532,12 @@
                 'story.p2': 'I started reasoning about what actually causes performance issues, and landed on one idea: everything works through the CPU. I expanded the power plan settings with a command and found what most people never see — the CPU exposes an insane number of tunable parameters in the Windows registry. I tested every one of them. I kept 50. The rest caused problems.',
                 'story.p3': "Task Manager doesn't show everything. So I classified what genuinely consumes CPU resources — starting with all the scanning: Windows Defender, Windows Update, and what hurts older machines like SysMain/Superfetch — then the smaller consumers. The debloat pass removes what keeps running in the background; on older devices, that's what keeps them running well.",
                 'story.p4': 'Add the logic of how each tool is used to tune displays, controllers, mice and keyboards — and all of it took five months of day-and-night work. Not because I had to. Because I was sick of seeing lies everywhere.',
+
+                'founder.name': 'Marc',
+                'founder.role': 'Founder & Performance Engineer',
+                'founder.c1': '5 years testing commercial optimizations',
+                'founder.c2': '5 months of original research — 90+ CPU parameters tested',
+                'founder.c3': 'You talk to me, not a support queue',
 
                 'pills.label': "What we don't sell",
                 'pill.1': 'Aim tweaks',
@@ -1597,13 +2596,39 @@
                 'process.s2.l3': 'Notifications & suggestions',
                 'process.s2.l4': 'AI removal — Copilot, Recall, browser & Office AI',
                 'process.s2.note': 'Inspired by public GitHub projects. Credited. No charge.',
-                'process.titus.note': '<strong>Chris Titus Tool — free.</strong> Used for things like disabling Reserved Storage. His tool is free, so it isn\'t billed either — only my own work is.',
+                'process.titus.note': "<strong>Chris Titus Tool — free.</strong> Used for things like disabling Reserved Storage. His tool is free, so it isn't billed either — only my own work is.",
 
-                'pricing.eyebrow': '04 — Services & Pricing',
+                'proof.eyebrow': '04 — Proof',
+                'proof.title': 'Measured, not promised.',
+                'proof.sub': 'We publish methodology, not cherry-picked screenshots. Every session starts with a baseline and ends with a before/after report — the same metrics, the same conditions.',
+                'proof.deliver.title': 'What the report measures',
+                'proof.deliver.desc': 'These are the metrics recorded before and after every session. If a change cannot move one of them, it does not stay.',
+                'proof.m1': 'Input latency',
+                'proof.m2': 'Frame-time consistency (1% lows)',
+                'proof.m3': 'DPC latency',
+                'proof.m4': 'Background CPU load',
+                'proof.m5': 'Boot time',
+                'proof.m6': 'Idle power draw',
+                'proof.quote': '"No report, no charge. The report is the product."',
+                'proof.method.title': 'The measurement protocol',
+                'proof.method.desc': 'So you can reproduce it yourself — and so nobody can sell you a screenshot.',
+                'proof.method.1': 'Clean boot, same test scene, same driver version. Baseline recorded before touching anything.',
+                'proof.method.2': 'Modules applied one at a time, each with a documented reverse. Nothing stacked silently.',
+                'proof.method.3': 'Re-measure under identical conditions. Results written into the report, wins and losses included.',
+                'proof.method.quote': '"If the numbers don\'t move, the change comes out. That is the whole method."',
+
+                'sec.title': 'Security & stability — what you should know',
+                'sec.sub': 'Disabling security features is a real trade-off, and pretending otherwise would make us exactly what we criticize. Here is how we handle it.',
+                'sec.1': '<strong>Backups first.</strong> A system restore point and a registry export are created before any change.',
+                'sec.2': '<strong>Defender & Update are opt-in.</strong> Reversible, never silent. Recommended only for dedicated gaming or offline machines, or where alternative security is already in place.',
+                'sec.3': '<strong>Work machines keep security on.</strong> On business and productivity PCs we optimize everything else and leave protection intact.',
+                'sec.4': '<strong>Full rollback.</strong> Every module has a documented reverse. Nothing is one-way.',
+
+                'pricing.eyebrow': '05 — Services & Pricing',
                 'pricing.title': 'Transparent pricing.<br><span class="muted">No bundles, no upsells.</span>',
                 'pricing.group.opt': 'Optimization',
                 'pricing.group.other': 'Additional Services',
-                'pricing.fps.note': "FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible — anyone selling that is selling a myth. The lowest achievable delay is guaranteed.",
+                'pricing.fps.note': "FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible — anyone selling that is selling a myth. The lowest achievable delay is guaranteed. Prices in USD; invoiced after the before/after report is delivered.",
 
                 's.cpu.tag': 'Flagship',
                 's.cpu.price': '$75',
@@ -1647,35 +2672,118 @@
                 's.fortnite.title': 'Fortnite Montages',
                 's.fortnite.desc': 'Edited gameplay montages — scope and length determine the final price.',
 
+                'faq.eyebrow': '06 — Questions',
+                'faq.title': 'The questions worth asking.',
+                'faq.sub': 'Straight answers — including the ones that cost us sales.',
+                'faq.q1': 'Is it safe to disable Windows Defender and Windows Update?',
+                'faq.a1': 'It is opt-in, reversible, and never done silently. Disabling Defender or Update lowers your protection, so it is recommended only for dedicated gaming or offline machines, or where alternative security is already in place. On work machines, security stays on and we optimize everything else. A restore point and registry export are created before any change.',
+                'faq.q2': 'Will the settings survive Windows updates?',
+                'faq.a2': 'Most survive. Major feature updates can reset some registry values. Every module is documented and can be re-applied; we provide the reverse script for each change so nothing is one-way.',
+                'faq.q3': 'What exactly is guaranteed?',
+                'faq.a3': 'The lowest achievable latency on your hardware, verified against a baseline measurement. FPS gains depend on your components and are never promised. If the before/after report shows no measurable improvement on the agreed metrics, the optimization fee is refunded in full.',
+                'faq.q4': 'How does a remote session work?',
+                'faq.a4': 'You connect to a secure remote session (RustDesk or AnyDesk). We take a baseline, apply documented modules, re-measure, and deliver a before/after report. No files are retained after the session.',
+                'faq.q5': 'Do I need to reinstall Windows?',
+                'faq.a5': 'No. Optimization works on your existing installation. A clean install from an answer file is optional and recommended only when a system has been heavily modified.',
+                'faq.q6': 'Which hardware and Windows versions do you support?',
+                'faq.a6': 'Windows 10 and Windows 11 on desktops and laptops. External monitors, controllers, keyboards and mice on PC or console where the model supports tuning. Internal laptop panels and unsupported peripherals are excluded and confirmed before booking.',
+                'faq.q7': 'How long does a session take?',
+                'faq.a7': 'CPU optimization is typically 60–120 minutes including baseline and verification. Display, controller and input tuning is 15–30 minutes each. A clean install is scheduled separately.',
+                'faq.q8': 'Can you optimize a business with multiple machines?',
+                'faq.a8': 'Yes. Repair shops and PC builders can use the partnership track with answer files, Batch and PowerShell tooling for repeatable results across machines.',
+                'faq.q9': 'How do I pay?',
+                'faq.a9': 'An invoice is issued after the session and the before/after report is delivered. Card, e-transfer or PayPal.',
+                'faq.q10': 'Is my data private?',
+                'faq.a10': 'Your contact details and hardware information are used only to answer your request. They are not sold or shared. You can request deletion at any time.',
+
                 'partner.title': 'Partnership with repair shops & PC builders',
                 'partner.text': "We're open to help repair shops and PC builders deliver professional Windows optimization using <span class=\"gold-accent\">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance — stable, repeatable, and fast.",
 
-                'contact.eyebrow': '05 — Contact',
+                'contact.eyebrow': '07 — Contact',
                 'contact.title': "Let's measure your machine.",
                 'contact.sub': 'One conversation. No pressure, no packages, no script.',
                 'contact.k.email': 'Email',
                 'contact.k.web': 'Website',
                 'contact.k.location': 'Location',
+                'contact.k.hours': 'Hours',
                 'contact.k.socials': 'Socials — tap to copy',
-                'contact.location': 'Ottawa, ON · Global reach',
+                'contact.location': 'Ottawa, ON · Remote worldwide',
+                'contact.hours': 'Mon–Sat · 09:00–21:00 ET',
                 'contact.response': 'We respond within 12 hours',
                 'contact.cta.title': "Tell us what your machine is doing — and what it should be doing.",
                 'contact.cta.sub': 'Send your hardware, your symptoms, and what you\'ve already tried. You\'ll get a straight answer — even if the answer is "this won\'t help you."',
                 'contact.cta.btn': 'Start the conversation',
+
+                'contact.form.name': 'Name',
+                'contact.form.email': 'Email',
+                'contact.form.device': 'CPU / GPU / RAM / Windows version',
+                'contact.form.service': 'Service',
+                'contact.form.svc.cpu': 'CPU Optimization — $75',
+                'contact.form.svc.monitor': 'Gaming Monitor — $5',
+                'contact.form.svc.controller': 'Controller — $20',
+                'contact.form.svc.keyboard': 'Keyboard & Mouse — $10',
+                'contact.form.svc.install': 'Windows Install (Answer File) — $25',
+                'contact.form.svc.partner': 'Partnership / multiple machines',
+                'contact.form.svc.unsure': 'Not sure yet',
+                'contact.form.goal': 'What should the machine do better?',
+                'contact.form.tried': 'What have you already tried?',
+                'contact.form.consent': 'I agree to the Privacy Policy and to being contacted about this request.',
+                'contact.form.submit': 'Send request',
+                'contact.form.copy': 'Copy details',
+                'contact.form.note': 'No account, no newsletter. Your details are used only to answer this request.',
+                'contact.form.status.ok': 'Your email client should open with the request prepared.',
+                'contact.form.status.err': 'Please complete the required fields.',
+                'contact.form.status.copied': 'Details copied to clipboard.',
 
                 'footer.copy': '© 2026 Sigma Performances · Windows Performance Engineering',
                 'footer.tag': 'Measured, not guessed.',
                 'footer.method': 'Method',
                 'footer.process': 'Process',
                 'footer.pricing': 'Pricing',
-                'footer.contact': 'Contact'
+                'footer.contact': 'Contact',
+                'footer.privacy': 'Privacy',
+                'footer.terms': 'Terms',
+                'footer.refund': 'Refund policy',
+
+                'legal.updated': 'Last updated: January 2026',
+                'legal.privacy.title': 'Privacy Policy',
+                'legal.privacy.p1': 'We collect only what is needed to answer your request: your name, email address, hardware details, and the description of the issue you send us.',
+                'legal.privacy.p2': 'Your information is used to reply to you, prepare a session, and issue an invoice. It is never sold, rented, or shared with advertisers.',
+                'legal.privacy.p3': 'Remote sessions are used only to perform the agreed work. No personal files are copied or retained after the session ends.',
+                'legal.privacy.p4': 'You may request access to, correction of, or deletion of your data at any time by emailing sigmaperformances.tech@gmail.com. Requests are handled within 30 days.',
+                'legal.privacy.p5': 'This site does not use advertising cookies. If privacy-friendly analytics are added, they will be disclosed here.',
+                'legal.terms.title': 'Terms of Service',
+                'legal.terms.h1': 'The service',
+                'legal.terms.p1': 'Sigma Performances provides remote and in-person Windows performance tuning, installation, and related configuration services. The scope of each session is agreed in writing before work begins.',
+                'legal.terms.h2': 'What is not promised',
+                'legal.terms.p2': 'FPS gains depend on hardware and are never guaranteed. The guaranteed outcome is the lowest achievable latency on your hardware, verified against a baseline measurement.',
+                'legal.terms.h3': 'Your responsibilities',
+                'legal.terms.l1': 'You are responsible for backing up important data before any session.',
+                'legal.terms.l2': 'You must have the legal right to modify the machine and its software.',
+                'legal.terms.l3': 'Disabling security features is opt-in and requires your explicit consent.',
+                'legal.terms.h4': 'Liability',
+                'legal.terms.p3': 'Our liability is limited to the amount paid for the session. We are not liable for data loss, hardware failure, or third-party software behaviour beyond our control.',
+                'legal.terms.h5': 'Governing law',
+                'legal.terms.p4': 'These terms are governed by the laws of the Province of Ontario, Canada.',
+                'legal.refund.title': 'Refund & Guarantee Policy',
+                'legal.refund.h1': 'The guarantee',
+                'legal.refund.p1': 'Every optimization session includes a before/after measurement report. If the report shows no measurable improvement on the agreed metrics, the optimization fee is refunded in full.',
+                'legal.refund.h2': 'How it works',
+                'legal.refund.l1': 'Metrics are agreed before the session begins.',
+                'legal.refund.l2': 'Baseline and final measurements are taken under the same conditions.',
+                'legal.refund.l3': 'If the agreed metric does not move, you request a refund within 14 days of the report.',
+                'legal.refund.h3': 'What is excluded',
+                'legal.refund.p2': 'FPS gains are not covered, because they depend on hardware. Sessions where the agreed scope was changed mid-session, or where the machine was modified by a third party afterwards, are also excluded.'
             },
 
             fr: {
+                'a11y.skip': 'Aller au contenu',
                 'logo.sub': 'Ingénierie de performance Windows',
                 'nav.method': 'Méthode',
                 'nav.process': 'Processus',
+                'nav.proof': 'Preuves',
                 'nav.pricing': 'Tarifs',
+                'nav.faq': 'FAQ',
                 'nav.contact': 'Contact',
                 'nav.cta': 'Réserver une session',
 
@@ -1684,12 +2792,11 @@
                 'hero.tagline': "Cinq ans passés à tester ce que vend le marché. Cinq mois de recherche originale, jour et nuit. Plus de 90 paramètres CPU testés un par un — 50 conservés, car les autres causaient des problèmes. Aucun aim tweak. Aucun mythe de ping. Aucun conseil non vérifié — uniquement ce que la machine peut réellement prouver. Les gains de FPS dépendent de votre PC ; la latence la plus basse possible est garantie.",
                 'hero.btn.primary': 'Réserver une session',
                 'hero.btn.secondary': 'Voir les tarifs',
-
                 'hero.panel.title': 'Ce que nous garantissons',
                 'hero.panel.1': "La latence d'entrée et d'affichage la plus basse possible",
                 'hero.panel.2': 'Les gains de FPS dépendent de votre PC — mesurés, jamais promis',
                 'hero.panel.3': "Chaque changement est vérifié ; tout ce qui n'est pas mesurable est retiré",
-                'hero.panel.note': '<strong>Les gains de FPS varient selon le matériel.</strong> La latence la plus basse possible est garantie.',
+                'hero.panel.note': '<strong>Les gains de FPS varient selon le matériel.</strong> La latence la plus basse possible est garantie — ou les frais sont remboursés.',
 
                 'stats.1': 'Paramètres CPU testés',
                 'stats.2': 'Paramètres CPU conservés',
@@ -1704,6 +2811,12 @@
                 'story.p2': "J'ai commencé à raisonner sur ce qui cause réellement les problèmes de performance, et je suis arrivé à une idée : tout passe par le CPU. J'ai étendu les paramètres du mode d'alimentation avec une commande et j'ai découvert ce que la plupart des gens ne voient jamais — le CPU expose un nombre insensé de paramètres réglables dans le registre Windows. Je les ai tous testés. J'en ai conservé 50. Les autres causaient des problèmes.",
                 'story.p3': "Le Gestionnaire des tâches ne montre pas tout. J'ai donc classé ce qui consomme réellement des ressources CPU — en commençant par tous les scans : Windows Defender, Windows Update, et ce qui pénalise les machines plus anciennes comme SysMain/Superfetch — puis les consommateurs plus légers. La passe de débloat retire ce qui continue de tourner en arrière-plan ; sur les appareils plus anciens, c'est ce qui les maintient performants.",
                 'story.p4': "Ajoutez la logique d'utilisation de chaque outil pour régler écrans, manettes, souris et claviers — et tout cela a pris cinq mois de travail jour et nuit. Pas parce que je le devais. Parce que j'en avais marre de voir des mensonges partout.",
+
+                'founder.name': 'Marc',
+                'founder.role': 'Fondateur et ingénieur de performance',
+                'founder.c1': '5 ans à tester les optimisations commerciales',
+                'founder.c2': '5 mois de recherche originale — 90+ paramètres CPU testés',
+                'founder.c3': 'Vous parlez à moi, pas à une file de support',
 
                 'pills.label': 'Ce que nous ne vendons pas',
                 'pill.1': 'Aim tweaks',
@@ -1764,11 +2877,37 @@
                 'process.s2.note': 'Inspiré de projets GitHub publics. Crédité. Aucun frais.',
                 'process.titus.note': "<strong>Outil Chris Titus — gratuit.</strong> Utilisé pour des choses comme désactiver le stockage réservé. Son outil est gratuit, donc il n'est pas facturé non plus — seul mon propre travail l'est.",
 
-                'pricing.eyebrow': '04 — Services et tarifs',
+                'proof.eyebrow': '04 — Preuves',
+                'proof.title': 'Mesuré, pas promis.',
+                'proof.sub': "Nous publions la méthodologie, pas des captures d'écran triées sur le volet. Chaque session commence par une base de référence et se termine par un rapport avant/après — mêmes métriques, mêmes conditions.",
+                'proof.deliver.title': 'Ce que mesure le rapport',
+                'proof.deliver.desc': "Voici les métriques enregistrées avant et après chaque session. Si un changement ne peut pas en modifier une, il ne reste pas.",
+                'proof.m1': 'Latence d\'entrée',
+                'proof.m2': 'Régularité du temps de frame (1% lows)',
+                'proof.m3': 'Latence DPC',
+                'proof.m4': 'Charge CPU en arrière-plan',
+                'proof.m5': 'Temps de démarrage',
+                'proof.m6': 'Consommation au repos',
+                'proof.quote': '« Pas de rapport, pas de frais. Le rapport est le produit. »',
+                'proof.method.title': 'Le protocole de mesure',
+                'proof.method.desc': "Pour que vous puissiez le reproduire vous-même — et que personne ne puisse vous vendre une capture d'écran.",
+                'proof.method.1': "Démarrage propre, même scène de test, même version de pilote. Base enregistrée avant de toucher quoi que ce soit.",
+                'proof.method.2': "Modules appliqués un par un, chacun avec un retour documenté. Rien n'est empilé en silence.",
+                'proof.method.3': "Re-mesure dans des conditions identiques. Résultats écrits dans le rapport, succès et échecs inclus.",
+                'proof.method.quote': '« Si les chiffres ne bougent pas, le changement est retiré. C\'est toute la méthode. »',
+
+                'sec.title': 'Sécurité et stabilité — ce que vous devez savoir',
+                'sec.sub': "Désactiver des fonctions de sécurité est un vrai compromis, et prétendre le contraire ferait de nous exactement ce que nous critiquons. Voici comment nous le gérons.",
+                'sec.1': '<strong>Sauvegardes d\'abord.</strong> Un point de restauration système et une exportation du registre sont créés avant tout changement.',
+                'sec.2': '<strong>Defender et Update sont optionnels.</strong> Réversibles, jamais silencieux. Recommandés uniquement pour les machines de jeu dédiées ou hors ligne, ou lorsque une sécurité alternative est déjà en place.',
+                'sec.3': '<strong>Les machines de travail gardent la sécurité.</strong> Sur les PC professionnels et productifs, nous optimisons tout le reste et laissons la protection intacte.',
+                'sec.4': '<strong>Retour complet.</strong> Chaque module a un retour documenté. Rien n\'est irréversible.',
+
+                'pricing.eyebrow': '05 — Services et tarifs',
                 'pricing.title': 'Tarification transparente.<br><span class="muted">Aucun pack, aucune vente additionnelle.</span>',
                 'pricing.group.opt': 'Optimisation',
                 'pricing.group.other': 'Services additionnels',
-                'pricing.fps.note': "Les gains de FPS dépendent des capacités de votre PC et ne sont jamais promis. Passer de 60 FPS à 400 FPS est impossible — quiconque vend cela vend un mythe. La latence la plus basse possible est garantie.",
+                'pricing.fps.note': "Les gains de FPS dépendent des capacités de votre PC et ne sont jamais promis. Passer de 60 FPS à 400 FPS est impossible — quiconque vend cela vend un mythe. La latence la plus basse possible est garantie. Prix en USD ; facturés après la remise du rapport avant/après.",
 
                 's.cpu.tag': 'Phare',
                 's.cpu.price': '75 $',
@@ -1812,28 +2951,108 @@
                 's.fortnite.title': 'Montages Fortnite',
                 's.fortnite.desc': 'Montages de gameplay édités — la portée et la durée déterminent le prix final.',
 
+                'faq.eyebrow': '06 — Questions',
+                'faq.title': 'Les questions qui valent la peine.',
+                'faq.sub': 'Des réponses directes — y compris celles qui nous coûtent des ventes.',
+                'faq.q1': 'Est-il sûr de désactiver Windows Defender et Windows Update ?',
+                'faq.a1': "C'est optionnel, réversible et jamais fait en silence. Désactiver Defender ou Update réduit votre protection ; c'est donc recommandé uniquement pour les machines de jeu dédiées ou hors ligne, ou lorsque une sécurité alternative est déjà en place. Sur les machines de travail, la sécurité reste active et nous optimisons tout le reste. Un point de restauration et une exportation du registre sont créés avant tout changement.",
+                'faq.q2': 'Les réglages survivront-ils aux mises à jour Windows ?',
+                'faq.a2': "La plupart survivent. Les mises à jour majeures peuvent réinitialiser certaines valeurs du registre. Chaque module est documenté et peut être ré-appliqué ; nous fournissons le script inverse pour chaque changement, donc rien n'est irréversible.",
+                'faq.q3': 'Qu\'est-ce qui est exactement garanti ?',
+                'faq.a3': "La latence la plus basse possible sur votre matériel, vérifiée par rapport à une mesure de base. Les gains de FPS dépendent de vos composants et ne sont jamais promis. Si le rapport avant/après ne montre aucune amélioration mesurable sur les métriques convenues, les frais d'optimisation sont remboursés intégralement.",
+                'faq.q4': 'Comment se déroule une session à distance ?',
+                'faq.a4': "Vous vous connectez à une session à distance sécurisée (RustDesk ou AnyDesk). Nous prenons une base, appliquons les modules documentés, re-mesurons et livrons un rapport avant/après. Aucun fichier n'est conservé après la session.",
+                'faq.q5': 'Dois-je réinstaller Windows ?',
+                'faq.a5': "Non. L'optimisation fonctionne sur votre installation existante. Une installation propre depuis un fichier de réponse est optionnelle et recommandée uniquement quand un système a été lourdement modifié.",
+                'faq.q6': 'Quel matériel et quelles versions de Windows supportez-vous ?',
+                'faq.a6': "Windows 10 et Windows 11 sur ordinateurs de bureau et portables. Écrans externes, manettes, claviers et souris sur PC ou console lorsque le modèle permet le réglage. Les dalles internes de portables et les périphériques non supportés sont exclus et confirmés avant réservation.",
+                'faq.q7': 'Combien de temps prend une session ?',
+                'faq.a7': "L'optimisation CPU prend généralement 60 à 120 minutes, base et vérification incluses. Le réglage affichage, manette et entrée prend 15 à 30 minutes chacun. Une installation propre est planifiée séparément.",
+                'faq.q8': 'Pouvez-vous optimiser une entreprise avec plusieurs machines ?',
+                'faq.a8': "Oui. Les ateliers de réparation et les assembleurs peuvent utiliser le volet partenariat avec fichiers de réponse, Batch et PowerShell pour des résultats reproductibles sur plusieurs machines.",
+                'faq.q9': 'Comment payer ?',
+                'faq.a9': "Une facture est émise après la session et la remise du rapport avant/après. Carte, virement ou PayPal.",
+                'faq.q10': 'Mes données sont-elles privées ?',
+                'faq.a10': "Vos coordonnées et informations matérielles servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni partagées. Vous pouvez demander leur suppression à tout moment.",
+
                 'partner.title': 'Partenariat avec ateliers de réparation et assembleurs PC',
                 'partner.text': "Nous sommes ouverts à aider les ateliers de réparation et les assembleurs à livrer une optimisation Windows professionnelle avec <span class=\"gold-accent\">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec de la performance logicielle — stable, reproductible et rapide.",
 
-                'contact.eyebrow': '05 — Contact',
+                'contact.eyebrow': '07 — Contact',
                 'contact.title': 'Mesurons votre machine.',
                 'contact.sub': 'Une conversation. Sans pression, sans forfaits, sans script.',
                 'contact.k.email': 'Courriel',
                 'contact.k.web': 'Site web',
                 'contact.k.location': 'Localisation',
+                'contact.k.hours': 'Heures',
                 'contact.k.socials': 'Réseaux — appuyez pour copier',
-                'contact.location': 'Ottawa, ON · Portée mondiale',
+                'contact.location': 'Ottawa, ON · À distance partout dans le monde',
+                'contact.hours': 'Lun–Sam · 09:00–21:00 HE',
                 'contact.response': 'Nous répondons sous 12 heures',
                 'contact.cta.title': "Dites-nous ce que fait votre machine — et ce qu'elle devrait faire.",
                 'contact.cta.sub': "Envoyez votre matériel, vos symptômes et ce que vous avez déjà essayé. Vous obtiendrez une réponse directe — même si la réponse est « cela ne vous aidera pas ».",
                 'contact.cta.btn': 'Démarrer la conversation',
+
+                'contact.form.name': 'Nom',
+                'contact.form.email': 'Courriel',
+                'contact.form.device': 'CPU / GPU / RAM / version de Windows',
+                'contact.form.service': 'Service',
+                'contact.form.svc.cpu': 'Optimisation CPU — 75 $',
+                'contact.form.svc.monitor': 'Écran gaming — 5 $',
+                'contact.form.svc.controller': 'Manette — 20 $',
+                'contact.form.svc.keyboard': 'Clavier et souris — 10 $',
+                'contact.form.svc.install': 'Installation Windows (fichier de réponse) — 25 $',
+                'contact.form.svc.partner': 'Partenariat / plusieurs machines',
+                'contact.form.svc.unsure': 'Pas encore sûr',
+                'contact.form.goal': 'Que devrait faire mieux la machine ?',
+                'contact.form.tried': "Qu'avez-vous déjà essayé ?",
+                'contact.form.consent': "J'accepte la Politique de confidentialité et d'être contacté au sujet de cette demande.",
+                'contact.form.submit': 'Envoyer la demande',
+                'contact.form.copy': 'Copier les détails',
+                'contact.form.note': "Pas de compte, pas d'infolettre. Vos détails servent uniquement à répondre à cette demande.",
+                'contact.form.status.ok': "Votre client de courriel devrait s'ouvrir avec la demande préparée.",
+                'contact.form.status.err': 'Veuillez remplir les champs obligatoires.',
+                'contact.form.status.copied': 'Détails copiés dans le presse-papiers.',
 
                 'footer.copy': '© 2026 Sigma Performances · Ingénierie de performance Windows',
                 'footer.tag': 'Mesuré, pas deviné.',
                 'footer.method': 'Méthode',
                 'footer.process': 'Processus',
                 'footer.pricing': 'Tarifs',
-                'footer.contact': 'Contact'
+                'footer.contact': 'Contact',
+                'footer.privacy': 'Confidentialité',
+                'footer.terms': 'Conditions',
+                'footer.refund': 'Politique de remboursement',
+
+                'legal.updated': 'Dernière mise à jour : janvier 2026',
+                'legal.privacy.title': 'Politique de confidentialité',
+                'legal.privacy.p1': "Nous ne recueillons que ce qui est nécessaire pour répondre à votre demande : votre nom, votre adresse courriel, les détails de votre matériel et la description du problème que vous nous envoyez.",
+                'legal.privacy.p2': "Vos informations servent à vous répondre, préparer une session et émettre une facture. Elles ne sont jamais vendues, louées ni partagées avec des annonceurs.",
+                'legal.privacy.p3': "Les sessions à distance servent uniquement à exécuter le travail convenu. Aucun fichier personnel n'est copié ni conservé après la fin de la session.",
+                'legal.privacy.p4': "Vous pouvez demander l'accès, la correction ou la suppression de vos données à tout moment en écrivant à sigmaperformances.tech@gmail.com. Les demandes sont traitées dans les 30 jours.",
+                'legal.privacy.p5': "Ce site n'utilise pas de témoins publicitaires. Si des analyses respectueuses de la vie privée sont ajoutées, elles seront divulguées ici.",
+                'legal.terms.title': "Conditions d'utilisation",
+                'legal.terms.h1': 'Le service',
+                'legal.terms.p1': "Sigma Performances fournit des services de réglage de performance Windows, d'installation et de configuration connexe, à distance et en personne. La portée de chaque session est convenue par écrit avant le début du travail.",
+                'legal.terms.h2': "Ce qui n'est pas promis",
+                'legal.terms.p2': "Les gains de FPS dépendent du matériel et ne sont jamais garantis. Le résultat garanti est la latence la plus basse possible sur votre matériel, vérifiée par rapport à une mesure de base.",
+                'legal.terms.h3': 'Vos responsabilités',
+                'legal.terms.l1': "Vous êtes responsable de sauvegarder vos données importantes avant toute session.",
+                'legal.terms.l2': "Vous devez avoir le droit légal de modifier la machine et ses logiciels.",
+                'legal.terms.l3': "La désactivation de fonctions de sécurité est optionnelle et exige votre consentement explicite.",
+                'legal.terms.h4': 'Responsabilité',
+                'legal.terms.p3': "Notre responsabilité est limitée au montant payé pour la session. Nous ne sommes pas responsables des pertes de données, des pannes matérielles ou du comportement de logiciels tiers hors de notre contrôle.",
+                'legal.terms.h5': 'Droit applicable',
+                'legal.terms.p4': "Ces conditions sont régies par les lois de la province de l'Ontario, Canada.",
+                'legal.refund.title': 'Politique de remboursement et de garantie',
+                'legal.refund.h1': 'La garantie',
+                'legal.refund.p1': "Chaque session d'optimisation inclut un rapport de mesure avant/après. Si le rapport ne montre aucune amélioration mesurable sur les métriques convenues, les frais d'optimisation sont remboursés intégralement.",
+                'legal.refund.h2': 'Comment ça fonctionne',
+                'legal.refund.l1': 'Les métriques sont convenues avant le début de la session.',
+                'legal.refund.l2': 'Les mesures de base et finales sont prises dans les mêmes conditions.',
+                'legal.refund.l3': 'Si la métrique convenue ne bouge pas, vous demandez un remboursement dans les 14 jours suivant le rapport.',
+                'legal.refund.h3': 'Ce qui est exclu',
+                'legal.refund.p2': "Les gains de FPS ne sont pas couverts, car ils dépendent du matériel. Les sessions où la portée convenue a été modifiée en cours de route, ou où la machine a été modifiée par un tiers par la suite, sont également exclues."
             }
         };
 
@@ -1841,7 +3060,7 @@
 
         function getTranslation(key) {
             const langData = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-            return langData[key] || key;
+            return langData[key] !== undefined ? langData[key] : key;
         }
 
         function applyTranslations() {
@@ -1860,6 +3079,8 @@
             if (lang === currentLang) return;
             if (TRANSLATIONS[lang]) {
                 currentLang = lang;
+                document.documentElement.lang = lang;
+                try { localStorage.setItem('sp-lang', lang); } catch (e) {}
                 applyTranslations();
                 const sel = document.getElementById('langSelect');
                 if (sel) sel.value = lang;
@@ -1869,8 +3090,27 @@
         (function initLang() {
             const sel = document.getElementById('langSelect');
             if (!sel) return;
+
+            let saved = null;
+            try { saved = localStorage.getItem('sp-lang'); } catch (e) {}
+            if (saved && TRANSLATIONS[saved]) {
+                currentLang = saved;
+                sel.value = saved;
+                document.documentElement.lang = saved;
+            }
+
             sel.addEventListener('change', function() { setLanguage(this.value); });
             applyTranslations();
+        })();
+
+        // ============================================================
+        // 09 — FOOTER YEAR (keeps copyright honest)
+        // ============================================================
+        (function initYear() {
+            const copy = document.querySelector('.footer-copy');
+            if (!copy) return;
+            const y = new Date().getFullYear();
+            copy.textContent = copy.textContent.replace(/©\s*\d{4}/, '© ' + y);
         })();
     </script>
 </body>

@@ -6,7 +6,7 @@
     <title>Sigma Performances — Windows Performance Engineering</title>
     <meta name="description" content="Windows performance engineering built on original research, not on promises. No aim tweaks, no ping myths. Only what the machine can prove." />
     <meta name="theme-color" content="#0a0a0b" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L56 14V34C56 48 44 58 32 60C20 58 8 48 8 34V14Z' fill='%23c9a84c'/%3E%3Cpath d='M38 20H28C24 20 22 22 22 25C22 28 24 30 28 30H34C36 30 38 32 38 35C38 38 36 40 32 40H24' stroke='%230a0a0b' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 18V44H44C50 44 54 41 54 36C54 31 50 28 44 28H38' stroke='%230a0a0b' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23c9a84c'/%3E%3Cpath d='M21 15H15C11.7 15 9.5 16.6 9.5 19C9.5 21.4 11.7 23 15 23H16.5C19 23 21 24.5 21 26.5C21 28.5 19 33 15 33H9.5' fill='none' stroke='%230a0a0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 33V15H30C34.5 15 38 17.5 38 21.5C38 25.5 34.5 28 30 28H24V33' fill='none' stroke='%230a0a0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -825,10 +825,10 @@
     <header class="nav">
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="Sigma Performances, home">
-                <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-                    <path d="M32 4L56 14V34C56 48 44 58 32 60C20 58 8 48 8 34V14Z" fill="#c9a84c" />
-                    <path d="M38 20H28C24 20 22 22 22 25C22 28 24 30 28 30H34C36 30 38 32 38 35C38 38 36 40 32 40H24" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M38 18V44H44C50 44 54 41 54 36C54 31 50 28 44 28H38" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+                    <rect width="48" height="48" rx="11" fill="#c9a84c" />
+                    <path d="M21 15H15C11.7 15 9.5 16.6 9.5 19C9.5 21.4 11.7 23 15 23H16.5C19 23 21 24.5 21 26.5C21 28.5 19 33 15 33H9.5" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M24 33V15H30C34.5 15 38 17.5 38 21.5C38 25.5 34.5 28 30 28H24V33" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
             </a>
@@ -945,13 +945,13 @@
                             <span class="process-tag" data-i18n="process.s1.tag">Paid</span>
                         </div>
                         <h3 data-i18n="process.s1.title">CPU Optimization and Resource Control</h3>
-                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell. The changes are known to work, and five items are easily restorable if you ever need them: CPU parameters in Power Plan settings, and the rest through a restore point. Device settings are restored with the tools themselves.</p>
+                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work.</p>
                         <ul class="feature-list">
-                            <li data-i18n="process.s1.l1">Windows Defender: disable or restore</li>
-                            <li data-i18n="process.s1.l2">Windows Update: disable or restore</li>
-                            <li data-i18n="process.s1.l3">Search History: disable or restore, plus clear</li>
-                            <li data-i18n="process.s1.l4">Windows Search Indexer: disable or restore</li>
-                            <li data-i18n="process.s1.l5">SysMain and Superfetch: disable or restore</li>
+                            <li data-i18n="process.s1.l1">Windows Defender: disable</li>
+                            <li data-i18n="process.s1.l2">Windows Update: disable</li>
+                            <li data-i18n="process.s1.l3">Search History: disable and clear</li>
+                            <li data-i18n="process.s1.l4">Windows Search Indexer: disable</li>
+                            <li data-i18n="process.s1.l5">SysMain and Superfetch: disable</li>
                             <li data-i18n="process.s1.l6">Device Cleanup: unknown and ghost devices</li>
                             <li data-i18n="process.s1.l7">Telemetry and tracking removal</li>
                             <li data-i18n="process.s1.l8">PowerCfg registry policy</li>
@@ -1108,10 +1108,6 @@
                         <p data-i18n="faq.a4">Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.</p>
                     </div>
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q5">What gets modified on my system?</h3>
-                        <p data-i18n="faq.a5">Power-settings related CPU parameters in the registry, background services, telemetry, and device polling rates through PowerShell and dedicated tools. CPU parameters are restorable in Power Plan settings. Other changes can be undone with a restore point, and device settings are restored with the tools. I don't revert because the work is measured before it is applied.</p>
-                    </div>
-                    <div class="faq-item">
                         <h3 data-i18n="faq.q6">Do I need to reinstall Windows?</h3>
                         <p data-i18n="faq.a6">Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.</p>
                     </div>
@@ -1145,7 +1141,7 @@
                     </div>
                     <div class="policy-card">
                         <h3 data-i18n="policies.terms.title">Terms in short</h3>
-                        <p data-i18n="policies.terms.text">You are responsible for your own data and system. The changes are measured and known to work. If you ever need to undo them, CPU parameters are restorable in Power Plan settings, other changes through a restore point, and device settings with the tools. FPS gains are not promised. The lowest achievable delay is guaranteed.</p>
+                        <p data-i18n="policies.terms.text">You are responsible for your own data and system. Every change I make is measured and known to work. FPS gains are not promised. The lowest achievable delay is guaranteed.</p>
                     </div>
                 </div>
             </div>
@@ -1208,10 +1204,10 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <svg class="logo logo-lg" viewBox="0 0 64 64" aria-hidden="true">
-                        <path d="M32 4L56 14V34C56 48 44 58 32 60C20 58 8 48 8 34V14Z" fill="#c9a84c" />
-                        <path d="M38 20H28C24 20 22 22 22 25C22 28 24 30 28 30H34C36 30 38 32 38 35C38 38 36 40 32 40H24" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M38 18V44H44C50 44 54 41 54 36C54 31 50 28 44 28H38" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                    <svg class="logo logo-lg" viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="11" fill="#c9a84c" />
+                        <path d="M21 15H15C11.7 15 9.5 16.6 9.5 19C9.5 21.4 11.7 23 15 23H16.5C19 23 21 24.5 21 26.5C21 28.5 19 33 15 33H9.5" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M24 33V15H30C34.5 15 38 17.5 38 21.5C38 25.5 34.5 28 30 28H24V33" fill="none" stroke="#0a0a0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                     <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
                     <p data-i18n="footer.brand.text">Measured, not guessed. Windows performance engineering built on research, not promises.</p>
@@ -1349,12 +1345,12 @@
                 "process.sub": "The CPU work is split into two stages. The optimization stage is my original research, and that is what you pay for. The debloat stage is inspired by public projects, and it is free.",
                 "process.s1.tag": "Paid",
                 "process.s1.title": "CPU Optimization and Resource Control",
-                "process.s1.desc": "The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell. The changes are known to work, and five items are easily restorable if you ever need them: CPU parameters in Power Plan settings, and the rest through a restore point. Device settings are restored with the tools themselves.",
-                "process.s1.l1": "Windows Defender: disable or restore",
-                "process.s1.l2": "Windows Update: disable or restore",
-                "process.s1.l3": "Search History: disable or restore, plus clear",
-                "process.s1.l4": "Windows Search Indexer: disable or restore",
-                "process.s1.l5": "SysMain and Superfetch: disable or restore",
+                "process.s1.desc": "The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work.",
+                "process.s1.l1": "Windows Defender: disable",
+                "process.s1.l2": "Windows Update: disable",
+                "process.s1.l3": "Search History: disable and clear",
+                "process.s1.l4": "Windows Search Indexer: disable",
+                "process.s1.l5": "SysMain and Superfetch: disable",
                 "process.s1.l6": "Device Cleanup: unknown and ghost devices",
                 "process.s1.l7": "Telemetry and tracking removal",
                 "process.s1.l8": "PowerCfg registry policy",
@@ -1432,8 +1428,6 @@
                 "faq.a3": "No. I do not sell them, and I do not believe in them.",
                 "faq.q4": "How does a remote session work?",
                 "faq.a4": "Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.",
-                "faq.q5": "What gets modified on my system?",
-                "faq.a5": "Power-settings related CPU parameters in the registry, background services, telemetry, and device polling rates through PowerShell and dedicated tools. CPU parameters are restorable in Power Plan settings. Other changes can be undone with a restore point, and device settings are restored with the tools. I don't revert because the work is measured before it is applied.",
                 "faq.q6": "Do I need to reinstall Windows?",
                 "faq.a6": "Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.",
                 "faq.q7": "Are the prices in Canadian dollars?",
@@ -1449,7 +1443,7 @@
                 "policies.remote.title": "Remote session policy",
                 "policies.remote.text": "Sessions run through AnyDesk with your consent. You grant temporary access, supervise the whole session, and can disconnect at any time. I do not access personal files, I do not store your data, and I recommend backing up important data before any session.",
                 "policies.terms.title": "Terms in short",
-                "policies.terms.text": "You are responsible for your own data and system. The changes are measured and known to work. If you ever need to undo them, CPU parameters are restorable in Power Plan settings, other changes through a restore point, and device settings with the tools. FPS gains are not promised. The lowest achievable delay is guaranteed.",
+                "policies.terms.text": "You are responsible for your own data and system. Every change I make is measured and known to work. FPS gains are not promised. The lowest achievable delay is guaranteed.",
 
                 "contact.label": "07. Contact",
                 "contact.title": "Let's measure your machine.",
@@ -1536,12 +1530,12 @@
                 "process.sub": "Le travail CPU est divisé en deux étapes. L'étape d'optimisation est ma recherche originale, et c'est ce que vous payez. L'étape de débloat s'inspire de projets publics, et elle est gratuite.",
                 "process.s1.tag": "Payant",
                 "process.s1.title": "Optimisation CPU et contrôle des ressources",
-                "process.s1.desc": "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Tout se fait dans PowerShell. Les changements sont connus pour fonctionner, et cinq éléments sont facilement restaurables si besoin : les paramètres CPU dans les paramètres du mode d'alimentation, et le reste via un point de restauration. Les paramètres des périphériques se restaurent avec les outils eux-mêmes.",
-                "process.s1.l1": "Windows Defender : désactiver ou restaurer",
-                "process.s1.l2": "Windows Update : désactiver ou restaurer",
-                "process.s1.l3": "Historique de recherche : désactiver ou restaurer, puis effacer",
-                "process.s1.l4": "Indexeur Windows Search : désactiver ou restaurer",
-                "process.s1.l5": "SysMain et Superfetch : désactiver ou restaurer",
+                "process.s1.desc": "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Tout se fait dans PowerShell, et chaque changement est mesuré et connu pour fonctionner.",
+                "process.s1.l1": "Windows Defender : désactiver",
+                "process.s1.l2": "Windows Update : désactiver",
+                "process.s1.l3": "Historique de recherche : désactiver et effacer",
+                "process.s1.l4": "Indexeur Windows Search : désactiver",
+                "process.s1.l5": "SysMain et Superfetch : désactiver",
                 "process.s1.l6": "Nettoyage des périphériques : inconnus et fantômes",
                 "process.s1.l7": "Suppression de la télémétrie et du suivi",
                 "process.s1.l8": "Politique de registre PowerCfg",
@@ -1619,8 +1613,6 @@
                 "faq.a3": "Non. Je ne les vends pas, et je n'y crois pas.",
                 "faq.q4": "Comment se déroule une session à distance ?",
                 "faq.a4": "Par AnyDesk, avec votre consentement. Vous supervisez toute la session et pouvez vous déconnecter à tout moment. Je ne touche pas à vos fichiers personnels.",
-                "faq.q5": "Qu'est-ce qui est modifié sur mon système ?",
-                "faq.a5": "Les paramètres CPU liés à l'alimentation dans le registre, les services en arrière-plan, la télémétrie et les taux de polling des périphériques via PowerShell et des outils dédiés. Les paramètres CPU sont restaurables dans les paramètres du mode d'alimentation. Les autres changements peuvent être annulés avec un point de restauration, et les paramètres des périphériques se restaurent avec les outils. Je n'annule rien parce que le travail est mesuré avant d'être appliqué.",
                 "faq.q6": "Dois-je réinstaller Windows ?",
                 "faq.a6": "Seulement si votre système a été lourdement modifié. Pour la plupart des machines, non. Une reconstruction propre est optionnelle, pas obligatoire.",
                 "faq.q7": "Les prix sont-ils en dollars canadiens ?",
@@ -1636,7 +1628,7 @@
                 "policies.remote.title": "Politique de session à distance",
                 "policies.remote.text": "Les sessions se déroulent via AnyDesk avec votre consentement. Vous accordez un accès temporaire, supervisez toute la session et pouvez vous déconnecter à tout moment. Je n'accède pas aux fichiers personnels, je ne stocke pas vos données, et je recommande de sauvegarder les données importantes avant toute session.",
                 "policies.terms.title": "Conditions en bref",
-                "policies.terms.text": "Vous êtes responsable de vos propres données et de votre système. Les changements sont mesurés et connus pour fonctionner. Si vous devez un jour les annuler, les paramètres CPU sont restaurables dans les paramètres du mode d'alimentation, les autres changements via un point de restauration, et les paramètres des périphériques avec les outils. Les gains de FPS ne sont pas promis. La latence la plus basse possible est garantie.",
+                "policies.terms.text": "Vous êtes responsable de vos propres données et de votre système. Chaque changement que j'apporte est mesuré et connu pour fonctionner. Les gains de FPS ne sont pas promis. La latence la plus basse possible est garantie.",
 
                 "contact.label": "07. Contact",
                 "contact.title": "Mesurons votre machine.",

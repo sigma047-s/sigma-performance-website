@@ -6,7 +6,7 @@
     <title>Sigma Performances — Windows Performance Engineering</title>
     <meta name="description" content="Five years testing what the market sells. Five months of original research. More than ninety CPU parameters tested, fifty retained. No aim tweaks, no ping myths. Only what the machine can prove." />
     <meta name="theme-color" content="#0a0a0b" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23c9a84c'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='19' fill='%230a0a0b' letter-spacing='-1.5'%3ESP%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23c9a84c'/%3E%3Cpath d='M21 14H13C9 14 6.5 16.5 6.5 20C6.5 23.5 9 25.5 13 25.5H16C20 25.5 22.5 28 22.5 31.5C22.5 35 20 37.5 16 37.5H8' stroke='%230a0a0b' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22.5 37.5V14H29C34 14 37 17 37 21C37 25 34 28 29 28H22.5' stroke='%230a0a0b' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -344,7 +344,7 @@
         }
         .method-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
         .method-card {
@@ -409,14 +409,6 @@
             font-weight: 500;
             color: var(--text-3);
         }
-        .process-price {
-            font-size: 28px;
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: -0.02em;
-            font-variant-numeric: tabular-nums;
-        }
-        .process-price.free { color: var(--green); }
         .process-card h3 {
             font-size: 20px;
             margin: 8px 0;
@@ -555,15 +547,6 @@
             font-variant-numeric: tabular-nums;
         }
         .additional-list .amount.free { color: var(--green); }
-
-        .guarantee-line {
-            margin-top: 24px;
-            font-size: 14px;
-            color: var(--text);
-            line-height: 1.6;
-            max-width: 70ch;
-        }
-        .guarantee-line strong { color: var(--accent); font-weight: 500; }
 
         /* ============================================================
            PARTNER
@@ -812,7 +795,7 @@
         @media (max-width: 980px) {
             .hero { padding: 80px 0 64px; }
             .story-grid { grid-template-columns: 1fr; gap: 40px; }
-            .method-grid { grid-template-columns: repeat(2, 1fr); }
+            .method-grid { grid-template-columns: 1fr; }
             .process-grid { grid-template-columns: 1fr; }
             .pricing-grid { grid-template-columns: 1fr; }
             .policy-grid { grid-template-columns: 1fr; }
@@ -827,7 +810,6 @@
             section { padding: 64px 0; }
             .hero { padding: 64px 0 48px; }
             .hero h1 { max-width: none; }
-            .method-grid { grid-template-columns: 1fr; }
             .faq-grid { grid-template-columns: 1fr; }
             .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
             .nav-inner { gap: 12px; }
@@ -859,8 +841,9 @@
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="Sigma Performances, home">
                 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-                    <rect width="48" height="48" rx="12" fill="#c9a84c" />
-                    <text x="24" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="19" fill="#0a0a0b" letter-spacing="-1.5">SP</text>
+                    <rect width="48" height="48" rx="11" fill="#c9a84c" />
+                    <path d="M21 14H13C9 14 6.5 16.5 6.5 20C6.5 23.5 9 25.5 13 25.5H16C20 25.5 22.5 28 22.5 31.5C22.5 35 20 37.5 16 37.5H8" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M22.5 37.5V14H29C34 14 37 17 37 21C37 25 34 28 29 28H22.5" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
             </a>
@@ -889,7 +872,7 @@
         <section class="hero">
             <div class="container">
                 <p class="hero-label" data-i18n="hero.label">Windows Performance Engineering</p>
-                <h1 data-i18n="hero.title">We don't sell the impossible. <span class="dim">We sell the edge of what is actually true.</span></h1>
+                <h1 data-i18n="hero.title">I don't sell the impossible. <span class="dim">I sell the edge of what is actually true.</span></h1>
                 <p class="hero-sub" data-i18n="hero.sub">Five years testing what the market sells. Five months of original research. More than ninety CPU parameters tested, fifty retained. No aim tweaks, no ping myths. Only what the machine can prove.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary" data-i18n="hero.btn.primary">Book a session</a>
@@ -903,20 +886,20 @@
             <div class="container">
                 <div class="stats-grid">
                     <div>
+                        <span class="stat-num">5</span>
+                        <span class="stat-label" data-i18n="stats.1">Years testing the market</span>
+                    </div>
+                    <div>
                         <span class="stat-num">90+</span>
-                        <span class="stat-label" data-i18n="stats.1">CPU parameters tested</span>
+                        <span class="stat-label" data-i18n="stats.2">CPU parameters tested</span>
                     </div>
                     <div>
                         <span class="stat-num">50</span>
-                        <span class="stat-label" data-i18n="stats.2">CPU parameters retained</span>
+                        <span class="stat-label" data-i18n="stats.3">Retained after testing</span>
                     </div>
                     <div>
-                        <span class="stat-num">5</span>
-                        <span class="stat-label" data-i18n="stats.3">Months of original research</span>
-                    </div>
-                    <div>
-                        <span class="stat-num">0</span>
-                        <span class="stat-label" data-i18n="stats.4">Fake FPS claims</span>
+                        <span class="stat-num">1</span>
+                        <span class="stat-label" data-i18n="stats.4">Person behind it all</span>
                     </div>
                 </div>
             </div>
@@ -932,7 +915,7 @@
                         <p data-i18n="story.p1">For five years I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.</p>
                         <p data-i18n="story.p2">I began by asking what actually causes performance issues. The answer kept pointing back to one component: the CPU. I expanded the power plan settings with a single command and found what most people never see. The processor exposes a remarkable number of tunable parameters in the Windows registry. I tested every one of them. I kept fifty. The rest caused problems.</p>
                         <p data-i18n="story.p3">Task Manager does not show everything, so I classified what genuinely consumes CPU resources. I started with the scanners: Windows Defender, Windows Update, and the services that hurt older machines most, such as SysMain and Superfetch. Then I moved to the smaller consumers. The debloat pass removes what keeps running in the background. On older devices, that is precisely what keeps them running well.</p>
-                        <p data-i18n="story.p4">Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day and night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere.</p>
+                        <p data-i18n="story.p4">Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day and night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere. I work alone: no team, no middleman.</p>
                         <blockquote>
                             <span data-i18n="story.quote">I'm a gamer myself. I built this on measurements, not promises.</span>
                             <cite data-i18n="story.quote.by">Founder, Sigma Performances</cite>
@@ -940,7 +923,7 @@
                     </div>
 
                     <aside class="no-list">
-                        <h3 data-i18n="story.no.title">What we don't sell</h3>
+                        <h3 data-i18n="story.no.title">What I don't sell</h3>
                         <ul>
                             <li data-i18n="story.no.1">Aim tweaks</li>
                             <li data-i18n="story.no.2">Ping tweaks</li>
@@ -966,28 +949,23 @@
             <div class="container">
                 <span class="section-label" data-i18n="method.label">02. Method</span>
                 <h2 data-i18n="method.title">A process, not a promise.</h2>
-                <p class="method-sub" data-i18n="method.sub">Every session follows the same four phases. Nothing is guessed. Everything is measured.</p>
+                <p class="method-sub" data-i18n="method.sub">Every session follows the same phases. Nothing is guessed. Everything is measured.</p>
 
                 <div class="method-grid">
                     <article class="method-card">
                         <span class="method-num">01</span>
-                        <h3 data-i18n="method.1.title">Diagnose</h3>
-                        <p data-i18n="method.1.desc">Baseline the machine. Identify what is genuinely consuming CPU, memory and input latency, not what a listicle says should.</p>
+                        <h3 data-i18n="method.1.title">Inspect</h3>
+                        <p data-i18n="method.1.desc">I navigate across the entire system and check what has already been modified. Then I ask: are there many existing tweaks, tools or scripts?</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">02</span>
-                        <h3 data-i18n="method.2.title">Rebuild</h3>
-                        <p data-i18n="method.2.desc">When it matters, a clean Windows install from an answer file. It does not debloat at the source. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.</p>
+                        <h3 data-i18n="method.2.title">Tune</h3>
+                        <p data-i18n="method.2.desc">I tune with PowerShell. CPU parameters first (more than ninety tested, fifty retained), then devices: monitor timings, controller polling, keyboard and mouse rates, through dedicated tools.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">03</span>
-                        <h3 data-i18n="method.3.title">Tune</h3>
-                        <p data-i18n="method.3.desc">The CPU work happens in two passes. First, an optimization pass: power settings, heavy background services, device cleanup, telemetry, PowerCfg, and the full AC/DC processor tuning, with more than ninety parameters tested and fifty retained. Then a debloat pass. Display timings, controller polling and the input path are tuned separately.</p>
-                    </article>
-                    <article class="method-card">
-                        <span class="method-num">04</span>
-                        <h3 data-i18n="method.4.title">Verify</h3>
-                        <p data-i18n="method.4.desc">Re-measure. If a change does nothing measurable, it does not stay. That is the whole point.</p>
+                        <h3 data-i18n="method.3.title">Rebuild, when needed</h3>
+                        <p data-i18n="method.3.desc">If the system has been heavily modified, a clean Windows install from an answer file comes first. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.</p>
                     </article>
                 </div>
             </div>
@@ -1004,7 +982,6 @@
                     <article class="process-card featured">
                         <div class="process-head">
                             <span class="process-tag" data-i18n="process.s1.tag">Paid</span>
-                            <span class="process-price" data-i18n="process.s1.price">$75</span>
                         </div>
                         <h3 data-i18n="process.s1.title">CPU Optimization and Resource Control</h3>
                         <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Every module can be applied or reverted on its own.</p>
@@ -1025,7 +1002,6 @@
                     <article class="process-card">
                         <div class="process-head">
                             <span class="process-tag" data-i18n="process.s2.tag">Free</span>
-                            <span class="process-price free" data-i18n="process.s2.price">Free</span>
                         </div>
                         <h3 data-i18n="process.s2.title">Debloat Pass</h3>
                         <p class="process-desc" data-i18n="process.s2.desc">Frees the CPU further by removing what Windows keeps running in the background. Inspired by public GitHub projects, credited, and not charged for.</p>
@@ -1039,7 +1015,7 @@
                     </article>
                 </div>
 
-                <p class="pricing-note" data-i18n="process.titus.note"><strong>Chris Titus Tool is free.</strong> We use it for things like disabling Reserved Storage. His tool is free, so it is not billed either. Only my own work is.</p>
+                <p class="pricing-note" data-i18n="process.titus.note"><strong>Chris Titus Tool is free.</strong> I use it for things like disabling Reserved Storage. His tool is free, so it is not billed either. Only my own work is.</p>
             </div>
         </section>
 
@@ -1048,6 +1024,7 @@
             <div class="container">
                 <span class="section-label" data-i18n="pricing.label">04. Services and Pricing</span>
                 <h2 data-i18n="pricing.title">Transparent pricing. <span class="dim">No bundles, no upsells.</span></h2>
+                <p class="pricing-note" style="margin-top:8px;" data-i18n="pricing.cad">All prices are in Canadian dollars (CAD).</p>
 
                 <p class="pricing-group-title" data-i18n="pricing.main">Optimization</p>
                 <div class="pricing-grid">
@@ -1057,7 +1034,7 @@
                             <span class="price-amount" data-i18n="s.cpu.price">$75</span>
                         </div>
                         <h3 data-i18n="s.cpu.title">CPU Optimization</h3>
-                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and we never invent them.</p>
+                        <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and I never invent them.</p>
                         <p class="price-note" data-i18n="s.cpu.note">Windows-based PCs and laptops. The price reflects original research. The debloat pass that comes with it is free.</p>
                     </article>
 
@@ -1093,8 +1070,6 @@
                 </div>
 
                 <p class="pricing-note" data-i18n="pricing.fps.note">FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible. Anyone selling that is selling a myth. The lowest achievable delay is guaranteed.</p>
-
-                <p class="guarantee-line" data-i18n="guarantee.line"><strong>Our promise:</strong> if we cannot measure an improvement on your machine, you do not pay.</p>
 
                 <p class="pricing-group-title" data-i18n="pricing.additional">Additional Services</p>
                 <ul class="additional-list">
@@ -1142,7 +1117,7 @@
             <div class="container">
                 <div class="partner">
                     <h3 data-i18n="partner.title">Partnership with repair shops and PC builders</h3>
-                    <p data-i18n="partner.text">We are open to helping repair shops and PC builders deliver professional Windows optimization using <span class="accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance that is stable, repeatable and fast.</p>
+                    <p data-i18n="partner.text">I am open to helping repair shops and PC builders deliver professional Windows optimization using <span class="accent">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance that is stable, repeatable and fast.</p>
                 </div>
             </div>
         </section>
@@ -1161,31 +1136,31 @@
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q2">Can you guarantee FPS gains?</h3>
-                        <p data-i18n="faq.a2">No. The lowest achievable delay is guaranteed. FPS gains depend on your hardware, and we never invent them.</p>
+                        <p data-i18n="faq.a2">No. The lowest achievable delay is guaranteed. FPS gains depend on your hardware, and I never invent them.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q3">Do you use aim or ping tweaks?</h3>
-                        <p data-i18n="faq.a3">No. We do not sell them, and we do not believe in them.</p>
+                        <p data-i18n="faq.a3">No. I do not sell them, and I do not believe in them.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q4">How does a remote session work?</h3>
-                        <p data-i18n="faq.a4">Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. We do not touch your personal files.</p>
+                        <p data-i18n="faq.a4">Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.</p>
                     </div>
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q5">What if nothing improves?</h3>
-                        <p data-i18n="faq.a5">Then you do not pay. If we cannot measure an improvement, there is nothing to bill.</p>
+                        <h3 data-i18n="faq.q5">What gets modified on my system?</h3>
+                        <p data-i18n="faq.a5">Registry CPU parameters, power settings, background services, telemetry, and device polling rates through PowerShell and dedicated tools. Every module can be reverted.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q6">Do I need to reinstall Windows?</h3>
                         <p data-i18n="faq.a6">Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.</p>
                     </div>
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q7">Is it safe?</h3>
-                        <p data-i18n="faq.a7">Yes. Every module can be reverted. We recommend a backup before any session, and you stay in control the whole time.</p>
+                        <h3 data-i18n="faq.q7">Are the prices in Canadian dollars?</h3>
+                        <p data-i18n="faq.a7">Yes. Every price on this page is in Canadian dollars (CAD).</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q8">Why are there no refunds?</h3>
-                        <p data-i18n="faq.a8">Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. That is why we offer a simpler promise: if we cannot improve anything measurable, you do not pay.</p>
+                        <p data-i18n="faq.a8">Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. The research behind it is done before your session even starts, so there is nothing left to refund. If you are unsure, ask questions before booking.</p>
                     </div>
                 </div>
             </div>
@@ -1196,20 +1171,20 @@
             <div class="container">
                 <span class="section-label" data-i18n="policies.label">06. Policies</span>
                 <h2 data-i18n="policies.title">The fine print, in plain language.</h2>
-                <p class="policies-sub" data-i18n="policies.sub">Everything you should know before a session, written the way we would explain it in person.</p>
+                <p class="policies-sub" data-i18n="policies.sub">Everything you should know before a session, written the way I would explain it in person.</p>
 
                 <div class="policy-grid">
                     <div class="policy-card">
                         <h3 data-i18n="policies.refund.title">Refund policy</h3>
-                        <p data-i18n="policies.refund.text">Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. That is why we offer a simpler promise: <strong>if we cannot improve anything measurable on your machine, you do not pay.</strong> After a completed session, no refunds are issued, because there is nothing left to return.</p>
+                        <p data-i18n="policies.refund.text">Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. The research behind it is done before your session even starts, so there is nothing left to refund. If you are unsure, ask questions before booking.</p>
                     </div>
                     <div class="policy-card">
                         <h3 data-i18n="policies.remote.title">Remote session policy</h3>
-                        <p data-i18n="policies.remote.text">Sessions run through AnyDesk with your consent. You grant temporary access, supervise the whole session, and can disconnect at any time. We do not access personal files, we do not store your data, and we recommend backing up important data before any session.</p>
+                        <p data-i18n="policies.remote.text">Sessions run through AnyDesk with your consent. You grant temporary access, supervise the whole session, and can disconnect at any time. I do not access personal files, I do not store your data, and I recommend backing up important data before any session.</p>
                     </div>
                     <div class="policy-card">
                         <h3 data-i18n="policies.terms.title">Terms in short</h3>
-                        <p data-i18n="policies.terms.text">You are responsible for your own data and system. We make measurable changes and revert anything that does not hold up. FPS gains are not promised. The lowest achievable delay is guaranteed.</p>
+                        <p data-i18n="policies.terms.text">You are responsible for your own data and system. I make measurable changes and revert anything that does not hold up. FPS gains are not promised. The lowest achievable delay is guaranteed.</p>
                     </div>
                 </div>
             </div>
@@ -1230,10 +1205,6 @@
                                 <span class="contact-v">
                                     <a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry">sigmaperformances.tech@gmail.com</a>
                                 </span>
-                            </div>
-                            <div class="contact-row">
-                                <span class="contact-k" data-i18n="contact.web">Website</span>
-                                <span class="contact-v">sigmaperformances.com</span>
                             </div>
                             <div class="contact-row">
                                 <span class="contact-k" data-i18n="contact.location">Location</span>
@@ -1257,8 +1228,8 @@
                     </div>
 
                     <div class="contact-cta">
-                        <span class="response-tag" data-i18n="contact.response">We respond within 12 hours</span>
-                        <h3 data-i18n="contact.cta.title">Tell us what your machine is doing, and what it should be doing.</h3>
+                        <span class="response-tag" data-i18n="contact.response">I respond within 12 hours</span>
+                        <h3 data-i18n="contact.cta.title">Tell me what your machine is doing, and what it should be doing.</h3>
                         <p data-i18n="contact.cta.sub">Send your hardware, your symptoms, and what you have already tried. You will get a straight answer, even if the answer is that this will not help you.</p>
                         <a href="mailto:sigmaperformances.tech@gmail.com?subject=PC%20Optimization%20Inquiry" class="btn btn-primary" data-i18n="contact.cta.btn">Start the conversation</a>
                     </div>
@@ -1274,8 +1245,9 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <svg class="logo logo-lg" viewBox="0 0 48 48" aria-hidden="true">
-                        <rect width="48" height="48" rx="12" fill="#c9a84c" />
-                        <text x="24" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="19" fill="#0a0a0b" letter-spacing="-1.5">SP</text>
+                        <rect width="48" height="48" rx="11" fill="#c9a84c" />
+                        <path d="M21 14H13C9 14 6.5 16.5 6.5 20C6.5 23.5 9 25.5 13 25.5H16C20 25.5 22.5 28 22.5 31.5C22.5 35 20 37.5 16 37.5H8" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M22.5 37.5V14H29C34 14 37 17 37 21C37 25 34 28 29 28H22.5" stroke="#0a0a0b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                     <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
                     <p data-i18n="footer.brand.text">Measured, not guessed. Windows performance engineering built on research, not promises.</p>
@@ -1308,7 +1280,6 @@
                     <div class="footer-col">
                         <h4 data-i18n="footer.contactcol">Contact</h4>
                         <a href="mailto:sigmaperformances.tech@gmail.com" data-i18n="footer.email">Email</a>
-                        <a href="#top">sigmaperformances.com</a>
                         <a href="#contact" data-i18n="footer.location">Ottawa, ON</a>
                         <a href="#contact" data-i18n="footer.socials">Socials</a>
                     </div>
@@ -1376,25 +1347,25 @@
                 "nav.cta": "Book a session",
 
                 "hero.label": "Windows Performance Engineering",
-                "hero.title": "We don't sell the impossible. <span class=\"dim\">We sell the edge of what is actually true.</span>",
+                "hero.title": "I don't sell the impossible. <span class=\"dim\">I sell the edge of what is actually true.</span>",
                 "hero.sub": "Five years testing what the market sells. Five months of original research. More than ninety CPU parameters tested, fifty retained. No aim tweaks, no ping myths. Only what the machine can prove.",
                 "hero.btn.primary": "Book a session",
                 "hero.btn.secondary": "See pricing",
 
-                "stats.1": "CPU parameters tested",
-                "stats.2": "CPU parameters retained",
-                "stats.3": "Months of original research",
-                "stats.4": "Fake FPS claims",
+                "stats.1": "Years testing the market",
+                "stats.2": "CPU parameters tested",
+                "stats.3": "Retained after testing",
+                "stats.4": "Person behind it all",
 
                 "story.label": "01. Origin",
                 "story.title": "I paid eighty dollars. Then forty-five. Then fifteen. None of it worked, so I spent five months finding out why.",
                 "story.p1": "For five years I tested what the market sells: paid optimizations, free ones, YouTube guides, forum guides. Eventually I grew tired of seeing lies everywhere and decided to take the problem seriously.",
                 "story.p2": "I began by asking what actually causes performance issues. The answer kept pointing back to one component: the CPU. I expanded the power plan settings with a single command and found what most people never see. The processor exposes a remarkable number of tunable parameters in the Windows registry. I tested every one of them. I kept fifty. The rest caused problems.",
                 "story.p3": "Task Manager does not show everything, so I classified what genuinely consumes CPU resources. I started with the scanners: Windows Defender, Windows Update, and the services that hurt older machines most, such as SysMain and Superfetch. Then I moved to the smaller consumers. The debloat pass removes what keeps running in the background. On older devices, that is precisely what keeps them running well.",
-                "story.p4": "Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day and night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere.",
+                "story.p4": "Add the logic of how each tool is used to tune displays, controllers, mice and keyboards, and the whole project took five months of day and night work. I did not do it because I had to. I did it because I was tired of seeing lies everywhere. I work alone: no team, no middleman.",
                 "story.quote": "I'm a gamer myself. I built this on measurements, not promises.",
                 "story.quote.by": "Founder, Sigma Performances",
-                "story.no.title": "What we don't sell",
+                "story.no.title": "What I don't sell",
                 "story.no.1": "Aim tweaks",
                 "story.no.2": "Ping tweaks",
                 "story.no.3": "Placebo registry tweaks",
@@ -1406,21 +1377,18 @@
 
                 "method.label": "02. Method",
                 "method.title": "A process, not a promise.",
-                "method.sub": "Every session follows the same four phases. Nothing is guessed. Everything is measured.",
-                "method.1.title": "Diagnose",
-                "method.1.desc": "Baseline the machine. Identify what is genuinely consuming CPU, memory and input latency, not what a listicle says should.",
-                "method.2.title": "Rebuild",
-                "method.2.desc": "When it matters, a clean Windows install from an answer file. It does not debloat at the source. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.",
-                "method.3.title": "Tune",
-                "method.3.desc": "The CPU work happens in two passes. First, an optimization pass: power settings, heavy background services, device cleanup, telemetry, PowerCfg, and the full AC/DC processor tuning, with more than ninety parameters tested and fifty retained. Then a debloat pass. Display timings, controller polling and the input path are tuned separately.",
-                "method.4.title": "Verify",
-                "method.4.desc": "Re-measure. If a change does nothing measurable, it does not stay. That is the whole point.",
+                "method.sub": "Every session follows the same phases. Nothing is guessed. Everything is measured.",
+                "method.1.title": "Inspect",
+                "method.1.desc": "I navigate across the entire system and check what has already been modified. Then I ask: are there many existing tweaks, tools or scripts?",
+                "method.2.title": "Tune",
+                "method.2.desc": "I tune with PowerShell. CPU parameters first (more than ninety tested, fifty retained), then devices: monitor timings, controller polling, keyboard and mouse rates, through dedicated tools.",
+                "method.3.title": "Rebuild, when needed",
+                "method.3.desc": "If the system has been heavily modified, a clean Windows install from an answer file comes first. It skips the annoying setup steps, installs fully offline, and lets you pick the edition to activate later.",
 
                 "process.label": "03. The Process",
                 "process.title": "Two stages. One paid, one free.",
                 "process.sub": "The CPU work is split into two stages. The optimization stage is my original research, and that is what you pay for. The debloat stage is inspired by public projects, and it is free.",
                 "process.s1.tag": "Paid",
-                "process.s1.price": "$75",
                 "process.s1.title": "CPU Optimization and Resource Control",
                 "process.s1.desc": "The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Every module can be applied or reverted on its own.",
                 "process.s1.l1": "Windows Defender: disable or restore",
@@ -1434,7 +1402,6 @@
                 "process.s1.l9": "CPU optimization: AC/DC, more than ninety tested, fifty retained",
                 "process.s1.note": "Priced on the research behind it, not on the free community tools it complements.",
                 "process.s2.tag": "Free",
-                "process.s2.price": "Free",
                 "process.s2.title": "Debloat Pass",
                 "process.s2.desc": "Frees the CPU further by removing what Windows keeps running in the background. Inspired by public GitHub projects, credited, and not charged for.",
                 "process.s2.l1": "AppX package removal (Store and winget kept)",
@@ -1442,19 +1409,19 @@
                 "process.s2.l3": "Notifications and suggestions",
                 "process.s2.l4": "AI removal: Copilot, Recall, browser and Office AI",
                 "process.s2.note": "Inspired by public GitHub projects. Credited. No charge.",
-                "process.titus.note": "<strong>Chris Titus Tool is free.</strong> We use it for things like disabling Reserved Storage. His tool is free, so it is not billed either. Only my own work is.",
+                "process.titus.note": "<strong>Chris Titus Tool is free.</strong> I use it for things like disabling Reserved Storage. His tool is free, so it is not billed either. Only my own work is.",
 
                 "pricing.label": "04. Services and Pricing",
                 "pricing.title": "Transparent pricing. <span class=\"dim\">No bundles, no upsells.</span>",
+                "pricing.cad": "All prices are in Canadian dollars (CAD).",
                 "pricing.main": "Optimization",
                 "pricing.additional": "Additional Services",
                 "pricing.fps.note": "FPS gains depend on your PC's capabilities and are never promised. Going from 60 FPS to 400 FPS is impossible. Anyone selling that is selling a myth. The lowest achievable delay is guaranteed.",
-                "guarantee.line": "<strong>Our promise:</strong> if we cannot measure an improvement on your machine, you do not pay.",
 
                 "s.cpu.tag": "Flagship",
                 "s.cpu.price": "$75",
                 "s.cpu.title": "CPU Optimization",
-                "s.cpu.desc": "Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and we never invent them.",
+                "s.cpu.desc": "Registry-level tuning of fifty retained CPU parameters, chosen from more than ninety tested. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware, and I never invent them.",
                 "s.cpu.note": "Windows-based PCs and laptops. The price reflects original research. The debloat pass that comes with it is free.",
 
                 "s.monitor.price": "$5",
@@ -1493,7 +1460,7 @@
                 "s.fortnite.desc": "Edited gameplay montages. Scope and length determine the final price.",
 
                 "partner.title": "Partnership with repair shops and PC builders",
-                "partner.text": "We are open to helping repair shops and PC builders deliver professional Windows optimization using <span class=\"accent\">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance that is stable, repeatable and fast.",
+                "partner.text": "I am open to helping repair shops and PC builders deliver professional Windows optimization using <span class=\"accent\">answer files, Batch, PowerShell and tuning tools</span>. Extend hardware repairs with software performance that is stable, repeatable and fast.",
 
                 "faq.label": "05. FAQ",
                 "faq.title": "Questions, answered straight.",
@@ -1501,40 +1468,39 @@
                 "faq.q1": "What am I actually paying for?",
                 "faq.a1": "The research. Five years of testing and five months of original work on the CPU parameters. The free community tools that come with it are not billed.",
                 "faq.q2": "Can you guarantee FPS gains?",
-                "faq.a2": "No. The lowest achievable delay is guaranteed. FPS gains depend on your hardware, and we never invent them.",
+                "faq.a2": "No. The lowest achievable delay is guaranteed. FPS gains depend on your hardware, and I never invent them.",
                 "faq.q3": "Do you use aim or ping tweaks?",
-                "faq.a3": "No. We do not sell them, and we do not believe in them.",
+                "faq.a3": "No. I do not sell them, and I do not believe in them.",
                 "faq.q4": "How does a remote session work?",
-                "faq.a4": "Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. We do not touch your personal files.",
-                "faq.q5": "What if nothing improves?",
-                "faq.a5": "Then you do not pay. If we cannot measure an improvement, there is nothing to bill.",
+                "faq.a4": "Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.",
+                "faq.q5": "What gets modified on my system?",
+                "faq.a5": "Registry CPU parameters, power settings, background services, telemetry, and device polling rates through PowerShell and dedicated tools. Every module can be reverted.",
                 "faq.q6": "Do I need to reinstall Windows?",
                 "faq.a6": "Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.",
-                "faq.q7": "Is it safe?",
-                "faq.a7": "Yes. Every module can be reverted. We recommend a backup before any session, and you stay in control the whole time.",
+                "faq.q7": "Are the prices in Canadian dollars?",
+                "faq.a7": "Yes. Every price on this page is in Canadian dollars (CAD).",
                 "faq.q8": "Why are there no refunds?",
-                "faq.a8": "Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. That is why we offer a simpler promise: if we cannot improve anything measurable, you do not pay.",
+                "faq.a8": "Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. The research behind it is done before your session even starts, so there is nothing left to refund. If you are unsure, ask questions before booking.",
 
                 "policies.label": "06. Policies",
                 "policies.title": "The fine print, in plain language.",
-                "policies.sub": "Everything you should know before a session, written the way we would explain it in person.",
+                "policies.sub": "Everything you should know before a session, written the way I would explain it in person.",
                 "policies.refund.title": "Refund policy",
-                "policies.refund.text": "Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. That is why we offer a simpler promise: <strong>if we cannot improve anything measurable on your machine, you do not pay.</strong> After a completed session, no refunds are issued, because there is nothing left to return.",
+                "policies.refund.text": "Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. The research behind it is done before your session even starts, so there is nothing left to refund. If you are unsure, ask questions before booking.",
                 "policies.remote.title": "Remote session policy",
-                "policies.remote.text": "Sessions run through AnyDesk with your consent. You grant temporary access, supervise the whole session, and can disconnect at any time. We do not access personal files, we do not store your data, and we recommend backing up important data before any session.",
+                "policies.remote.text": "Sessions run through AnyDesk with your consent. You grant temporary access, supervise the whole session, and can disconnect at any time. I do not access personal files, I do not store your data, and I recommend backing up important data before any session.",
                 "policies.terms.title": "Terms in short",
-                "policies.terms.text": "You are responsible for your own data and system. We make measurable changes and revert anything that does not hold up. FPS gains are not promised. The lowest achievable delay is guaranteed.",
+                "policies.terms.text": "You are responsible for your own data and system. I make measurable changes and revert anything that does not hold up. FPS gains are not promised. The lowest achievable delay is guaranteed.",
 
                 "contact.label": "07. Contact",
                 "contact.title": "Let's measure your machine.",
                 "contact.sub": "One conversation. No pressure, no packages, no script.",
                 "contact.email": "Email",
-                "contact.web": "Website",
                 "contact.location": "Location",
                 "contact.location.value": "Ottawa, ON. Global reach.",
                 "contact.socials": "Socials, tap to copy",
-                "contact.response": "We respond within 12 hours",
-                "contact.cta.title": "Tell us what your machine is doing, and what it should be doing.",
+                "contact.response": "I respond within 12 hours",
+                "contact.cta.title": "Tell me what your machine is doing, and what it should be doing.",
                 "contact.cta.sub": "Send your hardware, your symptoms, and what you have already tried. You will get a straight answer, even if the answer is that this will not help you.",
                 "contact.cta.btn": "Start the conversation",
 
@@ -1573,25 +1539,25 @@
                 "nav.cta": "Réserver une session",
 
                 "hero.label": "Ingénierie de performance Windows",
-                "hero.title": "Nous ne vendons pas l'impossible. <span class=\"dim\">Nous vendons la limite de ce qui est réellement vrai.</span>",
+                "hero.title": "Je ne vends pas l'impossible. <span class=\"dim\">Je vends la limite de ce qui est réellement vrai.</span>",
                 "hero.sub": "Cinq ans à tester ce que le marché vend. Cinq mois de recherche originale. Plus de quatre-vingt-dix paramètres CPU testés, cinquante conservés. Aucun aim tweak, aucun mythe de ping. Uniquement ce que la machine peut prouver.",
                 "hero.btn.primary": "Réserver une session",
                 "hero.btn.secondary": "Voir les tarifs",
 
-                "stats.1": "Paramètres CPU testés",
-                "stats.2": "Paramètres CPU conservés",
-                "stats.3": "Mois de recherche originale",
-                "stats.4": "Fausses promesses de FPS",
+                "stats.1": "Années à tester le marché",
+                "stats.2": "Paramètres CPU testés",
+                "stats.3": "Conservés après tests",
+                "stats.4": "Personne derrière tout ça",
 
                 "story.label": "01. Origine",
                 "story.title": "J'ai payé quatre-vingts dollars. Puis quarante-cinq. Puis quinze. Rien de tout cela n'a fonctionné, alors j'ai passé cinq mois à comprendre pourquoi.",
                 "story.p1": "Pendant cinq ans, j'ai testé ce que le marché vend : optimisations payantes, gratuites, guides YouTube, guides de forums. J'ai fini par me lasser de voir des mensonges partout et j'ai décidé de prendre le problème au sérieux.",
                 "story.p2": "J'ai commencé par me demander ce qui cause réellement les problèmes de performance. La réponse pointait toujours vers un même composant : le CPU. J'ai étendu les paramètres du mode d'alimentation avec une seule commande et j'ai découvert ce que la plupart des gens ne voient jamais. Le processeur expose un nombre remarquable de paramètres réglables dans le registre Windows. Je les ai tous testés. J'en ai conservé cinquante. Les autres causaient des problèmes.",
                 "story.p3": "Le Gestionnaire des tâches ne montre pas tout, alors j'ai classé ce qui consomme réellement des ressources CPU. J'ai commencé par les scanners : Windows Defender, Windows Update, et les services qui pénalisent le plus les machines anciennes, comme SysMain et Superfetch. Puis je suis passé aux consommateurs plus légers. La passe de débloat retire ce qui continue de tourner en arrière-plan. Sur les appareils plus anciens, c'est précisément ce qui les maintient performants.",
-                "story.p4": "Ajoutez la logique d'utilisation de chaque outil pour régler écrans, manettes, souris et claviers, et l'ensemble du projet a demandé cinq mois de travail jour et nuit. Je ne l'ai pas fait par obligation. Je l'ai fait parce que j'étais las de voir des mensonges partout.",
+                "story.p4": "Ajoutez la logique d'utilisation de chaque outil pour régler écrans, manettes, souris et claviers, et l'ensemble du projet a demandé cinq mois de travail jour et nuit. Je ne l'ai pas fait par obligation. Je l'ai fait parce que j'étais las de voir des mensonges partout. Je travaille seul : pas d'équipe, pas d'intermédiaire.",
                 "story.quote": "Je suis moi-même joueur. J'ai construit cela sur des mesures, pas sur des promesses.",
                 "story.quote.by": "Fondateur, Sigma Performances",
-                "story.no.title": "Ce que nous ne vendons pas",
+                "story.no.title": "Ce que je ne vends pas",
                 "story.no.1": "Aim tweaks",
                 "story.no.2": "Ping tweaks",
                 "story.no.3": "Réglages placebo du registre",
@@ -1603,21 +1569,18 @@
 
                 "method.label": "02. Méthode",
                 "method.title": "Un processus, pas une promesse.",
-                "method.sub": "Chaque session suit les mêmes quatre phases. Rien n'est deviné. Tout est mesuré.",
-                "method.1.title": "Diagnostiquer",
-                "method.1.desc": "Établir une base de référence. Identifier ce qui consomme réellement CPU, mémoire et latence d'entrée, pas ce qu'une liste prétend.",
-                "method.2.title": "Reconstruire",
-                "method.2.desc": "Quand cela compte, une installation Windows propre depuis un fichier de réponse. Elle ne débloate pas à la source. Elle saute les étapes pénibles, installe Windows entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
-                "method.3.title": "Régler",
-                "method.3.desc": "Le travail CPU se fait en deux passes. D'abord une passe d'optimisation : alimentation, services lourds, nettoyage de périphériques, télémétrie, PowerCfg et le réglage complet AC/DC du processeur, avec plus de quatre-vingt-dix paramètres testés et cinquante conservés. Puis une passe de débloat. Les timings d'affichage, le polling des manettes et le chemin d'entrée sont réglés séparément.",
-                "method.4.title": "Vérifier",
-                "method.4.desc": "Re-mesurer. Si un changement ne produit rien de mesurable, il ne reste pas. C'est tout l'intérêt.",
+                "method.sub": "Chaque session suit les mêmes phases. Rien n'est deviné. Tout est mesuré.",
+                "method.1.title": "Inspecter",
+                "method.1.desc": "Je parcours l'ensemble du système et je vérifie ce qui a déjà été modifié. Puis je demande : y a-t-il déjà beaucoup de tweaks, d'outils ou de scripts ?",
+                "method.2.title": "Régler",
+                "method.2.desc": "Je règle avec PowerShell. D'abord les paramètres CPU (plus de quatre-vingt-dix testés, cinquante conservés), puis les périphériques : timings de l'écran, polling des manettes, taux du clavier et de la souris, via des outils dédiés.",
+                "method.3.title": "Reconstruire, au besoin",
+                "method.3.desc": "Si le système a été lourdement modifié, une installation Windows propre depuis un fichier de réponse passe d'abord. Elle saute les étapes de configuration, installe entièrement hors ligne et permet de choisir l'édition à activer plus tard.",
 
                 "process.label": "03. Le processus",
                 "process.title": "Deux étapes. Une payante, une gratuite.",
                 "process.sub": "Le travail CPU est divisé en deux étapes. L'étape d'optimisation est ma recherche originale, et c'est ce que vous payez. L'étape de débloat s'inspire de projets publics, et elle est gratuite.",
                 "process.s1.tag": "Payant",
-                "process.s1.price": "75 $",
                 "process.s1.title": "Optimisation CPU et contrôle des ressources",
                 "process.s1.desc": "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Chaque module peut être appliqué ou annulé séparément.",
                 "process.s1.l1": "Windows Defender : désactiver ou restaurer",
@@ -1631,7 +1594,6 @@
                 "process.s1.l9": "Optimisation CPU : AC/DC, plus de quatre-vingt-dix testés, cinquante conservés",
                 "process.s1.note": "Tarifé sur la recherche qui le sous-tend, pas sur les outils communautaires gratuits qu'il complète.",
                 "process.s2.tag": "Gratuit",
-                "process.s2.price": "Gratuit",
                 "process.s2.title": "Passe de débloat",
                 "process.s2.desc": "Libère davantage le CPU en retirant ce que Windows garde en arrière-plan. Inspiré de projets GitHub publics, crédité, et non facturé.",
                 "process.s2.l1": "Suppression des paquets AppX (Store et winget conservés)",
@@ -1639,19 +1601,19 @@
                 "process.s2.l3": "Notifications et suggestions",
                 "process.s2.l4": "Suppression de l'IA : Copilot, Recall, IA des navigateurs et d'Office",
                 "process.s2.note": "Inspiré de projets GitHub publics. Crédité. Aucun frais.",
-                "process.titus.note": "<strong>L'outil Chris Titus est gratuit.</strong> Nous l'utilisons pour des choses comme désactiver le stockage réservé. Son outil étant gratuit, il n'est pas facturé non plus. Seul mon propre travail l'est.",
+                "process.titus.note": "<strong>L'outil Chris Titus est gratuit.</strong> Je l'utilise pour des choses comme désactiver le stockage réservé. Son outil étant gratuit, il n'est pas facturé non plus. Seul mon propre travail l'est.",
 
                 "pricing.label": "04. Services et tarifs",
                 "pricing.title": "Des tarifs transparents. <span class=\"dim\">Aucun pack, aucune vente additionnelle.</span>",
+                "pricing.cad": "Tous les prix sont en dollars canadiens (CAD).",
                 "pricing.main": "Optimisation",
                 "pricing.additional": "Services additionnels",
                 "pricing.fps.note": "Les gains de FPS dépendent des capacités de votre PC et ne sont jamais promis. Passer de 60 FPS à 400 FPS est impossible. Quiconque vend cela vend un mythe. La latence la plus basse possible est garantie.",
-                "guarantee.line": "<strong>Notre promesse :</strong> si nous ne pouvons pas mesurer une amélioration sur votre machine, vous ne payez pas.",
 
                 "s.cpu.tag": "Phare",
                 "s.cpu.price": "75 $",
                 "s.cpu.title": "Optimisation CPU",
-                "s.cpu.desc": "Réglage au niveau du registre de cinquante paramètres CPU conservés, choisis parmi plus de quatre-vingt-dix testés. Latence réduite sur tout le système, garantie. Les gains de FPS dépendent de votre matériel, et nous n'en inventons jamais.",
+                "s.cpu.desc": "Réglage au niveau du registre de cinquante paramètres CPU conservés, choisis parmi plus de quatre-vingt-dix testés. Latence réduite sur tout le système, garantie. Les gains de FPS dépendent de votre matériel, et je n'en invente jamais.",
                 "s.cpu.note": "PC et ordinateurs portables Windows. Le prix reflète la recherche originale. La passe de débloat qui l'accompagne est gratuite.",
 
                 "s.monitor.price": "5 $",
@@ -1690,7 +1652,7 @@
                 "s.fortnite.desc": "Montages de gameplay édités. La portée et la durée déterminent le prix final.",
 
                 "partner.title": "Partenariat avec les ateliers de réparation et les assembleurs PC",
-                "partner.text": "Nous sommes ouverts à aider les ateliers de réparation et les assembleurs à livrer une optimisation Windows professionnelle avec <span class=\"accent\">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec de la performance logicielle stable, reproductible et rapide.",
+                "partner.text": "Je suis ouvert à aider les ateliers de réparation et les assembleurs à livrer une optimisation Windows professionnelle avec <span class=\"accent\">fichiers de réponse, Batch, PowerShell et outils de réglage</span>. Prolongez vos réparations matérielles avec de la performance logicielle stable, reproductible et rapide.",
 
                 "faq.label": "05. FAQ",
                 "faq.title": "Des questions, des réponses directes.",
@@ -1698,40 +1660,39 @@
                 "faq.q1": "Que payez-vous exactement ?",
                 "faq.a1": "La recherche. Cinq ans de tests et cinq mois de travail original sur les paramètres CPU. Les outils communautaires gratuits qui l'accompagnent ne sont pas facturés.",
                 "faq.q2": "Pouvez-vous garantir des gains de FPS ?",
-                "faq.a2": "Non. La latence la plus basse possible est garantie. Les gains de FPS dépendent de votre matériel, et nous ne les inventons jamais.",
+                "faq.a2": "Non. La latence la plus basse possible est garantie. Les gains de FPS dépendent de votre matériel, et je ne les invente jamais.",
                 "faq.q3": "Utilisez-vous des aim tweaks ou des ping tweaks ?",
-                "faq.a3": "Non. Nous ne les vendons pas, et nous n'y croyons pas.",
+                "faq.a3": "Non. Je ne les vends pas, et je n'y crois pas.",
                 "faq.q4": "Comment se déroule une session à distance ?",
-                "faq.a4": "Par AnyDesk, avec votre consentement. Vous supervisez toute la session et pouvez vous déconnecter à tout moment. Nous ne touchons pas à vos fichiers personnels.",
-                "faq.q5": "Et si rien ne s'améliore ?",
-                "faq.a5": "Alors vous ne payez pas. Si nous ne pouvons pas mesurer une amélioration, il n'y a rien à facturer.",
+                "faq.a4": "Par AnyDesk, avec votre consentement. Vous supervisez toute la session et pouvez vous déconnecter à tout moment. Je ne touche pas à vos fichiers personnels.",
+                "faq.q5": "Qu'est-ce qui est modifié sur mon système ?",
+                "faq.a5": "Les paramètres CPU du registre, l'alimentation, les services en arrière-plan, la télémétrie, et les taux de polling des périphériques via PowerShell et des outils dédiés. Chaque module peut être annulé.",
                 "faq.q6": "Dois-je réinstaller Windows ?",
                 "faq.a6": "Seulement si votre système a été lourdement modifié. Pour la plupart des machines, non. Une reconstruction propre est optionnelle, pas obligatoire.",
-                "faq.q7": "Est-ce sûr ?",
-                "faq.a7": "Oui. Chaque module peut être annulé. Nous recommandons une sauvegarde avant toute session, et vous gardez le contrôle du début à la fin.",
+                "faq.q7": "Les prix sont-ils en dollars canadiens ?",
+                "faq.a7": "Oui. Tous les prix de cette page sont en dollars canadiens (CAD).",
                 "faq.q8": "Pourquoi n'y a-t-il pas de remboursement ?",
-                "faq.a8": "L'optimisation est un service, pas un produit. Une fois le travail effectué et mesuré, il ne peut pas être retourné. C'est pourquoi nous offrons une promesse plus simple : si nous ne pouvons améliorer rien de mesurable, vous ne payez pas.",
+                "faq.a8": "L'optimisation est un service, pas un produit. Une fois le travail effectué et mesuré, il ne peut pas être retourné. La recherche derrière est faite avant même votre session, donc il n'y a rien à rembourser. En cas de doute, posez vos questions avant de réserver.",
 
                 "policies.label": "06. Politiques",
                 "policies.title": "Les petites lignes, en langage clair.",
-                "policies.sub": "Tout ce que vous devez savoir avant une session, écrit comme nous l'expliquerions en personne.",
+                "policies.sub": "Tout ce que vous devez savoir avant une session, écrit comme je l'expliquerais en personne.",
                 "policies.refund.title": "Politique de remboursement",
-                "policies.refund.text": "L'optimisation est un service, pas un produit. Une fois le travail effectué et mesuré, il ne peut pas être retourné. C'est pourquoi nous offrons une promesse plus simple : <strong>si nous ne pouvons améliorer rien de mesurable sur votre machine, vous ne payez pas.</strong> Après une session terminée, aucun remboursement n'est émis, car il n'y a plus rien à retourner.",
+                "policies.refund.text": "L'optimisation est un service, pas un produit. Une fois le travail effectué et mesuré, il ne peut pas être retourné. La recherche derrière est faite avant même votre session, donc il n'y a rien à rembourser. En cas de doute, posez vos questions avant de réserver.",
                 "policies.remote.title": "Politique de session à distance",
-                "policies.remote.text": "Les sessions se déroulent via AnyDesk avec votre consentement. Vous accordez un accès temporaire, supervisez toute la session et pouvez vous déconnecter à tout moment. Nous n'accédons pas aux fichiers personnels, nous ne stockons pas vos données, et nous recommandons de sauvegarder les données importantes avant toute session.",
+                "policies.remote.text": "Les sessions se déroulent via AnyDesk avec votre consentement. Vous accordez un accès temporaire, supervisez toute la session et pouvez vous déconnecter à tout moment. Je n'accède pas aux fichiers personnels, je ne stocke pas vos données, et je recommande de sauvegarder les données importantes avant toute session.",
                 "policies.terms.title": "Conditions en bref",
-                "policies.terms.text": "Vous êtes responsable de vos propres données et de votre système. Nous apportons des changements mesurables et annulons tout ce qui ne tient pas. Les gains de FPS ne sont pas promis. La latence la plus basse possible est garantie.",
+                "policies.terms.text": "Vous êtes responsable de vos propres données et de votre système. J'apporte des changements mesurables et j'annule tout ce qui ne tient pas. Les gains de FPS ne sont pas promis. La latence la plus basse possible est garantie.",
 
                 "contact.label": "07. Contact",
                 "contact.title": "Mesurons votre machine.",
                 "contact.sub": "Une conversation. Sans pression, sans forfaits, sans script.",
                 "contact.email": "Courriel",
-                "contact.web": "Site web",
                 "contact.location": "Localisation",
                 "contact.location.value": "Ottawa, ON. Portée mondiale.",
                 "contact.socials": "Réseaux, appuyez pour copier",
-                "contact.response": "Nous répondons sous 12 heures",
-                "contact.cta.title": "Dites-nous ce que fait votre machine, et ce qu'elle devrait faire.",
+                "contact.response": "Je réponds sous 12 heures",
+                "contact.cta.title": "Dites-moi ce que fait votre machine, et ce qu'elle devrait faire.",
                 "contact.cta.sub": "Envoyez votre matériel, vos symptômes et ce que vous avez déjà essayé. Vous obtiendrez une réponse directe, même si la réponse est que cela ne vous aidera pas.",
                 "contact.cta.btn": "Démarrer la conversation",
 

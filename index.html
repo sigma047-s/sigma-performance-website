@@ -922,7 +922,7 @@
                     <article class="method-card">
                         <span class="method-num">02</span>
                         <h3 data-i18n="method.2.title">Tune</h3>
-                        <p data-i18n="method.2.desc">The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings, controller polling, keyboard and mouse, depends on whether the client asked for those services.</p>
+                        <p data-i18n="method.2.desc">The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings and controller, keyboard and mouse polling, depends on whether the client asked for those services.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-num">03</span>
@@ -946,7 +946,7 @@
                             <span class="process-tag" data-i18n="process.s1.tag">Paid</span>
                         </div>
                         <h3 data-i18n="process.s1.title">CPU Optimization and Resource Control</h3>
-                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work.</p>
+                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work. Every module is optional. If you want Windows Defender left enabled, I skip it.</p>
                         <ul class="feature-list">
                             <li data-i18n="process.s1.l1">Windows Defender: disable</li>
                             <li data-i18n="process.s1.l2">Windows Update: disable</li>
@@ -1101,20 +1101,20 @@
                         <p data-i18n="faq.a2">No. What I guarantee is the lowest achievable delay. FPS gains vary by hardware, and I won't pretend otherwise.</p>
                     </div>
                     <div class="faq-item">
+                        <h3 data-i18n="faq.q3">Can I keep Windows Defender enabled?</h3>
+                        <p data-i18n="faq.a3">Yes. Every module is optional. If you want Windows Defender, Windows Update, Search History, Windows Search Indexer, or SysMain/Superfetch left enabled, I skip them.</p>
+                    </div>
+                    <div class="faq-item">
                         <h3 data-i18n="faq.q4">How does a remote session work?</h3>
                         <p data-i18n="faq.a4">Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.</p>
                     </div>
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q6">Do I need to reinstall Windows?</h3>
-                        <p data-i18n="faq.a6">Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.</p>
+                        <h3 data-i18n="faq.q5">Do I need to reinstall Windows?</h3>
+                        <p data-i18n="faq.a5">Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.</p>
                     </div>
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q7">Are the prices in Canadian dollars?</h3>
-                        <p data-i18n="faq.a7">Yes. Every price on this page is in Canadian dollars (CAD).</p>
-                    </div>
-                    <div class="faq-item">
-                        <h3 data-i18n="faq.q8">Why are there no refunds?</h3>
-                        <p data-i18n="faq.a8">Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. The research behind it is done before your session even starts, so there is nothing left to refund. If you are unsure, ask questions before booking.</p>
+                        <h3 data-i18n="faq.q6">Are the prices in Canadian dollars?</h3>
+                        <p data-i18n="faq.a6">Yes. Every price on this page is in Canadian dollars (CAD).</p>
                     </div>
                 </div>
             </div>
@@ -1334,7 +1334,7 @@
                 "method.1.title": "Inspect",
                 "method.1.desc": "I navigate across the entire system and check what has already been modified. I ask whether many tweaks, tools or scripts are already in place. If there is any doubt about tweaks from a previous session, I tell the client to reset.",
                 "method.2.title": "Tune",
-                "method.2.desc": "The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings, controller polling, keyboard and mouse, depends on whether the client asked for those services.",
+                "method.2.desc": "The CPU work runs in two passes: my paid optimization stage and the free debloat pass. Everything is done in PowerShell, from power-settings parameters to background services. What follows, such as monitor timings and controller, keyboard and mouse polling, depends on whether the client asked for those services.",
                 "method.3.title": "Rebuild, when needed",
                 "method.3.desc": "If the system has been heavily modified, the client can ask me to use my answer file for five dollars, or reset themselves. Either way, the goal is a clean starting point.",
 
@@ -1343,7 +1343,7 @@
                 "process.sub": "The CPU work is split into two stages. The optimization stage is my original research, and that is what you pay for. The debloat stage is inspired by public projects, and it is free.",
                 "process.s1.tag": "Paid",
                 "process.s1.title": "CPU Optimization and Resource Control",
-                "process.s1.desc": "The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work.",
+                "process.s1.desc": "The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work. Every module is optional. If you want Windows Defender left enabled, I skip it.",
                 "process.s1.l1": "Windows Defender: disable",
                 "process.s1.l2": "Windows Update: disable",
                 "process.s1.l3": "Search History: disable and clear",
@@ -1422,14 +1422,14 @@
                 "faq.a1": "The research behind it. Everything was tested, measured, and chosen before your session. The free community tools that come with it are not billed.",
                 "faq.q2": "Can you guarantee FPS gains?",
                 "faq.a2": "No. What I guarantee is the lowest achievable delay. FPS gains vary by hardware, and I won't pretend otherwise.",
+                "faq.q3": "Can I keep Windows Defender enabled?",
+                "faq.a3": "Yes. Every module is optional. If you want Windows Defender, Windows Update, Search History, Windows Search Indexer, or SysMain/Superfetch left enabled, I skip them.",
                 "faq.q4": "How does a remote session work?",
                 "faq.a4": "Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.",
-                "faq.q6": "Do I need to reinstall Windows?",
-                "faq.a6": "Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.",
-                "faq.q7": "Are the prices in Canadian dollars?",
-                "faq.a7": "Yes. Every price on this page is in Canadian dollars (CAD).",
-                "faq.q8": "Why are there no refunds?",
-                "faq.a8": "Optimization is a service, not a product. Once the work is done and measured, it cannot be returned. The research behind it is done before your session even starts, so there is nothing left to refund. If you are unsure, ask questions before booking.",
+                "faq.q5": "Do I need to reinstall Windows?",
+                "faq.a5": "Only if your system has been heavily modified. For most machines, no. A clean rebuild is optional, not required.",
+                "faq.q6": "Are the prices in Canadian dollars?",
+                "faq.a6": "Yes. Every price on this page is in Canadian dollars (CAD).",
 
                 "policies.label": "06. Policies",
                 "policies.title": "The fine print, in plain language.",
@@ -1517,7 +1517,7 @@
                 "method.1.title": "Inspecter",
                 "method.1.desc": "Je parcours l'ensemble du système et je vérifie ce qui a déjà été modifié. Je demande s'il y a déjà beaucoup de tweaks, d'outils ou de scripts. En cas de doute sur des tweaks d'une session précédente, je demande au client de réinitialiser.",
                 "method.2.title": "Régler",
-                "method.2.desc": "Le travail CPU se fait en deux passes : mon étape d'optimisation payante et la passe de débloat gratuite. Tout se fait dans PowerShell, des paramètres d'alimentation aux services en arrière-plan. Ce qui suit, comme les timings de l'écran, le polling des manettes, le clavier et la souris, dépend de si le client a demandé ces services.",
+                "method.2.desc": "Le travail CPU se fait en deux passes : mon étape d'optimisation payante et la passe de débloat gratuite. Tout se fait dans PowerShell, des paramètres d'alimentation aux services en arrière-plan. Ce qui suit, comme les timings de l'écran et le polling des manettes, claviers et souris, dépend de si le client a demandé ces services.",
                 "method.3.title": "Reconstruire, au besoin",
                 "method.3.desc": "Si le système a été lourdement modifié, le client peut me demander d'utiliser mon fichier de réponse pour cinq dollars, ou réinitialiser lui-même. Dans les deux cas, le but est un point de départ propre.",
 
@@ -1526,7 +1526,7 @@
                 "process.sub": "Le travail CPU est divisé en deux étapes. L'étape d'optimisation est ma recherche originale, et c'est ce que vous payez. L'étape de débloat s'inspire de projets publics, et elle est gratuite.",
                 "process.s1.tag": "Payant",
                 "process.s1.title": "Optimisation CPU et contrôle des ressources",
-                "process.s1.desc": "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Tout se fait dans PowerShell, et chaque changement est mesuré et connu pour fonctionner.",
+                "process.s1.desc": "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Tout se fait dans PowerShell, et chaque changement est mesuré et connu pour fonctionner. Chaque module est optionnel. Si vous voulez laisser Windows Defender activé, je le saute.",
                 "process.s1.l1": "Windows Defender : désactiver",
                 "process.s1.l2": "Windows Update : désactiver",
                 "process.s1.l3": "Historique de recherche : désactiver et effacer",
@@ -1605,14 +1605,14 @@
                 "faq.a1": "La recherche derrière. Tout a été testé, mesuré et choisi avant votre session. Les outils communautaires gratuits qui l'accompagnent ne sont pas facturés.",
                 "faq.q2": "Pouvez-vous garantir des gains de FPS ?",
                 "faq.a2": "Non. Ce que je garantis, c'est la latence la plus basse possible. Les gains de FPS varient selon le matériel, et je ne prétendrai pas le contraire.",
+                "faq.q3": "Puis-je garder Windows Defender activé ?",
+                "faq.a3": "Oui. Chaque module est optionnel. Si vous voulez Windows Defender, Windows Update, l'historique de recherche, l'indexeur Windows Search ou SysMain/Superfetch laissés activés, je les saute.",
                 "faq.q4": "Comment se déroule une session à distance ?",
                 "faq.a4": "Par AnyDesk, avec votre consentement. Vous supervisez toute la session et pouvez vous déconnecter à tout moment. Je ne touche pas à vos fichiers personnels.",
-                "faq.q6": "Dois-je réinstaller Windows ?",
-                "faq.a6": "Seulement si votre système a été lourdement modifié. Pour la plupart des machines, non. Une reconstruction propre est optionnelle, pas obligatoire.",
-                "faq.q7": "Les prix sont-ils en dollars canadiens ?",
-                "faq.a7": "Oui. Tous les prix de cette page sont en dollars canadiens (CAD).",
-                "faq.q8": "Pourquoi n'y a-t-il pas de remboursement ?",
-                "faq.a8": "L'optimisation est un service, pas un produit. Une fois le travail effectué et mesuré, il ne peut pas être retourné. La recherche derrière est faite avant même votre session, donc il n'y a rien à rembourser. En cas de doute, posez vos questions avant de réserver.",
+                "faq.q5": "Dois-je réinstaller Windows ?",
+                "faq.a5": "Seulement si votre système a été lourdement modifié. Pour la plupart des machines, non. Une reconstruction propre est optionnelle, pas obligatoire.",
+                "faq.q6": "Les prix sont-ils en dollars canadiens ?",
+                "faq.a6": "Oui. Tous les prix de cette page sont en dollars canadiens (CAD).",
 
                 "policies.label": "06. Politiques",
                 "policies.title": "Les petites lignes, en langage clair.",
@@ -1666,12 +1666,44 @@
         let currentLang = "en";
 
         function applyTranslations() {
-            document.querySelectorAll("[data-i18n]").forEach(function(el) {
+            // Save anchor: find the i18n element closest to the top of the viewport
+            let anchor = null;
+            let anchorTop = 0;
+            let anchorDist = Infinity;
+            const els = document.querySelectorAll("[data-i18n]");
+            for (let i = 0; i < els.length; i++) {
+                const el = els[i];
+                const rect = el.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                    const dist = Math.abs(rect.top);
+                    if (dist < anchorDist) {
+                        anchorDist = dist;
+                        anchor = el;
+                        anchorTop = rect.top;
+                    }
+                }
+            }
+
+            // Apply translations
+            els.forEach(function(el) {
                 const key = el.getAttribute("data-i18n");
                 const langData = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
                 const value = langData[key] || TRANSLATIONS.en[key] || key;
                 el.innerHTML = value;
             });
+
+            // Restore visual position: compensate for any layout shift above the anchor
+            if (anchor) {
+                const newTop = anchor.getBoundingClientRect().top;
+                const shift = newTop - anchorTop;
+                if (Math.abs(shift) > 0.5) {
+                    const root = document.documentElement;
+                    const prev = root.style.scrollBehavior;
+                    root.style.scrollBehavior = "auto";
+                    window.scrollTo(0, window.scrollY + shift);
+                    root.style.scrollBehavior = prev;
+                }
+            }
         }
 
         function setLanguage(lang) {

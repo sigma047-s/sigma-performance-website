@@ -6,14 +6,11 @@
     <title>Sigma Performances — Windows Performance Engineering</title>
     <meta name="description" content="Windows performance engineering built on original research, not on promises. No aim tweaks, no ping myths. Only what the machine can prove." />
     <meta name="theme-color" content="#0a0a0b" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2 L58 16 V48 L32 62 L6 48 V16 Z' fill='%23c9a84c'/%3E%3Cg stroke='%230a0a0b' stroke-width='5' stroke-linecap='square' stroke-linejoin='miter' fill='none'%3E%3Cpath d='M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2 L58 16 V48 L32 62 L6 48 V16 Z' fill='%23d9b95c'/%3E%3Cg stroke='%230a0a0b' stroke-width='6' stroke-linecap='square' stroke-linejoin='miter' fill='none'%3E%3Cpath d='M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33'/%3E%3C/g%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        /* ============================================================
-           TOKENS
-           ============================================================ */
         :root {
             --bg: #0a0a0b;
             --surface: #141416;
@@ -31,10 +28,6 @@
             --maxw: 1120px;
             --gutter: 24px;
         }
-
-        /* ============================================================
-           RESET
-           ============================================================ */
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         html {
             scroll-behavior: smooth;
@@ -55,731 +48,160 @@
         a { color: inherit; text-decoration: none; }
         button, select { font: inherit; }
         ::selection { background: rgba(201, 168, 76, .25); color: var(--text); }
-        :focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-            border-radius: 4px;
-        }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-        /* ============================================================
-           LAYOUT
-           ============================================================ */
-        .container {
-            width: 100%;
-            max-width: var(--maxw);
-            margin-inline: auto;
-            padding-inline: var(--gutter);
-        }
+        .container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
         section { padding: 96px 0; }
 
-        /* ============================================================
-           TYPOGRAPHY
-           ============================================================ */
-        h1, h2, h3, h4 {
-            color: var(--text);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-        }
-        .section-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-3);
-            margin-bottom: 12px;
-        }
+        h1, h2, h3, h4 { color: var(--text); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+        .section-label { display: block; font-size: 13px; font-weight: 500; color: var(--text-3); margin-bottom: 12px; }
         .dim { color: var(--text-2); }
         .hl { color: var(--accent); font-weight: 500; }
 
-        /* ============================================================
-           BUTTONS
-           ============================================================ */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: background .2s ease, border-color .2s ease, color .2s ease;
-            white-space: nowrap;
-        }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: background .2s ease, border-color .2s ease, color .2s ease; white-space: nowrap; }
         .btn-primary { background: var(--accent); color: #0a0a0b; }
         .btn-primary:hover { background: var(--accent-hi); }
-        .btn-secondary {
-            background: transparent;
-            color: var(--text);
-            border-color: var(--border-2);
-        }
-        .btn-secondary:hover {
-            border-color: var(--text-3);
-            background: var(--surface);
-        }
+        .btn-secondary { background: transparent; color: var(--text); border-color: var(--border-2); }
+        .btn-secondary:hover { border-color: var(--text-3); background: var(--surface); }
         .btn-sm { padding: 8px 16px; font-size: 13px; }
 
-        /* ============================================================
-           LOGO
-           ============================================================ */
         .logo { width: 32px; height: 32px; flex-shrink: 0; }
         .logo-lg { width: 40px; height: 40px; }
 
-        /* ============================================================
-           NAV
-           ============================================================ */
-        .nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(10, 10, 11, .82);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-        }
-        .nav-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-            gap: 24px;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .brand-text {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: 0.02em;
-            white-space: nowrap;
-        }
+        .nav { position: sticky; top: 0; z-index: 100; background: rgba(10, 10, 11, .82); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+        .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .brand-text { font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; white-space: nowrap; }
         .brand-accent { color: var(--accent); }
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            margin-right: auto;
-        }
-        .nav-links a {
-            font-size: 14px;
-            color: var(--text-2);
-            transition: color .2s ease;
-        }
+        .nav-links { display: flex; gap: 32px; margin-right: auto; }
+        .nav-links a { font-size: 14px; color: var(--text-2); transition: color .2s ease; }
         .nav-links a:hover { color: var(--text); }
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .lang select {
-            appearance: none;
-            -webkit-appearance: none;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 6px 24px 6px 10px;
-            font-size: 12px;
-            color: var(--text-2);
-            cursor: pointer;
-            outline: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%236e6e73'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 8px center;
-            background-size: 8px 5px;
-        }
+        .nav-right { display: flex; align-items: center; gap: 10px; }
+        .lang select { appearance: none; -webkit-appearance: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 24px 6px 10px; font-size: 12px; color: var(--text-2); cursor: pointer; outline: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%236e6e73'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 8px 5px; }
         .lang select:hover { border-color: var(--border-2); color: var(--text); }
         .lang select option { background: var(--surface); color: var(--text); }
 
-        /* ============================================================
-           HERO
-           ============================================================ */
         .hero { padding: 128px 0 96px; }
-        .hero-label {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-3);
-            margin-bottom: 20px;
-        }
-        .hero h1 {
-            font-size: clamp(40px, 6vw, 72px);
-            font-weight: 700;
-            letter-spacing: -0.035em;
-            line-height: 1.05;
-            max-width: 16ch;
-            margin-bottom: 24px;
-        }
-        .hero-sub {
-            font-size: clamp(16px, 1.6vw, 19px);
-            color: var(--text-2);
-            max-width: 62ch;
-            line-height: 1.55;
-            margin-bottom: 32px;
-        }
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .hero-label { font-size: 13px; font-weight: 500; color: var(--text-3); margin-bottom: 20px; }
+        .hero h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; max-width: 16ch; margin-bottom: 24px; }
+        .hero-sub { font-size: clamp(16px, 1.6vw, 19px); color: var(--text-2); max-width: 62ch; line-height: 1.55; margin-bottom: 32px; }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-        /* ============================================================
-           STORY
-           ============================================================ */
-        .story-grid {
-            display: grid;
-            grid-template-columns: 1.2fr .8fr;
-            gap: 64px;
-            align-items: start;
-        }
-        .story h2 {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 24px;
-        }
-        .story p {
-            font-size: 16px;
-            color: var(--text-2);
-            line-height: 1.7;
-            margin-bottom: 16px;
-        }
+        .story-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: start; }
+        .story h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 24px; }
+        .story p { font-size: 16px; color: var(--text-2); line-height: 1.7; margin-bottom: 16px; }
         .story p:last-of-type { margin-bottom: 0; }
-        .story blockquote {
-            margin-top: 32px;
-            padding: 24px;
-            background: var(--surface);
-            border-radius: var(--radius);
-            font-size: 18px;
-            color: var(--text);
-            line-height: 1.5;
-        }
-        .story blockquote cite {
-            display: block;
-            font-style: normal;
-            font-size: 13px;
-            color: var(--text-3);
-            margin-top: 10px;
-        }
+        .story blockquote { margin-top: 32px; padding: 24px; background: var(--surface); border-radius: var(--radius); font-size: 18px; color: var(--text); line-height: 1.5; }
+        .story blockquote cite { display: block; font-style: normal; font-size: 13px; color: var(--text-3); margin-top: 10px; }
 
-        .no-list {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 24px;
-        }
-        .no-list h3 {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-3);
-            margin-bottom: 16px;
-        }
-        .no-list ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .no-list li {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.5;
-        }
-        .no-list li::before {
-            content: '✕';
-            color: var(--text-3);
-            font-size: 10px;
-            margin-top: 4px;
-            flex-shrink: 0;
-        }
+        .no-list { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+        .no-list h3 { font-size: 14px; font-weight: 500; color: var(--text-3); margin-bottom: 16px; }
+        .no-list ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .no-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text-2); line-height: 1.5; }
+        .no-list li::before { content: '✕'; color: var(--text-3); font-size: 10px; margin-top: 4px; flex-shrink: 0; }
 
-        /* ============================================================
-           BUILT FOR
-           ============================================================ */
         .built-for { padding: 48px 0; }
-        .built-for p {
-            font-size: 15px;
-            color: var(--text-2);
-            line-height: 1.6;
-        }
+        .built-for p { font-size: 15px; color: var(--text-2); line-height: 1.6; }
 
-        /* ============================================================
-           METHOD
-           ============================================================ */
-        .method h2 {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 12px;
-        }
-        .method-sub {
-            font-size: 16px;
-            color: var(--text-2);
-            max-width: 52ch;
-            margin-bottom: 48px;
-        }
-        .method-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-        .method-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 24px;
-        }
-        .method-num {
-            display: block;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-3);
-            letter-spacing: 0.04em;
-            margin-bottom: 14px;
-        }
-        .method-card h3 {
-            font-size: 17px;
-            margin-bottom: 8px;
-        }
-        .method-card p {
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.55;
-        }
+        .method h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 12px; }
+        .method-sub { font-size: 16px; color: var(--text-2); max-width: 52ch; margin-bottom: 48px; }
+        .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .method-card { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+        .method-num { display: block; font-size: 12px; font-weight: 500; color: var(--text-3); letter-spacing: 0.04em; margin-bottom: 14px; }
+        .method-card h3 { font-size: 17px; margin-bottom: 8px; }
+        .method-card p { font-size: 14px; color: var(--text-2); line-height: 1.55; }
 
-        /* ============================================================
-           PROCESS
-           ============================================================ */
-        .process h2 {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 12px;
-        }
-        .process-sub {
-            font-size: 16px;
-            color: var(--text-2);
-            max-width: 60ch;
-            margin-bottom: 48px;
-        }
-        .process-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        .process-card {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
-        }
-        .process-card.featured {
-            background: linear-gradient(180deg, rgba(201, 168, 76, .06), var(--surface));
-        }
-        .process-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 8px;
-        }
-        .process-tag {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-3);
-        }
-        .process-card h3 {
-            font-size: 20px;
-            margin: 8px 0;
-        }
-        .process-desc {
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.55;
-            margin-bottom: 24px;
-        }
-        .feature-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            flex: 1;
-        }
-        .feature-list li {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.5;
-        }
-        .feature-list li::before {
-            content: '✓';
-            color: var(--green);
-            font-size: 12px;
-            margin-top: 3px;
-            flex-shrink: 0;
-        }
-        .process-note {
-            font-size: 12px;
-            color: var(--text-3);
-            margin-top: 20px;
-            line-height: 1.5;
-        }
-        .pricing-note {
-            font-size: 13px;
-            color: var(--text-3);
-            line-height: 1.6;
-            margin-top: 24px;
-            max-width: 70ch;
-        }
+        .process h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 12px; }
+        .process-sub { font-size: 16px; color: var(--text-2); max-width: 60ch; margin-bottom: 48px; }
+        .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .process-card { background: var(--surface); border-radius: var(--radius-lg); padding: 32px; display: flex; flex-direction: column; }
+        .process-card.featured { background: linear-gradient(180deg, rgba(201, 168, 76, .06), var(--surface)); }
+        .process-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+        .process-tag { font-size: 12px; font-weight: 500; color: var(--text-3); }
+        .process-card h3 { font-size: 20px; margin: 8px 0; }
+        .process-desc { font-size: 14px; color: var(--text-2); line-height: 1.55; margin-bottom: 24px; }
+        .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .feature-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text-2); line-height: 1.5; }
+        .feature-list li::before { content: '✓'; color: var(--green); font-size: 12px; margin-top: 3px; flex-shrink: 0; }
+        .process-note { font-size: 12px; color: var(--text-3); margin-top: 20px; line-height: 1.5; }
+        .pricing-note { font-size: 13px; color: var(--text-3); line-height: 1.6; margin-top: 24px; max-width: 70ch; }
 
-        /* ============================================================
-           PRICING
-           ============================================================ */
-        .pricing h2 {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 12px;
-        }
-        .pricing-group-title {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-3);
-            margin-bottom: 16px;
-            margin-top: 40px;
-        }
+        .pricing h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 12px; }
+        .pricing-group-title { font-size: 13px; font-weight: 500; color: var(--text-3); margin-bottom: 16px; margin-top: 40px; }
         .pricing-group-title:first-of-type { margin-top: 0; }
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-        .price-card {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-        }
-        .price-card.featured {
-            background: linear-gradient(180deg, rgba(201, 168, 76, .06), var(--surface));
-        }
-        .price-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 4px;
-        }
-        .price-tag {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--accent);
-        }
-        .price-amount {
-            font-size: 28px;
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: -0.02em;
-            font-variant-numeric: tabular-nums;
-        }
+        .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .price-card { background: var(--surface); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; }
+        .price-card.featured { background: linear-gradient(180deg, rgba(201, 168, 76, .06), var(--surface)); }
+        .price-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+        .price-tag { font-size: 12px; font-weight: 500; color: var(--accent); }
+        .price-amount { font-size: 28px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
         .price-amount.free { color: var(--green); }
-        .price-card h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-        }
-        .price-desc {
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.55;
-            flex: 1;
-        }
-        .price-note {
-            font-size: 12px;
-            color: var(--text-3);
-            margin-top: 16px;
-            line-height: 1.5;
-        }
+        .price-card h3 { font-size: 18px; margin-bottom: 8px; }
+        .price-desc { font-size: 14px; color: var(--text-2); line-height: 1.55; flex: 1; }
+        .price-note { font-size: 12px; color: var(--text-3); margin-top: 16px; line-height: 1.5; }
 
         .additional-list { list-style: none; }
-        .additional-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-            padding: 20px 0;
-        }
-        .additional-list h4 {
-            font-size: 15px;
-            font-weight: 500;
-            margin-bottom: 2px;
-        }
-        .additional-list p {
-            font-size: 13px;
-            color: var(--text-3);
-            line-height: 1.5;
-        }
-        .additional-list .amount {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text);
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-        }
+        .additional-list li { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 0; }
+        .additional-list h4 { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+        .additional-list p { font-size: 13px; color: var(--text-3); line-height: 1.5; }
+        .additional-list .amount { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
         .additional-list .amount.free { color: var(--green); }
 
-        /* ============================================================
-           PARTNER
-           ============================================================ */
-        .partner {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 32px;
-        }
-        .partner h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-        }
-        .partner p {
-            font-size: 15px;
-            color: var(--text-2);
-            line-height: 1.65;
-            max-width: 72ch;
-        }
+        .partner { background: var(--surface); border-radius: var(--radius); padding: 32px; }
+        .partner h3 { font-size: 20px; margin-bottom: 10px; }
+        .partner p { font-size: 15px; color: var(--text-2); line-height: 1.65; max-width: 72ch; }
         .partner .accent { color: var(--accent); }
 
-        /* ============================================================
-           FAQ
-           ============================================================ */
-        .faq h2 {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 12px;
-        }
-        .faq-sub {
-            font-size: 16px;
-            color: var(--text-2);
-            max-width: 52ch;
-            margin-bottom: 48px;
-        }
-        .faq-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-        .faq-item {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 24px;
-        }
-        .faq-item h3 {
-            font-size: 16px;
-            margin-bottom: 8px;
-            line-height: 1.3;
-        }
-        .faq-item p {
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.6;
-        }
+        .faq h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 12px; }
+        .faq-sub { font-size: 16px; color: var(--text-2); max-width: 52ch; margin-bottom: 48px; }
+        .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .faq-item { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+        .faq-item h3 { font-size: 16px; margin-bottom: 8px; line-height: 1.3; }
+        .faq-item p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
 
-        /* ============================================================
-           POLICIES
-           ============================================================ */
-        .policies h2 {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 12px;
-        }
-        .policies-sub {
-            font-size: 16px;
-            color: var(--text-2);
-            max-width: 56ch;
-            margin-bottom: 48px;
-        }
-        .policy-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-        .policy-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 28px;
-        }
-        .policy-card h3 {
-            font-size: 17px;
-            margin-bottom: 10px;
-        }
-        .policy-card p {
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.65;
-        }
-        .policy-card p strong { color: var(--text); font-weight: 500; }
+        .policies h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 12px; }
+        .policies-sub { font-size: 16px; color: var(--text-2); max-width: 56ch; margin-bottom: 48px; }
+        .policy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .policy-card { background: var(--surface); border-radius: var(--radius); padding: 28px; }
+        .policy-card h3 { font-size: 17px; margin-bottom: 10px; }
+        .policy-card p { font-size: 14px; color: var(--text-2); line-height: 1.65; }
 
-        /* ============================================================
-           CONTACT
-           ============================================================ */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            gap: 64px;
-            align-items: start;
-        }
-        .contact h2 {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 12px;
-        }
-        .contact-sub {
-            font-size: 16px;
-            color: var(--text-2);
-            margin-bottom: 28px;
-            max-width: 52ch;
-        }
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .contact-row {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .contact-k {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-3);
-        }
-        .contact-v {
-            font-size: 15px;
-            color: var(--text);
-        }
+        .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: start; }
+        .contact h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 12px; }
+        .contact-sub { font-size: 16px; color: var(--text-2); margin-bottom: 28px; max-width: 52ch; }
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+        .contact-row { display: flex; flex-direction: column; gap: 4px; }
+        .contact-k { font-size: 12px; font-weight: 500; color: var(--text-3); }
+        .contact-v { font-size: 15px; color: var(--text); }
         .contact-v a { color: var(--text); }
         .contact-v a:hover { color: var(--accent); }
 
-        .socials {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .social {
-            display: inline-flex;
-            align-items: baseline;
-            gap: 8px;
-            color: var(--text-2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px 14px;
-            background: transparent;
-            cursor: pointer;
-            transition: border-color .2s ease, color .2s ease;
-        }
+        .socials { display: flex; flex-wrap: wrap; gap: 8px; }
+        .social { display: inline-flex; align-items: baseline; gap: 8px; color: var(--text-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; background: transparent; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
         .social:hover { border-color: var(--border-2); }
-        .social-platform {
-            font-size: 10px;
-            font-weight: 500;
-            color: var(--text-3);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-        .social-handle {
-            font-size: 13px;
-            color: var(--text-2);
-        }
+        .social-platform { font-size: 10px; font-weight: 500; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
+        .social-handle { font-size: 13px; color: var(--text-2); }
         .social:hover .social-handle { color: var(--text); }
         .social.copied { border-color: var(--green); }
         .social.copied .social-handle { color: var(--green); }
 
-        .contact-cta {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-        }
-        .response-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--green);
-            margin-bottom: 16px;
-        }
-        .response-tag::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--green);
-        }
-        .contact-cta h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            line-height: 1.25;
-        }
-        .contact-cta p {
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.55;
-            margin-bottom: 24px;
-        }
+        .contact-cta { background: var(--surface); border-radius: var(--radius-lg); padding: 32px; }
+        .response-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--green); margin-bottom: 16px; }
+        .response-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+        .contact-cta h3 { font-size: 22px; margin-bottom: 10px; line-height: 1.25; }
+        .contact-cta p { font-size: 14px; color: var(--text-2); line-height: 1.55; margin-bottom: 24px; }
 
-        /* ============================================================
-           FOOTER
-           ============================================================ */
-        .footer {
-            padding: 64px 0 32px;
-        }
-        .footer-top {
-            display: grid;
-            grid-template-columns: 1.2fr 2fr;
-            gap: 48px;
-            margin-bottom: 48px;
-        }
+        .footer { padding: 64px 0 32px; }
+        .footer-top { display: grid; grid-template-columns: 1.2fr 2fr; gap: 48px; margin-bottom: 48px; }
         .footer-brand .logo { margin-bottom: 12px; }
-        .footer-brand .brand-text {
-            display: block;
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 6px;
-        }
-        .footer-brand p {
-            font-size: 13px;
-            color: var(--text-3);
-            line-height: 1.5;
-            max-width: 32ch;
-        }
-        .footer-cols {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-        .footer-col h4 {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-3);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 14px;
-        }
-        .footer-col a {
-            display: block;
-            font-size: 13px;
-            color: var(--text-2);
-            margin-bottom: 10px;
-            transition: color .2s ease;
-        }
+        .footer-brand .brand-text { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+        .footer-brand p { font-size: 13px; color: var(--text-3); line-height: 1.5; max-width: 32ch; }
+        .footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .footer-col h4 { font-size: 12px; font-weight: 500; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+        .footer-col a { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 10px; transition: color .2s ease; }
         .footer-col a:hover { color: var(--text); }
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding-top: 24px;
-            font-size: 12px;
-            color: var(--text-3);
-        }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 24px; font-size: 12px; color: var(--text-3); }
 
-        /* ============================================================
-           RESPONSIVE
-           ============================================================ */
         @media (max-width: 980px) {
             .hero { padding: 80px 0 64px; }
             .story-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -804,31 +226,30 @@
             .additional-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
             .process-card, .price-card, .contact-cta, .policy-card, .faq-item { padding: 24px; }
         }
-        @media (max-width: 520px) {
-            .brand-text { display: none; }
-        }
-        @media (max-width: 380px) {
-            .hero-actions .btn { width: 100%; }
-        }
-
+        @media (max-width: 520px) { .brand-text { display: none; } }
+        @media (max-width: 380px) { .hero-actions .btn { width: 100%; } }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                transition-duration: .001ms !important;
-                scroll-behavior: auto !important;
-            }
+            *, *::before, *::after { transition-duration: .001ms !important; scroll-behavior: auto !important; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== NAV ===== -->
     <header class="nav">
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="Sigma Performances, home">
                 <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-                    <path d="M32 2 L58 16 V48 L32 62 L6 48 V16 Z" fill="#c9a84c" />
-                    <g stroke="#0a0a0b" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" fill="none">
-                        <path d="M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33" />
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f4de8a"/>
+                            <stop offset="35%" stop-color="#d9b95c"/>
+                            <stop offset="65%" stop-color="#b89440"/>
+                            <stop offset="100%" stop-color="#7a5f1e"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M32 2 L58 16 V48 L32 62 L6 48 V16 Z" fill="url(#goldGrad)"/>
+                    <g stroke="#0a0a0b" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+                        <path d="M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33"/>
                     </g>
                 </svg>
                 <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
@@ -854,7 +275,6 @@
 
     <main id="top">
 
-        <!-- ===== HERO ===== -->
         <section class="hero">
             <div class="container">
                 <p class="hero-label" data-i18n="hero.label">Windows Performance Engineering</p>
@@ -867,7 +287,6 @@
             </div>
         </section>
 
-        <!-- ===== STORY ===== -->
         <section class="story" id="story">
             <div class="container">
                 <div class="story-grid">
@@ -883,7 +302,6 @@
                             <cite data-i18n="story.quote.by">Founder, Sigma Performances</cite>
                         </blockquote>
                     </div>
-
                     <aside class="no-list">
                         <h3 data-i18n="story.no.title">What I don't sell</h3>
                         <ul>
@@ -898,7 +316,6 @@
             </div>
         </section>
 
-        <!-- ===== BUILT FOR ===== -->
         <section class="built-for">
             <div class="container">
                 <span class="section-label" data-i18n="built.label">Built for</span>
@@ -906,13 +323,11 @@
             </div>
         </section>
 
-        <!-- ===== METHOD ===== -->
         <section class="method" id="method">
             <div class="container">
                 <span class="section-label" data-i18n="method.label">02. Method</span>
                 <h2 data-i18n="method.title">A process, not a promise.</h2>
                 <p class="method-sub" data-i18n="method.sub">Every session follows the same phases. Nothing is guessed. Everything is measured.</p>
-
                 <div class="method-grid">
                     <article class="method-card">
                         <span class="method-num">01</span>
@@ -933,20 +348,18 @@
             </div>
         </section>
 
-        <!-- ===== PROCESS ===== -->
         <section class="process" id="process">
             <div class="container">
                 <span class="section-label" data-i18n="process.label">03. The Process</span>
                 <h2 data-i18n="process.title">Two stages. One paid, one free.</h2>
                 <p class="process-sub" data-i18n="process.sub">The CPU work is split into two stages. The optimization stage is my original research, and that is what you pay for. The debloat stage is inspired by public projects, and it is free.</p>
-
                 <div class="process-grid">
                     <article class="process-card featured">
                         <div class="process-head">
                             <span class="process-tag" data-i18n="process.s1.tag">Paid</span>
                         </div>
                         <h3 data-i18n="process.s1.title">CPU Optimization and Resource Control</h3>
-                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work. Every module is optional. If you want Windows Defender left enabled, I skip it.</p>
+                        <p class="process-desc" data-i18n="process.s1.desc">The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work. Five items can be skipped at your request: Windows Defender, Windows Update, Search History, Windows Search Indexer, and SysMain/Superfetch. Skip any, some, or all five.</p>
                         <ul class="feature-list">
                             <li data-i18n="process.s1.l1">Windows Defender: disable</li>
                             <li data-i18n="process.s1.l2">Windows Update: disable</li>
@@ -960,7 +373,6 @@
                         </ul>
                         <p class="process-note" data-i18n="process.s1.note">Priced on the research behind it, not on the free community tools it complements.</p>
                     </article>
-
                     <article class="process-card">
                         <div class="process-head">
                             <span class="process-tag" data-i18n="process.s2.tag">Free</span>
@@ -976,18 +388,15 @@
                         <p class="process-note" data-i18n="process.s2.note">Inspired by public GitHub projects. Credited. No charge.</p>
                     </article>
                 </div>
-
                 <p class="pricing-note" data-i18n="process.titus.note"><strong>Chris Titus Tool is free.</strong> I use it for things like disabling Reserved Storage. His tool is free, so it is not billed either. Only my own work is.</p>
             </div>
         </section>
 
-        <!-- ===== PRICING ===== -->
         <section class="pricing" id="pricing">
             <div class="container">
                 <span class="section-label" data-i18n="pricing.label">04. Services and Pricing</span>
                 <h2 data-i18n="pricing.title">Transparent pricing. <span class="dim">No bundles, no upsells.</span></h2>
                 <p class="pricing-note" style="margin-top:8px;" data-i18n="pricing.cad">All prices are in Canadian dollars (CAD).</p>
-
                 <p class="pricing-group-title" data-i18n="pricing.main">Optimization</p>
                 <div class="pricing-grid">
                     <article class="price-card featured">
@@ -999,7 +408,6 @@
                         <p class="price-desc" data-i18n="s.cpu.desc">Registry-level tuning of the CPU using PowerShell. Lower latency across the entire system, guaranteed. FPS gains depend on your hardware. I don't invent them.</p>
                         <p class="price-note" data-i18n="s.cpu.note">Windows-based PCs and laptops. The price reflects original research. The debloat pass that comes with it is free.</p>
                     </article>
-
                     <article class="price-card">
                         <div class="price-top">
                             <span class="price-tag"></span>
@@ -1009,7 +417,6 @@
                         <p class="price-desc" data-i18n="s.monitor.desc">Display timings and refresh-rate tuning for minimum display latency.</p>
                         <p class="price-note" data-i18n="s.monitor.note">External monitors on PC, laptop or console. Internal laptop panels are not covered.</p>
                     </article>
-
                     <article class="price-card">
                         <div class="price-top">
                             <span class="price-tag"></span>
@@ -1019,7 +426,6 @@
                         <p class="price-desc" data-i18n="s.controller.desc">Calibration and polling adjustment for optimal in-game response. Some boards already allow tuning up to 8K, so some controllers need no optimization at all.</p>
                         <p class="price-note" data-i18n="s.controller.note">PC, laptop and gaming consoles. Compatibility and benefit are confirmed before booking.</p>
                     </article>
-
                     <article class="price-card">
                         <div class="price-top">
                             <span class="price-tag"></span>
@@ -1030,9 +436,7 @@
                         <p class="price-note" data-i18n="s.keyboard.note">Selected models only. Compatibility is confirmed before booking. Mouse and keyboard tuning is limited. Not every model is optimized.</p>
                     </article>
                 </div>
-
                 <p class="pricing-note" data-i18n="pricing.fps.note">FPS claims are not promised. The lowest achievable delay is. Going from 60 FPS to 400 FPS is impossible, and anyone selling that is selling a myth.</p>
-
                 <p class="pricing-group-title" data-i18n="pricing.additional">Additional Services</p>
                 <ul class="additional-list">
                     <li>
@@ -1074,7 +478,6 @@
             </div>
         </section>
 
-        <!-- ===== PARTNER ===== -->
         <section style="padding-top:0;">
             <div class="container">
                 <div class="partner">
@@ -1084,13 +487,11 @@
             </div>
         </section>
 
-        <!-- ===== FAQ ===== -->
         <section class="faq" id="faq">
             <div class="container">
                 <span class="section-label" data-i18n="faq.label">05. FAQ</span>
                 <h2 data-i18n="faq.title">Questions, answered straight.</h2>
                 <p class="faq-sub" data-i18n="faq.sub">No spin, no script. These are the questions people actually ask before booking.</p>
-
                 <div class="faq-grid">
                     <div class="faq-item">
                         <h3 data-i18n="faq.q1">What am I actually paying for?</h3>
@@ -1101,8 +502,8 @@
                         <p data-i18n="faq.a2">No. What I guarantee is the lowest achievable delay. FPS gains vary by hardware, and I won't pretend otherwise.</p>
                     </div>
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q3">Can I keep Windows Defender enabled?</h3>
-                        <p data-i18n="faq.a3">Yes. Every module is optional. If you want Windows Defender, Windows Update, Search History, Windows Search Indexer, or SysMain/Superfetch left enabled, I skip them.</p>
+                        <h3 data-i18n="faq.q3">Can I skip some items?</h3>
+                        <p data-i18n="faq.a3">Yes. Five items can be skipped at your request: Windows Defender, Windows Update, Search History, Windows Search Indexer, and SysMain/Superfetch. Skip any, some, or all five. Everything else is always applied.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="faq.q4">How does a remote session work?</h3>
@@ -1120,13 +521,11 @@
             </div>
         </section>
 
-        <!-- ===== POLICIES ===== -->
         <section class="policies" id="policies">
             <div class="container">
                 <span class="section-label" data-i18n="policies.label">06. Policies</span>
                 <h2 data-i18n="policies.title">The fine print, in plain language.</h2>
                 <p class="policies-sub" data-i18n="policies.sub">Everything you should know before a session, written the way I would explain it in person.</p>
-
                 <div class="policy-grid">
                     <div class="policy-card">
                         <h3 data-i18n="policies.refund.title">Refund policy</h3>
@@ -1144,7 +543,6 @@
             </div>
         </section>
 
-        <!-- ===== CONTACT ===== -->
         <section class="contact" id="contact">
             <div class="container">
                 <div class="contact-grid">
@@ -1152,7 +550,6 @@
                         <span class="section-label" data-i18n="contact.label">07. Contact</span>
                         <h2 data-i18n="contact.title">Let's measure your machine.</h2>
                         <p class="contact-sub" data-i18n="contact.sub">One conversation. No pressure, no packages, no script.</p>
-
                         <div class="contact-info">
                             <div class="contact-row">
                                 <span class="contact-k" data-i18n="contact.email">Email</span>
@@ -1183,7 +580,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="contact-cta">
                         <span class="response-tag" data-i18n="contact.response">I respond within 12 hours</span>
                         <h3 data-i18n="contact.cta.title">Tell me what your machine is doing, and what it should be doing.</h3>
@@ -1196,21 +592,27 @@
 
     </main>
 
-    <!-- ===== FOOTER ===== -->
     <footer class="footer">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
                     <svg class="logo logo-lg" viewBox="0 0 64 64" aria-hidden="true">
-                        <path d="M32 2 L58 16 V48 L32 62 L6 48 V16 Z" fill="#c9a84c" />
-                        <g stroke="#0a0a0b" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" fill="none">
-                            <path d="M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33" />
+                        <defs>
+                            <linearGradient id="goldGradFooter" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f4de8a"/>
+                                <stop offset="35%" stop-color="#d9b95c"/>
+                                <stop offset="65%" stop-color="#b89440"/>
+                                <stop offset="100%" stop-color="#7a5f1e"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M32 2 L58 16 V48 L32 62 L6 48 V16 Z" fill="url(#goldGradFooter)"/>
+                        <g stroke="#0a0a0b" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+                            <path d="M33 18 V46 M33 18 H18 M18 18 V29 M18 29 H33 M33 46 H18 M33 18 H46 M46 18 V30 M46 30 H33"/>
                         </g>
                     </svg>
                     <span class="brand-text">SIGMA <span class="brand-accent">PERFORMANCES</span></span>
                     <p data-i18n="footer.brand.text">Measured, not guessed. Windows performance engineering built on research, not promises.</p>
                 </div>
-
                 <div class="footer-cols">
                     <div class="footer-col">
                         <h4 data-i18n="footer.services">Services</h4>
@@ -1243,7 +645,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="footer-bottom">
                 <span data-i18n="footer.rights">© 2026 Sigma Performances. All rights reserved.</span>
                 <span data-i18n="footer.tagline">Measured, not guessed.</span>
@@ -1252,15 +653,11 @@
     </footer>
 
     <script>
-        // ============================================================
-        // COPY-TO-CLIPBOARD SOCIALS
-        // ============================================================
         (function initCopy() {
             document.querySelectorAll('[data-copy]').forEach(function(btn) {
                 btn.addEventListener('click', function() {
                     const text = btn.getAttribute('data-copy');
                     if (!text) return;
-
                     function done() {
                         const handle = btn.querySelector('.social-handle');
                         const original = handle.textContent;
@@ -1271,13 +668,11 @@
                             handle.textContent = original;
                         }, 1400);
                     }
-
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard.writeText(text).then(done).catch(fallback);
                     } else {
                         fallback();
                     }
-
                     function fallback() {
                         const ta = document.createElement('textarea');
                         ta.value = text;
@@ -1292,9 +687,6 @@
             });
         })();
 
-        // ============================================================
-        // I18N
-        // ============================================================
         const TRANSLATIONS = {
             en: {
                 "nav.method": "Method",
@@ -1343,7 +735,7 @@
                 "process.sub": "The CPU work is split into two stages. The optimization stage is my original research, and that is what you pay for. The debloat stage is inspired by public projects, and it is free.",
                 "process.s1.tag": "Paid",
                 "process.s1.title": "CPU Optimization and Resource Control",
-                "process.s1.desc": "The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work. Every module is optional. If you want Windows Defender left enabled, I skip it.",
+                "process.s1.desc": "The part that comes entirely from me: five years testing what the market sells, followed by five months of day and night original research. Everything is done in PowerShell, and every change is measured and known to work. Five items can be skipped at your request: Windows Defender, Windows Update, Search History, Windows Search Indexer, and SysMain/Superfetch. Skip any, some, or all five.",
                 "process.s1.l1": "Windows Defender: disable",
                 "process.s1.l2": "Windows Update: disable",
                 "process.s1.l3": "Search History: disable and clear",
@@ -1422,8 +814,8 @@
                 "faq.a1": "The research behind it. Everything was tested, measured, and chosen before your session. The free community tools that come with it are not billed.",
                 "faq.q2": "Can you guarantee FPS gains?",
                 "faq.a2": "No. What I guarantee is the lowest achievable delay. FPS gains vary by hardware, and I won't pretend otherwise.",
-                "faq.q3": "Can I keep Windows Defender enabled?",
-                "faq.a3": "Yes. Every module is optional. If you want Windows Defender, Windows Update, Search History, Windows Search Indexer, or SysMain/Superfetch left enabled, I skip them.",
+                "faq.q3": "Can I skip some items?",
+                "faq.a3": "Yes. Five items can be skipped at your request: Windows Defender, Windows Update, Search History, Windows Search Indexer, and SysMain/Superfetch. Skip any, some, or all five. Everything else is always applied.",
                 "faq.q4": "How does a remote session work?",
                 "faq.a4": "Through AnyDesk, with your consent. You supervise the whole session and can disconnect at any time. I do not touch your personal files.",
                 "faq.q5": "Do I need to reinstall Windows?",
@@ -1526,7 +918,7 @@
                 "process.sub": "Le travail CPU est divisé en deux étapes. L'étape d'optimisation est ma recherche originale, et c'est ce que vous payez. L'étape de débloat s'inspire de projets publics, et elle est gratuite.",
                 "process.s1.tag": "Payant",
                 "process.s1.title": "Optimisation CPU et contrôle des ressources",
-                "process.s1.desc": "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Tout se fait dans PowerShell, et chaque changement est mesuré et connu pour fonctionner. Chaque module est optionnel. Si vous voulez laisser Windows Defender activé, je le saute.",
+                "process.s1.desc": "La partie qui vient entièrement de moi : cinq ans à tester ce que le marché vend, puis cinq mois de recherche originale jour et nuit. Tout se fait dans PowerShell, et chaque changement est mesuré et connu pour fonctionner. Cinq éléments peuvent être sautés à votre demande : Windows Defender, Windows Update, l'historique de recherche, l'indexeur Windows Search et SysMain/Superfetch. Sautez-en un, plusieurs, ou les cinq.",
                 "process.s1.l1": "Windows Defender : désactiver",
                 "process.s1.l2": "Windows Update : désactiver",
                 "process.s1.l3": "Historique de recherche : désactiver et effacer",
@@ -1605,8 +997,8 @@
                 "faq.a1": "La recherche derrière. Tout a été testé, mesuré et choisi avant votre session. Les outils communautaires gratuits qui l'accompagnent ne sont pas facturés.",
                 "faq.q2": "Pouvez-vous garantir des gains de FPS ?",
                 "faq.a2": "Non. Ce que je garantis, c'est la latence la plus basse possible. Les gains de FPS varient selon le matériel, et je ne prétendrai pas le contraire.",
-                "faq.q3": "Puis-je garder Windows Defender activé ?",
-                "faq.a3": "Oui. Chaque module est optionnel. Si vous voulez Windows Defender, Windows Update, l'historique de recherche, l'indexeur Windows Search ou SysMain/Superfetch laissés activés, je les saute.",
+                "faq.q3": "Puis-je sauter certains éléments ?",
+                "faq.a3": "Oui. Cinq éléments peuvent être sautés à votre demande : Windows Defender, Windows Update, l'historique de recherche, l'indexeur Windows Search et SysMain/Superfetch. Sautez-en un, plusieurs, ou les cinq. Le reste est toujours appliqué.",
                 "faq.q4": "Comment se déroule une session à distance ?",
                 "faq.a4": "Par AnyDesk, avec votre consentement. Vous supervisez toute la session et pouvez vous déconnecter à tout moment. Je ne touche pas à vos fichiers personnels.",
                 "faq.q5": "Dois-je réinstaller Windows ?",
@@ -1666,23 +1058,29 @@
         let currentLang = "en";
 
         function applyTranslations() {
-            // Save anchor: find the i18n element closest to the top of the viewport
+            const html = document.documentElement;
+            const els = document.querySelectorAll("[data-i18n]");
+
+            // Find the i18n element closest to the top of the viewport
             let anchor = null;
             let anchorTop = 0;
-            let anchorDist = Infinity;
-            const els = document.querySelectorAll("[data-i18n]");
+            let minDist = Infinity;
             for (let i = 0; i < els.length; i++) {
-                const el = els[i];
-                const rect = el.getBoundingClientRect();
+                const rect = els[i].getBoundingClientRect();
                 if (rect.bottom > 0 && rect.top < window.innerHeight) {
                     const dist = Math.abs(rect.top);
-                    if (dist < anchorDist) {
-                        anchorDist = dist;
-                        anchor = el;
+                    if (dist < minDist) {
+                        minDist = dist;
+                        anchor = els[i];
                         anchorTop = rect.top;
                     }
                 }
             }
+
+            // Disable browser scroll anchoring and smooth scrolling during the swap
+            html.style.overflowAnchor = "none";
+            const prevBehavior = html.style.scrollBehavior;
+            html.style.scrollBehavior = "auto";
 
             // Apply translations
             els.forEach(function(el) {
@@ -1692,18 +1090,21 @@
                 el.innerHTML = value;
             });
 
-            // Restore visual position: compensate for any layout shift above the anchor
+            // Force layout reflow
+            void html.offsetHeight;
+
+            // Restore the anchor's viewport position
             if (anchor) {
                 const newTop = anchor.getBoundingClientRect().top;
                 const shift = newTop - anchorTop;
                 if (Math.abs(shift) > 0.5) {
-                    const root = document.documentElement;
-                    const prev = root.style.scrollBehavior;
-                    root.style.scrollBehavior = "auto";
                     window.scrollTo(0, window.scrollY + shift);
-                    root.style.scrollBehavior = prev;
                 }
             }
+
+            // Restore browser behavior
+            html.style.overflowAnchor = "";
+            html.style.scrollBehavior = prevBehavior;
         }
 
         function setLanguage(lang) {
